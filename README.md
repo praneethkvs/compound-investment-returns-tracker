@@ -1,10 +1,13 @@
 # Compound Investment Returns Tracker
 
-A standalone, browser-based investment return calculator with three modes:
+A standalone, browser-based investment return calculator with four modes:
 
 - **Projected returns**: forward-looking compound-interest projections with lump sum, monthly contributions, inflation adjustment, contribution timing, and animated contribution-versus-gain charts.
 - **Historical backtests**: real historical performance for SPY and Magnificent 7 stocks, with both lump sum and monthly DCA strategies.
 - **Rolling returns**: long-history S&P 500 rolling return analysis, including rolling CAGR charts, total-return windows, and a return distribution view.
+- **Period deep dives**: inspect a selected S&P 500 rolling window with initial investment, monthly contributions, an investment-growth chart, and annual-return bars.
+
+The calculator is designed around editable hero text. Numerical fields in the hero can be typed into, changed with the arrow keys, or adjusted with the mouse/trackpad wheel.
 
 Repository:
 
@@ -52,6 +55,38 @@ Historical backtests currently include:
 | TSLA | Tesla | 2010-06-29 | 2026-06-05 | 4,009 |
 
 SPY is used as the S&P 500 proxy for historical backtests.
+
+## Interaction Model
+
+The primary inputs live directly inside the hero sentence for each mode:
+
+| Mode | Hero inputs |
+| --- | --- |
+| Projected | Initial investment, investment period, monthly contribution, annual return |
+| Historical Backtest | Lump sum/monthly strategy, investment amount, asset, start year |
+| Rolling Returns | Rolling window length |
+| Period Deep Dive | Initial investment, start year, end year, monthly contribution |
+
+Hero numerical inputs support:
+
+- Typing exact values.
+- Arrow up/down stepping while the input is focused.
+- Mouse wheel or trackpad scrolling over the input.
+- Shift + arrow/wheel for larger jumps where useful.
+
+Current hero step sizes:
+
+| Field type | Step | Limit |
+| --- | ---: | --- |
+| Projected initial investment | $1,000 | $0 to $10,000,000 |
+| Projected monthly contribution | $100 | $0 to $100,000 |
+| Historical or Period investment amount | $100 | $1 to $1,000,000 |
+| Period monthly contribution | $100 | $0 to $100,000 |
+| Projected years | 1 year | 1 to 50 years |
+| Historical start year | 1 year | Available asset history |
+| Rolling window | 1 year | 1 to 30 years |
+| Period start/end years | 1 year | Available S&P 500 Composite history |
+| Annual return rate | 0.1% | 0% to 20% |
 
 ## Historical Price Data
 
@@ -117,12 +152,20 @@ For rolling returns, the app builds a nominal total-return index:
 monthly total return = (current price + current annual dividend / 12) / previous price
 ```
 
+Rolling windows are measured from the first available trading day on or after January 1 of the start year to the first available trading day on or after January 1 of the end boundary year. For example, a 10-year window labeled `1999-2009` is measured from early January 1999 to early January 2009, so it covers roughly the calendar years 1999 through 2008.
+
+Double-clicking a rolling-return bar opens **Period Deep Dive** with that window pre-populated. The deep dive then shows:
+
+- Ending value for a starting investment plus optional monthly contributions.
+- An investment-growth area chart.
+- Individual yearly return bars for the selected period, with positive years above the 0% axis and negative years below it.
+
 Important caveats:
 
 - Pre-1957 history reflects predecessor S&P Composite-style indexes, not the modern 500-stock S&P 500.
 - Shiller's dividend data is monthly/interpolated and is used here to approximate reinvested-dividend total return.
 - From SPY inception onward, the file splices in SPY adjusted close scaled onto the Shiller total-return index so modern rolling windows remain dividend-aware through the latest saved ETF data.
-- This long-history dataset is used only for Rolling Returns. Historical asset backtests use Yahoo Finance adjusted-close data.
+- This long-history dataset is used for Rolling Returns and Period Deep Dive. Historical asset backtests use Yahoo Finance adjusted-close data.
 
 ## Why Adjusted Close
 
