@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -105,15 +105,7 @@
     font-size: 22px; letter-spacing: -0.5px; color: var(--text);
   }
   .logo span { color: var(--accent); }
-  nav .links { display:flex; gap:32px; list-style:none; }
-  nav .links a {
-    color: var(--muted); text-decoration:none; font-size:14px; font-weight:500;
-    transition: color 0.2s;
-  }
-  nav .links a:hover { color: var(--text); }
-  nav .links a:focus-visible,
-  button:focus-visible,
-  .blank-input:focus-visible {
+  button:focus-visible {
     outline: 2px solid var(--accent2);
     outline-offset: 4px;
   }
@@ -140,44 +132,14 @@
     transition: transform 0.3s cubic-bezier(0.34,1.4,0.64,1), background 0.3s;
   }
   [data-theme="light"] .theme-toggle::after { transform: translateX(20px); }
-  .theme-toggle-label {
-    font-size:12px; color:var(--muted); font-weight:500;
-    white-space: nowrap;
-  }
-
-  .nav-cta {
-    background: var(--accent); color: var(--pill-active-text);
-    border: none; padding: 9px 20px; border-radius: 8px;
-    font-size: 14px; font-weight: 600; font-family: 'Instrument Sans', sans-serif;
-    cursor: pointer; transition: opacity 0.2s, transform 0.15s;
-  }
-  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
-
   /* ── HERO ── */
   .hero {
     position: relative; z-index: 1;
     min-height: 100vh;
     display: flex; flex-direction: column;
     align-items: center; justify-content: flex-start;
-    padding: 92px 48px 34px;
+    padding: 92px 48px 56px;
     text-align: center;
-  }
-
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(200,245,66,0.1);
-    border: 1px solid rgba(200,245,66,0.22);
-    color: var(--accent);
-    padding: 6px 16px; border-radius: 100px;
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    margin-bottom: 22px;
-    animation: fadeUp 0.6s ease both;
-    transition: background 0.35s, border-color 0.35s, color 0.35s;
-  }
-  [data-theme="light"] .hero-tag {
-    background: rgba(61,122,0,0.08);
-    border-color: rgba(61,122,0,0.2);
   }
 
   .mode-switch {
@@ -192,6 +154,9 @@
     background: color-mix(in srgb, var(--surface) 78%, transparent);
     backdrop-filter: blur(18px);
     animation: fadeUp 0.6s 0.06s ease both;
+  }
+  body[data-mode="compare"] .mode-switch {
+    margin-top: -14px;
   }
   .mode-btn {
     border: 0;
@@ -209,11 +174,57 @@
     background: var(--accent);
     color: var(--pill-active-text);
   }
+  .mobile-mode-picker {
+    display: none;
+    position: relative;
+    width: min(360px, calc(100vw - 28px));
+    margin-bottom: 18px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    backdrop-filter: blur(18px);
+    animation: fadeUp 0.6s 0.06s ease both;
+  }
+  .mobile-mode-picker::after {
+    content: '';
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    color: var(--pill-active-text);
+    pointer-events: none;
+    transform: translateY(-65%) rotate(45deg);
+  }
+  .mobile-mode-select {
+    appearance: none;
+    width: 100%;
+    border: 0;
+    border-radius: 100px;
+    background: var(--accent);
+    color: var(--pill-active-text);
+    cursor: pointer;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 11px 42px 11px 18px;
+    text-align: center;
+    text-align-last: center;
+  }
+  .mobile-mode-select:focus-visible {
+    outline: 2px solid var(--accent2);
+    outline-offset: 3px;
+  }
 
   body:not([data-mode="projected"]) .projected-only,
   body:not([data-mode="historical"]) .historical-only,
   body:not([data-mode="rolling"]) .rolling-only,
-  body:not([data-mode="period"]) .period-only {
+  body:not([data-mode="period"]) .period-only,
+  body:not([data-mode="compare"]) .compare-only {
     display: none !important;
   }
 
@@ -278,10 +289,18 @@
     outline: none;
     text-align: center;
     min-width: 1ch;
+    caret-color: var(--accent2);
     transition: border-color 0.25s, color 0.25s;
+  }
+  .blank-input:focus-visible {
+    outline: none;
   }
   .blank-input:focus {
     border-bottom-color: var(--accent2);
+    color: var(--accent2);
+  }
+  .blank-input::selection {
+    background: color-mix(in srgb, var(--accent2) 24%, transparent);
     color: var(--accent2);
   }
   .blank-input:focus + .blank-sym,
@@ -309,6 +328,9 @@
     font-family: 'DM Mono', monospace;
     font-size: clamp(24px, 3.3vw, 46px);
     letter-spacing: -1px;
+  }
+  .sentence-punct {
+    margin-left: 2px;
   }
   .asset-menu {
     position: fixed;
@@ -443,6 +465,85 @@
     backdrop-filter: blur(18px);
     box-shadow: var(--shadow);
   }
+  body[data-mode="projected"] .hero-metric.toggle-metric {
+    cursor: pointer;
+    position: relative;
+    padding-right: 54px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric::after {
+    content: '';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 30px;
+    height: 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-50%);
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric::before {
+    content: '';
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--muted);
+    transform: translateY(-50%);
+    transition: right 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric[aria-pressed="true"] {
+    border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+    box-shadow: 0 0 0 1px rgba(198,255,51,0.18), var(--shadow);
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric[aria-pressed="true"]::after {
+    border-color: color-mix(in srgb, var(--accent) 80%, transparent);
+    background: color-mix(in srgb, var(--accent) 28%, rgba(255,255,255,0.08));
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric[aria-pressed="true"]::before {
+    right: 18px;
+    background: var(--accent);
+    box-shadow: 0 0 14px rgba(198,255,51,0.5);
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric:hover {
+    transform: translateY(-1px);
+  }
+  .metric-rate-line {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1px;
+    white-space: nowrap;
+  }
+  .metric-rate-input {
+    width: 1.6em;
+    min-width: 1.6em;
+    padding: 0;
+    border: 0;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--accent2) 72%, transparent);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    outline: none;
+    text-align: right;
+    caret-color: var(--accent2);
+  }
+  .metric-rate-input:focus {
+    border-bottom-color: var(--accent2);
+  }
+  .metric-rate-input::selection {
+    background: color-mix(in srgb, var(--accent2) 24%, transparent);
+    color: var(--accent2);
+  }
+  .metric-rate-suffix {
+    color: var(--text);
+    font: inherit;
+  }
   .hero-metric span {
     display: block;
     font-size: 10px;
@@ -458,11 +559,21 @@
     color: var(--text);
     font-weight: 500;
   }
-  body[data-mode="projected"] .hero-metrics {
-    grid-template-columns: repeat(3, minmax(132px, 1fr));
-    width: min(510px, 100%);
+  .hero-metric strong .metric-rate-line,
+  .hero-metric strong .metric-rate-suffix {
+    display: inline-flex;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
   }
-  body[data-mode="projected"] #metric-card-2 {
+  body[data-mode="projected"] .hero-metrics {
+    grid-template-columns: repeat(2, minmax(132px, 1fr));
+    width: min(340px, 100%);
+  }
+  body[data-mode="projected"] #metric-card-2,
+  body[data-mode="projected"] #metric-card-4 {
     display: none;
   }
   body[data-mode="rolling"] .hero-metrics {
@@ -475,6 +586,23 @@
   body[data-mode="rolling"] .hero-metric strong {
     white-space: nowrap;
     font-size: 16px;
+  }
+  body[data-mode="compare"] .hero-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 235px));
+    justify-content: center;
+    width: min(980px, 100%);
+  }
+  body[data-mode="compare"] .result-section {
+    width: 100%;
+  }
+  body[data-mode="compare"] .hero-metric {
+    min-height: 122px;
+  }
+  body[data-mode="compare"] .hero-metric.hidden {
+    display: none;
+  }
+  body[data-mode="compare"] .main-chart-actions {
+    display: none;
   }
 
   .hero-chart-shell {
@@ -638,6 +766,29 @@
     stroke-width: 1.5;
     stroke-dasharray: 6 7;
   }
+  .compare-chart-line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 4.5;
+    filter: drop-shadow(0 0 10px rgba(125,249,200,0.22));
+    transition: opacity 0.18s ease, stroke-width 0.18s ease, filter 0.18s ease;
+  }
+  .compare-chart-line.dimmed {
+    opacity: 0.22;
+    filter: none;
+  }
+  .compare-chart-line.highlighted {
+    stroke-width: 6.5;
+    filter: drop-shadow(0 0 16px rgba(255,255,255,0.42));
+  }
+  .compare-chart-dot {
+    stroke: var(--surface);
+    stroke-width: 4;
+    filter: drop-shadow(0 0 10px currentColor);
+    transition: opacity 0.18s ease, r 0.18s ease;
+  }
+  .compare-chart-dot.dimmed { opacity: 0.35; }
   .chart-tooltip {
     position: fixed;
     z-index: 1000;
@@ -696,9 +847,10 @@
 
   /* scroll hint */
   .scroll-hint {
-    position: absolute; bottom: 32px; left: 0; right: 0;
+    position: static;
     display: flex; flex-direction: column; align-items: center; gap: 8px;
     width: 100%;
+    margin-top: 36px;
     color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
     animation: fadeUp 0.6s 0.9s ease both;
   }
@@ -951,6 +1103,213 @@
     color: var(--accent);
     background: linear-gradient(135deg, rgba(200,245,66,0.12), rgba(125,249,200,0.06));
   }
+  .asset-pill.disabled {
+    cursor: not-allowed;
+    opacity: 0.34;
+    transform: none;
+  }
+  .compare-warning {
+    width: min(980px, 100%);
+    margin: 14px auto 0;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,196,87,0.3);
+    border-radius: 10px;
+    background: rgba(255,196,87,0.08);
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    color: var(--text2);
+    font-size: 13px;
+    animation: fadeUp 0.4s ease both;
+  }
+  .compare-warning[hidden] {
+    display: none !important;
+  }
+  .compare-warning strong {
+    color: var(--accent);
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .compare-warning button {
+    border: 1px solid var(--border-strong);
+    border-radius: 100px;
+    padding: 8px 12px;
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    font: 600 12px 'Instrument Sans', sans-serif;
+    white-space: nowrap;
+  }
+  .compare-warning .primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--pill-active-text);
+  }
+  .compare-selected-inline {
+    color: var(--accent2);
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0 0.22em;
+  }
+  .compare-asset-select {
+    appearance: auto;
+    max-width: 5.5em;
+    border: 0;
+    border-bottom: 2px solid var(--accent);
+    border-radius: 0;
+    background: transparent;
+    color: var(--accent2);
+    cursor: pointer;
+    font: inherit;
+    line-height: 1;
+    outline: none;
+    padding: 0 0.42em 0.02em 0;
+    text-align: center;
+  }
+  .compare-asset-select:focus {
+    border-bottom-color: var(--accent2);
+    color: var(--accent);
+  }
+  .compare-asset-select option {
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+  }
+  .compare-asset-token {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.08em;
+  }
+  .compare-asset-remove {
+    width: 0.95em;
+    height: 0.95em;
+    border: 1px solid color-mix(in srgb, var(--accent2) 40%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface2) 82%, transparent);
+    color: var(--accent2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 0.42em/1 'Instrument Sans', sans-serif;
+    padding: 0;
+    transform: translateY(-0.5em);
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .compare-asset-remove:hover,
+  .compare-asset-remove:focus-visible {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 18%, var(--surface2));
+    color: var(--accent);
+    outline: none;
+    transform: translateY(-0.5em) scale(1.08);
+  }
+  .compare-asset-sep {
+    color: var(--text);
+  }
+  .compare-dca-only { display: inline-flex; }
+  body:not([data-compare-strategy="dca"]) .compare-dca-only { display: none; }
+  .compare-hero-toolbar {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+    animation: fadeUp 0.6s 0.42s ease both;
+  }
+  .hero-secondary-toggle {
+    min-height: 38px;
+    border: 1px solid var(--border-strong);
+    border-radius: 100px;
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    color: var(--text);
+    cursor: pointer;
+    font: 700 12px 'Instrument Sans', sans-serif;
+    letter-spacing: 0.02em;
+    padding: 8px 14px;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  }
+  .hero-secondary-toggle:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    transform: translateY(-1px);
+  }
+  .hero-secondary-toggle strong {
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-weight: 700;
+  }
+  .compare-asset-groups {
+    display: grid;
+    gap: 14px;
+  }
+  .compare-asset-group-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .compare-card .compare-card-name {
+    display: block;
+    min-height: 26px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .compare-card strong {
+    display: grid;
+    gap: 8px;
+  }
+  .compare-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0;
+    margin: 0;
+    text-transform: none;
+  }
+  .compare-rank {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 22px;
+    border-radius: 100px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0;
+    margin: 0;
+    text-transform: none;
+  }
+  .compare-card-value {
+    font-family: 'DM Mono', monospace;
+    color: var(--text);
+    font-size: 18px;
+  }
+  .compare-card-details {
+    display: grid;
+    gap: 4px;
+    color: var(--muted);
+    font: 11px/1.35 'DM Mono', monospace;
+  }
+  .compare-card-details b {
+    color: var(--accent2);
+    font-weight: 500;
+  }
 
   /* breakdown */
   .breakdown-card {
@@ -1118,6 +1477,124 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .compare-annual-chart-shell { margin-top: 16px; }
+  .compare-growth-legend {
+    padding: 0 24px 12px;
+  }
+  .compare-annual-chart-body {
+    min-height: 340px;
+    overflow-x: auto;
+    padding: 10px 24px 10px;
+  }
+  .compare-bars-chart {
+    position: relative;
+    min-width: 760px;
+    height: 320px;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    padding: 22px 14px 28px;
+  }
+  .compare-bars-chart::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 50%;
+    height: 1px;
+    background: rgba(255,255,255,0.25);
+    box-shadow: 0 0 12px rgba(255,255,255,0.12);
+  }
+  .compare-year-group {
+    flex: 1;
+    min-width: 34px;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 8px;
+  }
+  .compare-year-bars {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 0;
+  }
+  .compare-year-half {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    min-height: 0;
+  }
+  .compare-year-half.negative { align-items: flex-start; }
+  .compare-return-bar {
+    width: 10px;
+    min-height: 3px;
+    border-radius: 4px 4px 0 0;
+    background: var(--asset-color, var(--accent2));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--asset-color, var(--accent2)) 38%, transparent);
+    animation: barGrow 0.75s cubic-bezier(0.22,1,0.36,1) both;
+    cursor: crosshair;
+    transition: filter 0.16s ease, outline 0.16s ease, transform 0.16s ease;
+  }
+  .compare-return-bar:hover,
+  .compare-return-bar:focus-visible {
+    filter: brightness(1.2);
+    outline: 1px solid rgba(255,255,255,0.92);
+    outline-offset: 2px;
+  }
+  .compare-return-bar.loss {
+    border-radius: 0 0 4px 4px;
+    filter: saturate(1.25);
+  }
+  .compare-year-label {
+    color: var(--muted);
+    font: 10px 'DM Mono', monospace;
+    text-align: center;
+  }
+  .compare-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    margin-top: 10px;
+  }
+  .compare-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font: 12px 'DM Mono', monospace;
+  }
+  .compare-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--asset-color);
+  }
+  .compare-heatmap {
+    display: grid;
+    gap: 8px;
+    min-width: 620px;
+  }
+  .compare-heat-row {
+    display: grid;
+    grid-template-columns: 64px repeat(var(--asset-count), minmax(70px, 1fr));
+    gap: 8px;
+    align-items: center;
+  }
+  .compare-heat-label {
+    color: var(--muted);
+    font: 11px 'DM Mono', monospace;
+  }
+  .compare-heat-cell {
+    min-height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font: 11px 'DM Mono', monospace;
+    cursor: crosshair;
+  }
 
   .outcome-grid {
     grid-column: 1 / -1;
@@ -1212,6 +1689,168 @@
     font-weight: 600;
   }
 
+  /* ── TRUST / METHODOLOGY ── */
+  .trust-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 48px 120px;
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .trust-card {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    text-align: left;
+  }
+  .trust-card.wide {
+    grid-column: span 2;
+  }
+  .trust-card h3 {
+    color: var(--text);
+    font: 600 13px/1.2 'Instrument Sans', sans-serif;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .trust-card p,
+  .trust-card li {
+    color: var(--text2);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .trust-card ul {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+  }
+  .trust-card li::before {
+    content: '•';
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  .trust-card code {
+    color: var(--accent2);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+  .trust-card strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 48px 46px;
+  }
+  .site-footer::before {
+    content: '';
+    display: block;
+    height: 2px;
+    margin-bottom: 34px;
+    background: linear-gradient(90deg, transparent, var(--text), transparent);
+    opacity: 0.82;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.9fr) minmax(320px, 1.4fr);
+    gap: 42px;
+    align-items: center;
+  }
+  .footer-brand {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    text-align: left;
+  }
+  .footer-mark {
+    width: 62px;
+    height: 62px;
+    border: 2px solid var(--text);
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px),
+      linear-gradient(color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px),
+      color-mix(in srgb, var(--surface) 84%, transparent);
+    background-size: 12px 12px;
+    box-shadow: var(--shadow);
+  }
+  .footer-spark {
+    width: 33px;
+    height: 42px;
+  }
+  .footer-brand-title {
+    color: var(--text);
+    font: 800 18px/1.1 'Instrument Sans', sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .footer-brand-title span {
+    color: var(--accent);
+  }
+  .footer-brand-sub {
+    margin-top: 8px;
+    color: var(--muted);
+    font: 500 12px/1.4 'DM Mono', monospace;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .footer-meta {
+    display: grid;
+    gap: 10px;
+    text-align: right;
+    color: var(--text2);
+    font: 500 13px/1.65 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+  .footer-meta strong {
+    color: var(--text);
+    font-weight: 800;
+  }
+  .footer-meta a {
+    color: var(--text);
+    font-weight: 800;
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  .footer-meta a:hover,
+  .footer-meta a:focus-visible {
+    color: var(--accent);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px 18px;
+    margin-top: 4px;
+  }
+  .footer-links a {
+    color: var(--muted);
+    font: 700 11px/1 'Instrument Sans', sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+    color: var(--accent);
+  }
+
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
     from { opacity:0; transform:translateY(20px); }
@@ -1245,29 +1884,119 @@
   .num-pop { animation: numPop 0.35s cubic-bezier(0.34,1.4,0.64,1); }
 
   @media (max-width: 760px) {
-    nav { padding: 14px 20px; }
-    nav .links { display:none; }
-    .hero { padding: 86px 20px 34px; }
-    .sentence-wrap { width: calc(100vw - 40px); }
-    .detail-section { padding: 60px 20px 80px; }
+    nav { padding: 12px 18px; }
+    .logo { font-size: 20px; }
+    .nav-right { gap: 10px; }
+    .hero {
+      min-height: auto;
+      padding: 78px 14px 44px;
+    }
+    .mode-switch {
+      display: none;
+    }
+    .mobile-mode-picker {
+      display: block;
+    }
+    .sentence-wrap {
+      display: block;
+      width: calc(100vw - 28px);
+      text-align: center;
+    }
+    .sw-chunk {
+      display: inline;
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal;
+      font-size: clamp(22px, 8.2vw, 32px);
+      letter-spacing: -0.45px;
+      line-height: 1.16;
+      text-wrap: balance;
+    }
+    .sw-chunk.italic {
+      font-size: clamp(20px, 7.2vw, 28px);
+    }
+    .blank-group,
+    .sentence-button,
+    .compare-asset-token {
+      white-space: nowrap;
+    }
+    .blank-group,
+    .compare-selected-inline,
+    .compare-asset-token {
+      display: inline-flex;
+    }
+    .sentence-button.asset,
+    .compare-asset-select {
+      font-size: inherit;
+    }
+    .result-section { margin-top: 8px; }
+    .result-number {
+      font-size: clamp(46px, 16vw, 68px);
+      letter-spacing: -2.5px;
+    }
+    .detail-section { padding: 56px 18px 84px; }
     .controls-grid { grid-template-columns: minmax(0, 1fr); }
     .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body[data-mode="projected"] .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(335px, 100%); }
     body[data-mode="rolling"] .hero-metrics { grid-template-columns: 1fr; width: min(335px, 100%); }
     body[data-mode="rolling"] .hero-metric strong { white-space: normal; font-size: 15px; }
-    .hero-chart { height: 300px; }
+    body[data-mode="compare"] .hero-metrics { grid-template-columns: 1fr; width: min(360px, 100%); }
+    .compare-warning { grid-template-columns: 1fr; }
+    .hero-chart-shell {
+      width: 100%;
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .hero-chart { height: 260px; }
     .hero-chart-head { align-items: flex-start; flex-direction: column; }
     .hero-chart-actions { width: 100%; justify-content: space-between; }
+    .hero-chart-axis { font-size: 10px; }
+    .scroll-hint { margin-top: 24px; font-size: 9px; }
+    .ticker-strip { padding: 10px 0; }
     .chart-toggle button { padding: 7px 10px; }
     .scenario-card { grid-template-columns: 1fr; }
     .scenario-grid { grid-template-columns: 1fr; }
     .asset-menu { grid-template-columns: 1fr 1fr; }
     .asset-grid { grid-template-columns: 1fr 1fr; }
+    .compare-bars-chart { min-width: 680px; }
+    .compare-heatmap { min-width: 0; }
+    .compare-heat-row {
+      grid-template-columns: 44px repeat(var(--asset-count), minmax(0, 1fr));
+      gap: 6px;
+    }
+    .compare-heat-label { font-size: 10px; }
+    .compare-heat-cell {
+      min-height: 32px;
+      padding: 0 4px;
+      font-size: 9px;
+    }
     .outcome-grid { grid-template-columns: 1fr; }
     .mix-row { grid-template-columns: 1fr; }
     .milestone { grid-template-columns: 62px 1fr auto; }
     .breakdown-header { flex-direction:column; gap:16px; align-items:flex-start; }
     .bstat { text-align:left; }
+    .trust-section { padding: 0 18px 84px; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .trust-card,
+    .trust-card.wide {
+      grid-column: auto;
+      padding: 20px;
+    }
+    .site-footer { padding: 0 18px 34px; }
+    .site-footer::before { margin-bottom: 24px; }
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .footer-meta {
+      text-align: left;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .footer-links {
+      justify-content: flex-start;
+    }
   }
 
   @media (max-width: 350px) {
@@ -1283,30 +2012,29 @@
 <!-- NAV -->
 <nav>
   <div class="logo">compound<span>.</span></div>
-  <ul class="links">
-    <li><a href="#calculator">Calculator</a></li>
-    <li><a href="#learn">Learn</a></li>
-    <li><a href="#scenarios">Scenarios</a></li>
-  </ul>
   <div class="nav-right">
-    <span class="theme-toggle-label" id="theme-label">Dark</span>
-    <button class="theme-toggle" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme" aria-pressed="false"></button>
-    <button class="nav-cta" type="button" onclick="scrollToSection('controls')">Get Started</button>
+    <button class="theme-toggle" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme" aria-pressed="true"></button>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="calculator">
-  <div class="hero-tag">
-    <svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
-    <span id="mode-eyebrow">Compound Interest Calculator</span>
+  <div class="mode-switch" role="tablist" aria-label="Calculator mode">
+    <button class="mode-btn active" id="mode-projected" type="button" role="tab" aria-selected="true" onclick="setMode('projected')" onmouseenter="showModeTooltip(event, 'projected')" onmousemove="showModeTooltip(event, 'projected')" onfocus="showModeTooltip(event, 'projected')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">Projected</button>
+    <button class="mode-btn" id="mode-historical" type="button" role="tab" aria-selected="false" onclick="setMode('historical')" onmouseenter="showModeTooltip(event, 'historical')" onmousemove="showModeTooltip(event, 'historical')" onfocus="showModeTooltip(event, 'historical')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">Historical Backtest</button>
+    <button class="mode-btn" id="mode-rolling" type="button" role="tab" aria-selected="false" onclick="setMode('rolling')" onmouseenter="showModeTooltip(event, 'rolling')" onmousemove="showModeTooltip(event, 'rolling')" onfocus="showModeTooltip(event, 'rolling')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">Rolling Returns</button>
+    <button class="mode-btn" id="mode-period" type="button" role="tab" aria-selected="false" onclick="setMode('period')" onmouseenter="showModeTooltip(event, 'period')" onmousemove="showModeTooltip(event, 'period')" onfocus="showModeTooltip(event, 'period')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">Period Deep Dive</button>
+    <button class="mode-btn" id="mode-compare" type="button" role="tab" aria-selected="false" onclick="setMode('compare')" onmouseenter="showModeTooltip(event, 'compare')" onmousemove="showModeTooltip(event, 'compare')" onfocus="showModeTooltip(event, 'compare')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">Compare Assets</button>
   </div>
 
-  <div class="mode-switch" role="tablist" aria-label="Calculator mode">
-    <button class="mode-btn active" id="mode-projected" type="button" role="tab" aria-selected="true" onclick="setMode('projected')">Projected</button>
-    <button class="mode-btn" id="mode-historical" type="button" role="tab" aria-selected="false" onclick="setMode('historical')">Historical Backtest</button>
-    <button class="mode-btn" id="mode-rolling" type="button" role="tab" aria-selected="false" onclick="setMode('rolling')">Rolling Returns</button>
-    <button class="mode-btn" id="mode-period" type="button" role="tab" aria-selected="false" onclick="setMode('period')">Period Deep Dive</button>
+  <div class="mobile-mode-picker">
+    <select class="mobile-mode-select" id="mobile-mode-select" aria-label="Calculator mode" onchange="setMode(this.value)">
+      <option value="projected">Projected</option>
+      <option value="historical">Historical Backtest</option>
+      <option value="rolling">Rolling Returns</option>
+      <option value="period">Period Deep Dive</option>
+      <option value="compare">Compare Assets</option>
+    </select>
   </div>
 
   <!--
@@ -1337,18 +2065,22 @@
       </span>
     </span>
 
-    <span class="sw-chunk">with</span>
+    <span class="sw-chunk">plus</span>
 
     <span class="sw-chunk">
       <span class="blank-group">
         <span class="blank-sym">$</span>
-        <input class="blank-input" id="contrib" type="text" inputmode="decimal" aria-label="Monthly contribution" value="1,000"
+        <input class="blank-input" id="contrib" type="text" inputmode="decimal" aria-label="Additional contribution amount" value="1,000"
           oninput="autosizeInput(this);recalc()"
           onblur="formatMoney(this)" onfocus="unformatMoney(this);this.select()">
       </span>
     </span>
 
-    <span class="sw-chunk italic">per&nbsp;month,</span>
+    <span class="sw-chunk">per</span>
+
+    <span class="sw-chunk">
+      <button class="sentence-button" id="contrib-period-toggle" type="button" aria-label="Contribution interval: month" onclick="toggleContributionPeriod()">month</button><span class="sentence-punct">,</span>
+    </span>
 
     <span class="sw-chunk">at</span>
 
@@ -1362,7 +2094,7 @@
       </span>
     </span>
 
-    <span class="sw-chunk">annual&nbsp;return&nbsp;—&nbsp;you'd&nbsp;have</span>
+    <span class="sw-chunk">annual return — you'd have</span>
   </div>
 
   <div class="sentence-wrap historical-only" id="historical-sentence">
@@ -1413,7 +2145,24 @@
         <span class="blank-sym">-year</span>
       </span>
     </span>
-    <span class="sw-chunk">window&nbsp;in&nbsp;S&amp;P&nbsp;500&nbsp;history</span>
+    <span class="sw-chunk">window&nbsp;in</span>
+    <span class="sw-chunk">
+      <select class="compare-asset-select rolling-asset-select" id="rolling-asset-select" aria-label="Rolling returns ticker" onchange="setRollingAsset(this.value)">
+        <option value="SPY">SPY</option>
+        <option value="VTI">VTI</option>
+        <option value="SCHD">SCHD</option>
+        <option value="VGT">VGT</option>
+        <option value="QQQ">QQQ</option>
+        <option value="AAPL">AAPL</option>
+        <option value="MSFT">MSFT</option>
+        <option value="NVDA">NVDA</option>
+        <option value="AMZN">AMZN</option>
+        <option value="GOOGL">GOOGL</option>
+        <option value="META">META</option>
+        <option value="TSLA">TSLA</option>
+      </select>
+    </span>
+    <span class="sw-chunk">history</span>
   </div>
 
   <div class="sentence-wrap period-only" id="period-sentence">
@@ -1453,6 +2202,58 @@
     <span class="sw-chunk">you'd&nbsp;have</span>
   </div>
 
+  <div class="sentence-wrap compare-only" id="compare-sentence">
+    <span class="sw-chunk">If&nbsp;you</span>
+    <span class="sw-chunk">
+      <button class="sentence-button" id="compare-strategy-button" type="button" onclick="toggleCompareStrategy()">invested</button>
+    </span>
+    <span class="sw-chunk">
+      <span class="blank-group">
+        <span class="blank-sym">$</span>
+        <input class="blank-input" id="compare-amount" type="text" inputmode="decimal" aria-label="Compare initial investment" value="10,000"
+          oninput="autosizeInput(this);recalcCompare()"
+          onblur="formatCompareMoney(this, 'amount')" onfocus="unformatMoney(this);this.select()">
+      </span>
+    </span>
+    <span class="sw-chunk">from</span>
+    <span class="sw-chunk">
+      <input class="blank-input year-input" id="compare-start-year" type="text" inputmode="numeric" aria-label="Compare start year" value="2006"
+        onfocus="this.select()"
+        oninput="syncCompareYear('start', this.value)"
+        onblur="normalizeCompareYears()">
+    </span>
+    <span class="sw-chunk">to</span>
+    <span class="sw-chunk">
+      <input class="blank-input year-input" id="compare-end-year" type="text" inputmode="numeric" aria-label="Compare end year" value="2026"
+        onfocus="this.select()"
+        oninput="syncCompareYear('end', this.value)"
+        onblur="normalizeCompareYears()">
+    </span>
+    <span class="sw-chunk compare-dca-only">with</span>
+    <span class="sw-chunk compare-dca-only">
+      <span class="blank-group">
+        <span class="blank-sym">$</span>
+        <input class="blank-input" id="compare-monthly" type="text" inputmode="decimal" aria-label="Compare monthly contribution" value="0"
+          oninput="autosizeInput(this);recalcCompare()"
+          onblur="formatCompareMoney(this, 'monthly')" onfocus="unformatMoney(this);this.select()">
+      </span>
+    </span>
+    <span class="sw-chunk compare-dca-only italic">per&nbsp;month</span>
+    <span class="sw-chunk">compare</span>
+    <span class="sw-chunk compare-assets-chunk">
+      <span class="compare-selected-inline" id="compare-selected-inline">SPY,&nbsp;VTI,&nbsp;and&nbsp;QQQ</span>
+    </span>
+  </div>
+
+  <div class="compare-warning compare-only" id="compare-warning" hidden>
+    <div>
+      <strong>Full-period warning</strong>
+      <span id="compare-warning-text">Some selected assets do not cover the full period.</span>
+    </div>
+    <button class="primary" type="button" id="compare-use-common" onclick="useCompareCommonStart()">Use common start year</button>
+    <button type="button" id="compare-remove-unavailable" onclick="removeCompareUnavailableAssets()">Remove unavailable assets</button>
+  </div>
+
   <!-- RESULT -->
   <div class="result-section">
     <div class="result-label" id="result-label">Projected Total Value</div>
@@ -1467,9 +2268,18 @@
       <button class="info-trigger rolling-info" type="button" aria-label="What average total return means" onclick="showInfoTooltip(event, 'averageTotalReturn')" onmouseenter="showInfoTooltip(event, 'averageTotalReturn')" onmousemove="showInfoTooltip(event, 'averageTotalReturn')" onfocus="showInfoTooltip(event, 'averageTotalReturn')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">i</button>
     </div>
     <div class="hero-metrics">
-      <div class="hero-metric">
+      <div class="hero-metric toggle-metric" id="metric-card-1" role="switch" tabindex="0" aria-checked="false" aria-pressed="false" aria-disabled="false" onclick="toggleInflationAdjustment()" onkeydown="handleInflationToggleKey(event)">
         <span id="metric-label-1">Inflation-adjusted</span>
-        <strong id="real-label">$0</strong>
+        <strong id="real-label">
+          <span class="metric-rate-line">
+            <input class="metric-rate-input" id="inflation" type="text" inputmode="decimal" aria-label="Inflation rate" value="3"
+              onfocus="this.select()"
+              onclick="event.stopPropagation()"
+              oninput="syncInflationInput(this.value)"
+              onblur="normalizeInlineInput('inflation','pct')">
+            <span class="metric-rate-suffix">% rate</span>
+          </span>
+        </strong>
       </div>
       <div class="hero-metric" id="metric-card-2">
         <span id="metric-label-2">Goal timing</span>
@@ -1486,12 +2296,16 @@
     </div>
   </div>
 
+  <div class="compare-hero-toolbar compare-only">
+    <button class="hero-secondary-toggle" id="compare-hero-strategy-toggle" type="button" onclick="toggleCompareStrategy()">Strategy: <strong>Lump Sum</strong></button>
+  </div>
+
   <div class="hero-chart-shell" aria-label="Animated investment value chart">
     <div class="hero-chart-head">
       <div>
         <div class="hero-chart-kicker" id="hero-chart-kicker">Value path</div>
       </div>
-      <div class="hero-chart-actions">
+      <div class="hero-chart-actions main-chart-actions">
         <div class="chart-toggle" role="group" aria-label="Hero chart type">
           <button class="active" id="chart-mode-area" type="button" aria-pressed="true" onclick="setHeroChartMode('area')">Area</button>
           <button id="chart-mode-bars" type="button" aria-pressed="false" onclick="setHeroChartMode('bars')">Bars</button>
@@ -1536,6 +2350,7 @@
       <g id="hero-chart-axis"></g>
       <g id="hero-chart-hotspots"></g>
     </svg>
+    <div class="compare-legend compare-growth-legend compare-only" id="compare-growth-legend"></div>
   </div>
 
   <div class="hero-chart-shell period-year-chart-shell period-only" aria-label="Individual year return chart">
@@ -1560,6 +2375,24 @@
         <div class="legend-item"><div class="legend-dot p"></div><span>Positive year</span></div>
         <div class="legend-item"><div class="legend-dot i"></div><span>Negative year</span></div>
       </div>
+    </div>
+  </div>
+
+  <div class="hero-chart-shell compare-annual-chart-shell compare-only" aria-label="Annual return comparison chart">
+    <div class="hero-chart-head">
+      <div>
+        <div class="hero-chart-kicker">Annual return comparison</div>
+      </div>
+      <div class="hero-chart-actions">
+        <div class="chart-toggle" role="group" aria-label="Compare annual chart type">
+          <button class="active" id="compare-view-bars" type="button" aria-pressed="true" onclick="setCompareAnnualView('bars')">Bars</button>
+          <button id="compare-view-heatmap" type="button" aria-pressed="false" onclick="setCompareAnnualView('heatmap')">Heatmap</button>
+        </div>
+      </div>
+    </div>
+    <div class="compare-annual-chart-body">
+      <div id="compare-annual-chart"></div>
+      <div class="compare-legend" id="compare-legend"></div>
     </div>
   </div>
   <div class="chart-tooltip" id="hero-chart-tooltip" role="status" aria-live="polite"></div>
@@ -1722,6 +2555,66 @@
       <div class="control-note" id="period-data-note">Uses the same S&amp;P 500 Composite total-return index as Rolling Returns.</div>
     </div>
 
+    <div class="control-card compare-only">
+      <div class="control-label">Assets to Compare</div>
+      <div class="compare-asset-groups" id="compare-asset-groups"></div>
+      <div class="control-note" id="compare-asset-note">Choose 2 to 4 assets. ETFs are shown first, then Mag 7 stocks.</div>
+    </div>
+
+    <div class="control-card compare-only">
+      <div class="control-label">Compare Strategy</div>
+      <div class="freq-pills">
+        <button class="freq-pill active" id="compare-strategy-lump" type="button" aria-pressed="true" onclick="setCompareStrategy('lump')">Lump Sum</button>
+        <button class="freq-pill" id="compare-strategy-dca" type="button" aria-pressed="false" onclick="setCompareStrategy('dca')">Monthly DCA</button>
+      </div>
+      <div class="control-note" id="compare-strategy-note">Buy once on the first available trading day on or after Jan 1 of the start year.</div>
+    </div>
+
+    <div class="control-card compare-only">
+      <div class="control-label">Initial Investment</div>
+      <div class="control-value-row">
+        <div class="control-value" id="d-compare-amount">$10,000</div>
+      </div>
+      <div class="slider-track">
+        <div class="slider-fill" id="sf-compare-amount" style="width:1%"></div>
+        <input type="range" id="sl-compare-amount" min="100" max="1000000" step="5000" value="10000" aria-label="Compare initial investment slider"
+          oninput="syncCompareMoney('amount', this.value);recalcCompare()">
+        <div class="slider-thumb" id="st-compare-amount" style="left:1%"></div>
+      </div>
+      <div class="slider-range-labels"><span>$100</span><span>$1M</span></div>
+    </div>
+
+    <div class="control-card compare-only">
+      <div class="control-label">Monthly Contribution</div>
+      <div class="control-value-row">
+        <div class="control-value" id="d-compare-monthly">$0</div>
+      </div>
+      <div class="slider-track">
+        <div class="slider-fill" id="sf-compare-monthly" style="width:0%"></div>
+        <input type="range" id="sl-compare-monthly" min="0" max="100000" step="100" value="0" aria-label="Compare monthly contribution slider"
+          oninput="syncCompareMoney('monthly', this.value);recalcCompare()">
+        <div class="slider-thumb" id="st-compare-monthly" style="left:0%"></div>
+      </div>
+      <div class="slider-range-labels"><span>$0</span><span>$100K</span></div>
+    </div>
+
+    <div class="control-card compare-only">
+      <div class="control-label">Comparison Years</div>
+      <div class="field-grid">
+        <div>
+          <div class="mix-label">Start Year</div>
+          <input class="field-control" id="compare-start-year-control" type="text" inputmode="numeric" aria-label="Compare start year control"
+            oninput="syncCompareYear('start', this.value)" onblur="normalizeCompareYears()">
+        </div>
+        <div>
+          <div class="mix-label">End Year</div>
+          <input class="field-control" id="compare-end-year-control" type="text" inputmode="numeric" aria-label="Compare end year control"
+            oninput="syncCompareYear('end', this.value)" onblur="normalizeCompareYears()">
+        </div>
+      </div>
+      <div class="control-note" id="compare-data-note">Uses adjusted-close data from the saved historical price dataset.</div>
+    </div>
+
     <div class="control-card projected-only">
       <div class="control-label">Initial Investment</div>
       <div class="control-value-row">
@@ -1766,13 +2659,13 @@
     </div>
 
     <div class="control-card projected-only">
-      <div class="control-label">Monthly Contribution</div>
+      <div class="control-label" id="contrib-control-label">Additional Contribution / Month</div>
       <div class="control-value-row">
         <div class="control-value" id="d-contrib">$1,000</div>
       </div>
       <div class="slider-track">
         <div class="slider-fill" id="sf-contrib" style="width:1%"></div>
-        <input type="range" id="sl-contrib" min="0" max="100000" step="100" value="1000" aria-label="Monthly contribution slider"
+        <input type="range" id="sl-contrib" min="0" max="100000" step="100" value="1000" aria-label="Additional contribution slider"
           oninput="syncSlider('contrib',this.value,'money');recalc()">
         <div class="slider-thumb" id="st-contrib" style="left:1%"></div>
       </div>
@@ -1822,7 +2715,7 @@
       <div class="slider-track">
         <div class="slider-fill" id="sf-inflation" style="width:35.3%"></div>
         <input type="range" id="sl-inflation" min="0" max="8.5" step="0.1" value="3" aria-label="Inflation slider"
-          oninput="syncSlider('inflation',this.value,'pct');recalc()">
+          oninput="syncInflationInput(this.value)">
         <div class="slider-thumb" id="st-inflation" style="left:35.3%"></div>
       </div>
       <div class="slider-range-labels"><span>0%</span><span>8.5%</span></div>
@@ -1881,13 +2774,88 @@
   </div>
 </section>
 
+<!-- TRUST / METHODOLOGY -->
+<section class="trust-section" id="methodology">
+  <div class="section-label">Methodology and trust</div>
+  <div class="trust-grid">
+    <div class="trust-card">
+      <h3>Data Sources</h3>
+      <p>ETF and stock backtests use Yahoo Finance chart API adjusted-close data saved through <strong>June 9, 2026</strong>. Long-history S&amp;P 500 views use Robert Shiller-style S&amp;P Composite total-return data, with SPY adjusted close spliced in after SPY inception.</p>
+    </div>
+
+    <div class="trust-card">
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Adjusted close is used to reflect splits, dividends, and corporate actions.</li>
+        <li>Taxes, fees, bid/ask spreads, slippage, and account restrictions are excluded.</li>
+        <li>DCA buys happen on the first available trading day on or after each scheduled buy date.</li>
+      </ul>
+    </div>
+
+    <div class="trust-card">
+      <h3>Inflation</h3>
+      <p>Projected mode can show today-dollar purchasing power. When enabled, the app discounts nominal projected values by <code>(1 + inflation rate) ^ years</code>. This is a user assumption, not a CPI forecast.</p>
+    </div>
+
+    <div class="trust-card wide">
+      <h3>Core Formulas</h3>
+      <ul>
+        <li>Lump sum shares: <code>investment / adjusted close on start date</code>.</li>
+        <li>Ending value: <code>shares × adjusted close on end date</code>.</li>
+        <li>Total return: <code>(ending value / invested capital) - 1</code>.</li>
+        <li>CAGR: <code>(ending value / invested capital) ^ (1 / years) - 1</code>.</li>
+      </ul>
+    </div>
+
+    <div class="trust-card">
+      <h3>Limitations</h3>
+      <p>Historical results are sensitive to data availability, fund inception dates, dividend handling, and calendar assumptions. Past performance does not predict future returns.</p>
+    </div>
+
+    <div class="trust-card wide">
+      <h3>Financial Disclaimer</h3>
+      <p>This calculator is for education and scenario analysis only. It is not financial, investment, tax, or legal advice, and it is not a recommendation to buy, sell, or hold any security.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" aria-label="Site footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-mark" aria-hidden="true">
+        <svg class="footer-spark" viewBox="0 0 36 46" role="img" aria-label="">
+          <path d="M5 39 C18 37 29 24 31 7" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M11 36 C20 31 24 20 27 9" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M8 31 C13 29 18 26 21 20" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="28" cy="8" r="3" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="footer-brand-title">Made with <span>compound.</span></div>
+        <div class="footer-brand-sub">Returns lab · field guide</div>
+      </div>
+    </div>
+
+    <div class="footer-meta">
+      <div>Built for scenario analysis across projections, backtests, rolling windows, and asset comparisons.</div>
+      <div>Sources: <strong>Yahoo Finance adjusted close</strong>, <strong>Robert Shiller S&amp;P Composite</strong>, and saved local datasets.</div>
+      <div>Data saved through <strong>June 9, 2026</strong> · methodology and disclaimer last reviewed <strong>June 2026</strong>.</div>
+      <div class="footer-links" aria-label="Footer links">
+        <a href="#calculator">Calculator</a>
+        <a href="#methodology">Methodology</a>
+        <a href="https://github.com/praneethkvs/compound-investment-returns-tracker">GitHub</a>
+        <a href="#methodology">Not Financial Advice</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <script>
   // ── Theme ──
   function toggleTheme() {
     const html = document.documentElement;
     const isDark = html.dataset.theme === 'dark';
     html.dataset.theme = isDark ? 'light' : 'dark';
-    document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
     document.getElementById('theme-btn').setAttribute('aria-pressed', String(html.dataset.theme === 'light'));
   }
 
@@ -1896,23 +2864,31 @@
   }
 
   function setMode(mode) {
-    if (!['projected', 'historical', 'rolling', 'period'].includes(mode)) mode = 'projected';
+    if (!['projected', 'historical', 'rolling', 'period', 'compare'].includes(mode)) mode = 'projected';
     appMode = mode;
     document.body.dataset.mode = mode;
-    ['projected', 'historical', 'rolling', 'period'].forEach(name => {
+    if (mode !== 'compare') restoreDefaultMetricCards();
+    ['projected', 'historical', 'rolling', 'period', 'compare'].forEach(name => {
       const btn = document.getElementById(`mode-${name}`);
       btn.classList.toggle('active', mode === name);
       btn.setAttribute('aria-selected', String(mode === name));
     });
+    const mobileModeSelect = document.getElementById('mobile-mode-select');
+    if (mobileModeSelect) mobileModeSelect.value = mode;
     const copy = {
-      projected: ['Compound Interest Calculator', 'Fine-tune your projection', 'Adjust parameters'],
-      historical: ['Historical Return Backtester', 'Backtest historical performance', 'Choose asset and dates'],
-      rolling: ['S&P 500 Rolling Return Analyzer', 'Explore rolling yearly windows', 'Choose rolling window'],
-      period: ['S&P 500 Period Deep Dive', 'Inspect a single market stretch', 'Adjust period inputs']
+      projected: ['Fine-tune your projection', 'Adjust parameters'],
+      historical: ['Backtest historical performance', 'Choose asset and dates'],
+      rolling: ['Explore rolling yearly windows', 'Choose rolling window'],
+      period: ['Inspect a single market stretch', 'Adjust period inputs'],
+      compare: ['Compare assets apples-to-apples', 'Choose assets and dates']
     };
-    document.getElementById('mode-eyebrow').textContent = copy[mode][0];
-    document.getElementById('section-label').textContent = copy[mode][1];
-    document.querySelector('.scroll-hint span').textContent = copy[mode][2];
+    document.getElementById('section-label').textContent = copy[mode][0];
+    document.querySelector('.scroll-hint span').textContent = copy[mode][1];
+    const metricToggle = document.getElementById('metric-card-1');
+    if (metricToggle) {
+      metricToggle.tabIndex = mode === 'projected' ? 0 : -1;
+      metricToggle.setAttribute('aria-disabled', String(mode !== 'projected'));
+    }
 
     if (mode === 'projected') {
       setHeroChartMode('area', false);
@@ -1923,12 +2899,17 @@
       recalcHistorical();
     } else if (mode === 'rolling') {
       setHeroChartMode('bars', false);
+      loadHistoricalData();
       loadRollingData();
       recalcRolling();
-    } else {
+    } else if (mode === 'period') {
       setHeroChartMode('area', false);
       loadRollingData();
       recalcPeriod();
+    } else {
+      setHeroChartMode('area', false);
+      loadHistoricalData();
+      recalcCompare();
     }
   }
 
@@ -1938,14 +2919,16 @@
     years: 10,
     rate: 7,
     contrib: 1000,
+    contribPeriod: 'month',
     freq: 4,
     timing: 'beginning',
     goal: 1000000,
-    inflation: 3
+    inflation: 3,
+    inflationAdjusted: false
   };
 
   const scenarioRates = { steady: 4, balanced: 7, growth: 10, high: 13 };
-  const assetOrder = ['SPY','AAPL','MSFT','NVDA','AMZN','GOOGL','META','TSLA'];
+  const assetOrder = ['SPY','VTI','SCHD','VGT','QQQ','AAPL','MSFT','NVDA','AMZN','GOOGL','META','TSLA'];
   let appMode = 'projected';
   let heroChartMode = 'area';
   let heroChartPayload = null;
@@ -1960,7 +2943,7 @@
     endYear: 2026
   };
   let rollingState = {
-    asset: 'SP500TR',
+    asset: 'SPY',
     span: 10,
     metric: 'annualized'
   };
@@ -1970,14 +2953,71 @@
     startYear: 2006,
     endYear: 2026
   };
+  let compareState = {
+    amount: 10000,
+    monthly: 0,
+    strategy: 'lump',
+    startYear: 2006,
+    endYear: 2026,
+    selected: ['SPY', 'VTI', 'QQQ'],
+    annualView: null,
+    annualViewTouched: false
+  };
+  const compareEtfs = ['SPY', 'VTI', 'SCHD', 'VGT', 'QQQ'];
+  const compareColors = ['#7df9c8', '#c8f542', '#b7a7ff', '#ff78a5'];
+  const compareLineDashes = ['', '9 8', '1 10', '3 7'];
+  let compareAnnualTooltipRows = {};
+
+  function restoreDefaultMetricCards() {
+    const metrics = document.querySelector('.hero-metrics');
+    if (!metrics || document.getElementById('metric-label-1')) return;
+    metrics.innerHTML = `
+      <div class="hero-metric toggle-metric" id="metric-card-1" role="switch" tabindex="0" aria-checked="false" aria-pressed="false" aria-disabled="false" onclick="toggleInflationAdjustment()" onkeydown="handleInflationToggleKey(event)">
+        <span id="metric-label-1">Inflation-adjusted</span>
+        <strong id="real-label">
+          <span class="metric-rate-line">
+            <input class="metric-rate-input" id="inflation" type="text" inputmode="decimal" aria-label="Inflation rate" value="3"
+              onfocus="this.select()"
+              onclick="event.stopPropagation()"
+              oninput="syncInflationInput(this.value)"
+              onblur="normalizeInlineInput('inflation','pct')">
+            <span class="metric-rate-suffix">% rate</span>
+          </span>
+        </strong>
+      </div>
+      <div class="hero-metric" id="metric-card-2">
+        <span id="metric-label-2">Goal timing</span>
+        <strong id="goal-label">—</strong>
+      </div>
+      <div class="hero-metric">
+        <span id="metric-label-3">Return multiple</span>
+        <strong id="multiple-label">—</strong>
+      </div>
+      <div class="hero-metric" id="metric-card-4">
+        <span id="metric-label-4">Avg annual return</span>
+        <strong id="annual-label">—</strong>
+      </div>
+    `;
+    const inflation = document.getElementById('inflation');
+    if (inflation) {
+      inflation.addEventListener('wheel', event => handleHeroNumberWheel(event, 'inflation'), { passive: false });
+      inflation.addEventListener('keydown', event => handleHeroNumberKey(event, 'inflation'));
+      setInflationRate(state.inflation);
+    }
+  }
 
   // ── Calc ──
+  function annualContributionAmount() {
+    return state.contribPeriod === 'year' ? state.contrib : state.contrib * 12;
+  }
+
   function calcProjection(years = state.years) {
-    const { initial, rate, contrib, freq, timing } = state;
+    const { initial, rate, freq, timing } = state;
     const r = (rate / 100) / freq;
     const n = years * freq;
-    const cpp = contrib * (12 / freq);
-    const principal = initial + contrib * 12 * years;
+    const annualContribution = annualContributionAmount();
+    const cpp = annualContribution / freq;
+    const principal = initial + annualContribution * years;
     let total = initial * Math.pow(1 + r, n);
 
     if (r === 0) {
@@ -1990,6 +3030,22 @@
     const gains = total - principal;
     const real = total / Math.pow(1 + (state.inflation / 100), years);
     return { years, total, principal, gains, real };
+  }
+
+  function inflationFactor(years) {
+    return Math.pow(1 + (state.inflation / 100), Math.max(0, years));
+  }
+
+  function projectionDisplay(point) {
+    const factor = state.inflationAdjusted ? inflationFactor(point.years) : 1;
+    const total = point.total / factor;
+    const principal = point.principal / factor;
+    return {
+      ...point,
+      displayTotal: total,
+      displayPrincipal: principal,
+      displayGains: total - principal
+    };
   }
 
   function calcYearlyData() {
@@ -2014,8 +3070,64 @@
     return Number.isInteger(n) ? n + '%' : n.toFixed(1) + '%';
   }
 
-  function findGoalYear(data) {
-    const hit = data.find(d => d.total >= state.goal);
+  function fmtPctFixed(n, decimals = 1) {
+    return Number(n).toFixed(decimals) + '%';
+  }
+
+  function niceCeil(value) {
+    const abs = Math.abs(Number(value) || 0);
+    if (abs <= 0) return 1;
+    const exponent = Math.floor(Math.log10(abs));
+    const scale = Math.pow(10, exponent);
+    const fraction = abs / scale;
+    const niceFraction = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10;
+    return niceFraction * scale;
+  }
+
+  function buildMoneyTicks(maxValue, maxTicks = 5) {
+    const rawMax = Math.max(1, Number(maxValue) || 1);
+    const step = niceCeil(rawMax / Math.max(1, maxTicks - 1));
+    const top = step * Math.ceil(rawMax / step);
+    const ticks = [];
+    for (let value = top; value >= 0; value -= step) {
+      ticks.push(value);
+    }
+    if (ticks[ticks.length - 1] !== 0) ticks.push(0);
+    return ticks;
+  }
+
+  function fmtAxisMoney(value) {
+    const sign = value < 0 ? '-' : '';
+    const abs = Math.abs(value);
+    if (abs >= 1000000) {
+      const millions = abs / 1000000;
+      return `${sign}$${millions >= 10 ? millions.toFixed(0) : millions.toFixed(1)}M`;
+    }
+    if (abs >= 1000) {
+      const thousands = abs / 1000;
+      return `${sign}$${thousands >= 10 ? thousands.toFixed(0) : thousands.toFixed(1)}K`;
+    }
+    return `${sign}$${Math.round(abs)}`;
+  }
+
+  function getSvgClientWidth(svgId, fallback) {
+    const svg = document.getElementById(svgId);
+    return svg?.clientWidth || svg?.getBoundingClientRect?.().width || fallback;
+  }
+
+  function chooseTickIndices(count, desiredCount) {
+    if (count <= 0) return [];
+    if (count === 1) return [0];
+    const ticks = new Set([0, count - 1]);
+    const target = Math.max(2, Math.min(count, desiredCount));
+    for (let i = 1; i < target - 1; i += 1) {
+      ticks.add(Math.round(i * (count - 1) / (target - 1)));
+    }
+    return Array.from(ticks).sort((a, b) => a - b);
+  }
+
+  function findGoalYear(data, valueKey = 'total') {
+    const hit = data.find(d => d[valueKey] >= state.goal);
     return hit ? hit.years : null;
   }
 
@@ -2032,40 +3144,46 @@
       recalcPeriod();
       return;
     }
-    setProjectedLabels();
+    if (appMode === 'compare') {
+      recalcCompare();
+      return;
+    }
     readInputs();
+    setProjectedLabels();
     const projection = calcProjection();
-    const gain = projection.gains;
-    const goalYear = findGoalYear(calcYearlyData());
-    const multiple = projection.principal > 0 ? projection.total / projection.principal : 0;
-    const interestShare = projection.total > 0 ? Math.max(0, gain) / projection.total * 100 : 0;
-    const goalProgress = state.goal > 0 ? Math.min(100, projection.total / state.goal * 100) : 100;
+    const displayProjection = projectionDisplay(projection);
+    const yearlyData = calcYearlyData();
+    const displayYearlyData = yearlyData.map(projectionDisplay);
+    const gain = displayProjection.displayGains;
+    const goalYear = findGoalYear(displayYearlyData, 'displayTotal');
+    const multiple = displayProjection.displayPrincipal > 0 ? displayProjection.displayTotal / displayProjection.displayPrincipal : 0;
+    const interestShare = displayProjection.displayTotal > 0 ? Math.max(0, gain) / displayProjection.displayTotal * 100 : 0;
+    const goalProgress = state.goal > 0 ? Math.min(100, displayProjection.displayTotal / state.goal * 100) : 100;
 
-    animateNumber(document.getElementById('result'), projection.total);
+    animateNumber(document.getElementById('result'), displayProjection.displayTotal);
     document.getElementById('gain-label').textContent = fmt(Math.max(0, gain));
-    document.getElementById('principal-label').textContent = fmt(projection.principal);
-    document.getElementById('real-label').textContent = fmt(projection.real);
+    document.getElementById('principal-label').textContent = fmt(displayProjection.displayPrincipal);
     document.getElementById('goal-label').textContent = goalYear ? 'Year ' + goalYear : 'After ' + state.years + 'y';
     document.getElementById('multiple-label').textContent = multiple.toFixed(2) + 'x';
     document.getElementById('annual-label').textContent = fmtPct(state.rate);
-    document.getElementById('chart-principal').textContent = fmt(projection.principal);
+    document.getElementById('chart-principal').textContent = fmt(displayProjection.displayPrincipal);
     document.getElementById('chart-interest').textContent = fmt(Math.max(0, gain));
     document.getElementById('goal-progress').style.width = goalProgress.toFixed(1) + '%';
     document.getElementById('goal-progress-label').textContent = goalProgress.toFixed(0) + '%';
-    document.getElementById('real-power-label').textContent = fmt(projection.real);
+    document.getElementById('real-power-label').textContent = state.inflationAdjusted ? fmt(displayProjection.displayTotal) : fmt(projection.real);
     document.getElementById('interest-share-label').textContent = interestShare.toFixed(0) + '%';
-    document.getElementById('insight-copy').innerHTML = buildInsight(projection, goalYear, interestShare);
+    document.getElementById('insight-copy').innerHTML = buildInsight(projection, displayProjection, goalYear, interestShare);
 
     renderHeroAreaChart([
       { label: 'Start', total: state.initial, invested: state.initial, gain: 0 },
-      ...calcYearlyData().map(d => ({
+      ...displayYearlyData.map(d => ({
         label: `${d.years}y`,
-        total: d.total,
-        invested: d.principal,
-        gain: d.gains
+        total: d.displayTotal,
+        invested: d.displayPrincipal,
+        gain: d.displayGains
       }))
     ], {
-      kicker: 'Projection path',
+      kicker: state.inflationAdjusted ? 'Inflation-adjusted projection path' : 'Projection path',
       title: 'Contribution vs gains',
       startLabel: 'Start',
       endLabel: `Year ${state.years}`,
@@ -2078,21 +3196,70 @@
   }
 
   function setProjectedLabels() {
-    document.getElementById('result-label').textContent = 'Projected Total Value';
+    document.getElementById('result-label').textContent = state.inflationAdjusted
+      ? 'Inflation-adjusted projected value'
+      : 'Projected Total Value';
     document.getElementById('gain-text').textContent = 'in gains';
     document.getElementById('principal-text').textContent = 'contributed';
-    document.getElementById('metric-label-1').textContent = `Inflation-adjusted · ${fmtPct(state.inflation)} rate`;
+    document.getElementById('metric-label-1').textContent = 'Inflation adjustment';
+    document.getElementById('metric-card-1').setAttribute('aria-pressed', String(state.inflationAdjusted));
+    document.getElementById('metric-card-1').setAttribute('aria-checked', String(state.inflationAdjusted));
+    const inflationInput = document.getElementById('inflation');
+    if (inflationInput) {
+      inflationInput.value = state.inflation.toFixed(1);
+      autosizeInput(inflationInput);
+    }
     document.getElementById('metric-label-2').textContent = 'Goal timing';
     document.getElementById('metric-label-3').textContent = 'Return multiple';
     document.getElementById('metric-label-4').textContent = 'Avg annual return';
+    setContributionPeriodLabels();
     document.getElementById('chart-title').textContent = 'Growth Over Time';
     document.getElementById('chart-stat-label-1').textContent = 'Principal';
     document.getElementById('chart-stat-label-2').textContent = 'Interest Earned';
     document.getElementById('legend-principal').textContent = 'Principal + Contributions';
     document.getElementById('legend-interest').textContent = 'Interest Earned';
     document.getElementById('mix-label-1').textContent = 'Goal progress';
-    document.getElementById('mix-label-2').textContent = 'Real purchasing power';
+    document.getElementById('mix-label-2').textContent = state.inflationAdjusted ? 'Purchasing power' : 'Real purchasing power';
     document.getElementById('mix-label-3').textContent = 'Interest share';
+  }
+
+  function setContributionPeriodLabels() {
+    const isYear = state.contribPeriod === 'year';
+    const periodToggle = document.getElementById('contrib-period-toggle');
+    if (periodToggle) {
+      periodToggle.textContent = isYear ? 'year' : 'month';
+      periodToggle.setAttribute('aria-label', `Contribution interval: ${isYear ? 'year' : 'month'}`);
+      periodToggle.setAttribute('aria-pressed', String(isYear));
+    }
+    const input = document.getElementById('contrib');
+    if (input) input.setAttribute('aria-label', isYear ? 'Annual additional contribution' : 'Monthly additional contribution');
+    const slider = document.getElementById('sl-contrib');
+    if (slider) slider.setAttribute('aria-label', isYear ? 'Annual additional contribution slider' : 'Monthly additional contribution slider');
+    const label = document.getElementById('contrib-control-label');
+    if (label) label.textContent = isYear ? 'Additional Contribution / Year' : 'Additional Contribution / Month';
+  }
+
+  function setContributionPeriod(period) {
+    state.contribPeriod = period === 'year' ? 'year' : 'month';
+    setContributionPeriodLabels();
+    recalc();
+  }
+
+  function toggleContributionPeriod() {
+    setContributionPeriod(state.contribPeriod === 'year' ? 'month' : 'year');
+  }
+
+  function toggleInflationAdjustment() {
+    if (appMode !== 'projected') return;
+    state.inflationAdjusted = !state.inflationAdjusted;
+    recalc();
+  }
+
+  function handleInflationToggleKey(event) {
+    if (event.target !== event.currentTarget) return;
+    if (!['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    toggleInflationAdjustment();
   }
 
   let animFrame;
@@ -2105,19 +3272,19 @@
       el.textContent = fmt(start+(target-start)*ease);
       if(p<1) animFrame=requestAnimationFrame(step);
     }
-    requestAnimationFrame(step);
+    animFrame = requestAnimationFrame(step);
     el.classList.remove('num-pop'); void el.offsetWidth; el.classList.add('num-pop');
   }
 
   function renderChart() {
-    const data = calcYearlyData();
-    const maxV = Math.max(data[data.length-1].total, 1);
+    const data = calcYearlyData().map(projectionDisplay);
+    const maxV = Math.max(data[data.length-1].displayTotal, 1);
     const show = data.length<=20 ? data : data.filter((_,i)=>(i+1)%Math.ceil(data.length/20)===0||i===data.length-1);
     const chart = document.getElementById('bar-chart');
     chart.className = 'bar-chart';
     chart.innerHTML = show.map(d=>{
-      const tH=Math.round(d.total/maxV*100);
-      const pH=Math.round(d.principal/maxV*100);
+      const tH=Math.round(d.displayTotal/maxV*100);
+      const pH=Math.round(d.displayPrincipal/maxV*100);
       return `<div class="bar-col">
         <div class="bar-seg interest" style="height:${tH-pH}%"></div>
         <div class="bar-seg principal" style="height:${pH}%"></div>
@@ -2127,13 +3294,13 @@
   }
 
   function renderMilestones() {
-    const data = calcYearlyData();
+    const data = calcYearlyData().map(projectionDisplay);
     const marks = [250000, 500000, 1000000, state.goal]
       .filter((v, i, arr) => v > 0 && arr.indexOf(v) === i)
       .sort((a, b) => a - b);
 
     document.getElementById('milestone-list').innerHTML = marks.map(mark => {
-      const hit = data.find(d => d.total >= mark);
+      const hit = data.find(d => d.displayTotal >= mark);
       const yearLabel = hit ? 'Year ' + hit.years : state.years + 'y+';
       const status = hit ? 'Reached' : 'Projected short';
       return `<div class="milestone">
@@ -2147,16 +3314,19 @@
     }).join('');
   }
 
-  function buildInsight(projection, goalYear, interestShare) {
-    const gap = projection.total - state.goal;
+  function buildInsight(projection, displayProjection, goalYear, interestShare) {
+    const gap = displayProjection.displayTotal - state.goal;
     const realDelta = projection.total - projection.real;
     const goalText = goalYear
       ? `Your target is reached in <strong>year ${goalYear}</strong>.`
       : `You land <strong>${fmt(Math.abs(gap))}</strong> short of the current goal.`;
     const engineText = interestShare >= 45
       ? `Compounding is doing the heavy lifting: returns make up <strong>${interestShare.toFixed(0)}%</strong> of the ending value.`
-      : `Contributions still drive most of the outcome, so raising monthly deposits has outsized impact.`;
-    return `${goalText} ${engineText} Inflation trims about <strong>${fmt(realDelta)}</strong> from nominal purchasing power.`;
+      : `Contributions still drive most of the outcome, so raising ${state.contribPeriod === 'year' ? 'annual contributions' : 'monthly deposits'} has outsized impact.`;
+    const inflationText = state.inflationAdjusted
+      ? `Inflation adjustment is on, so values are shown in today's-dollar purchasing power using a <strong>${fmtPctFixed(state.inflation)}</strong> rate.`
+      : `Inflation trims about <strong>${fmt(realDelta)}</strong> from nominal purchasing power.`;
+    return `${goalText} ${engineText} ${inflationText}`;
   }
 
   function setHeroChartMode(mode, shouldRender = true) {
@@ -2168,6 +3338,8 @@
     if (shouldRender && heroChartPayload) {
       if (heroChartPayload.type === 'rolling') {
         renderRollingHeroChart(heroChartPayload.windows, heroChartPayload.options, true);
+      } else if (heroChartPayload.type === 'compare') {
+        renderCompareGrowthChart(heroChartPayload.results);
       } else {
         renderHeroAreaChart(heroChartPayload.points, heroChartPayload.options, true);
       }
@@ -2187,20 +3359,42 @@
     };
   }
 
+  function roundedBarPath(x, y, width, height, radius, corners = {}) {
+    if (height <= 0 || width <= 0) return '';
+    const r = Math.min(radius, width / 2, height / 2);
+    const top = corners.top ? r : 0;
+    const bottom = corners.bottom ? r : 0;
+    const right = x + width;
+    const bottomY = y + height;
+    return [
+      `M ${x + top} ${y}`,
+      `L ${right - top} ${y}`,
+      top ? `Q ${right} ${y} ${right} ${y + top}` : `L ${right} ${y}`,
+      `L ${right} ${bottomY - bottom}`,
+      bottom ? `Q ${right} ${bottomY} ${right - bottom} ${bottomY}` : `L ${right} ${bottomY}`,
+      `L ${x + bottom} ${bottomY}`,
+      bottom ? `Q ${x} ${bottomY} ${x} ${bottomY - bottom}` : `L ${x} ${bottomY}`,
+      `L ${x} ${y + top}`,
+      top ? `Q ${x} ${y} ${x + top} ${y}` : `L ${x} ${y}`,
+      'Z'
+    ].join(' ');
+  }
+
   function renderHeroAreaChart(points, options = {}, isModeRefresh = false) {
     if (!points || points.length < 2) return;
     heroChartPayload = { type: 'value', points, options };
 
     const width = 1000;
     const height = 440;
-    const pad = { top: 22, right: 42, bottom: 42, left: 54 };
+    const pad = { top: 22, right: 42, bottom: 42, left: 100 };
     const plotW = width - pad.left - pad.right;
     const plotH = height - pad.top - pad.bottom;
     const baseY = height - pad.bottom;
     const cleanPoints = points.map(normalizeHeroPoint);
     const values = cleanPoints.flatMap(p => [Math.max(0, p.total), Math.max(0, p.invested)]);
     const maxV = Math.max(...values, 1);
-    const yMax = maxV * 1.1;
+    const yTicks = buildMoneyTicks(maxV, 5);
+    const yMax = yTicks[0] || maxV;
     const toY = value => pad.top + (1 - (Math.max(0, value) / yMax)) * plotH;
     const toX = index => pad.left + (cleanPoints.length === 1 ? 0 : index / (cleanPoints.length - 1) * plotW);
     const coords = cleanPoints.map((p, i) => {
@@ -2221,17 +3415,30 @@
     );
 
     const grid = document.getElementById('hero-chart-grid');
-    grid.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(t => {
-      const y = pad.top + t * plotH;
+    grid.innerHTML = yTicks.map(value => {
+      const y = toY(value);
       return `<line class="hero-chart-grid" x1="${pad.left}" y1="${y}" x2="${width - pad.right}" y2="${y}"></line>`;
     }).join('');
 
     const axis = document.getElementById('hero-chart-axis');
-    axis.innerHTML = `
-      <text class="hero-chart-axis" x="${pad.left}" y="${height - 12}">${options.startLabel || start.label || 'Start'}</text>
-      <text class="hero-chart-axis" text-anchor="end" x="${width - pad.right}" y="${height - 12}">${options.endLabel || end.label || 'End'}</text>
-      <text class="hero-chart-axis" x="${pad.left}" y="${pad.top + 10}">${fmt(maxV)}</text>
-    `;
+    const renderedWidth = getSvgClientWidth('hero-chart-svg', width);
+    const desiredXTicks = Math.max(2, Math.min(cleanPoints.length, Math.floor(renderedWidth / 95)));
+    const xTickIndices = chooseTickIndices(cleanPoints.length, desiredXTicks);
+    const xLabels = xTickIndices.map(index => {
+      const point = cleanPoints[index];
+      const label = index === 0
+        ? (options.startLabel || point.label || 'Start')
+        : index === cleanPoints.length - 1
+          ? (point.label || options.endLabel || 'End')
+          : (point.label || '');
+      const anchor = index === 0 ? 'start' : index === cleanPoints.length - 1 ? 'end' : 'middle';
+      return `<text class="hero-chart-axis" text-anchor="${anchor}" x="${toX(index).toFixed(2)}" y="${height - 12}">${label}</text>`;
+    }).join('');
+    const yLabels = yTicks.map(value => {
+      const y = toY(value);
+      return `<text class="hero-chart-axis" text-anchor="end" x="${pad.left - 24}" y="${Math.min(height - pad.bottom - 4, y + 4).toFixed(2)}">${fmtAxisMoney(value)}</text>`;
+    }).join('');
+    axis.innerHTML = xLabels + yLabels;
 
     const line = document.getElementById('hero-line-path');
     const investedArea = document.getElementById('hero-invested-area-path');
@@ -2263,9 +3470,11 @@
       const investedH = Math.max(1, baseY - p.investedY);
       const gainH = Math.max(0, p.investedY - p.totalY);
       const x = p.x - barW / 2;
+      const investedPath = roundedBarPath(x, p.investedY, barW, investedH, 5, { bottom: true, top: gainH <= 0.5 });
+      const gainPath = roundedBarPath(x, p.totalY, barW, gainH, 5, { top: true });
       return `
-        <rect class="hero-chart-bar invested" style="animation-delay:${i * 18}ms" x="${x.toFixed(2)}" y="${p.investedY.toFixed(2)}" width="${barW.toFixed(2)}" height="${investedH.toFixed(2)}"></rect>
-        <rect class="hero-chart-bar gain" style="animation-delay:${i * 18 + 70}ms" x="${x.toFixed(2)}" y="${p.totalY.toFixed(2)}" width="${barW.toFixed(2)}" height="${gainH.toFixed(2)}"></rect>
+        <path class="hero-chart-bar invested" style="animation-delay:${i * 18}ms" d="${investedPath}"></path>
+        ${gainH > 0.5 ? `<path class="hero-chart-bar gain" style="animation-delay:${i * 18 + 70}ms" d="${gainPath}"></path>` : ''}
       `;
     }).join('') : '';
 
@@ -2332,6 +3541,46 @@
     }
   };
 
+  const modeTooltipCopy = {
+    projected: {
+      title: 'Projected',
+      body: 'Model a future outcome from your own starting amount, contributions, return assumption, and inflation setting.'
+    },
+    historical: {
+      title: 'Historical backtest',
+      body: 'See what a lump sum or monthly DCA strategy would have become in one saved ETF or stock.'
+    },
+    rolling: {
+      title: 'Rolling returns',
+      body: 'Compare every same-length historical window to understand how returns change by start period.'
+    },
+    period: {
+      title: 'Period deep dive',
+      body: 'Zoom into one selected S&P 500 stretch with growth and year-by-year return charts.'
+    },
+    compare: {
+      title: 'Compare assets',
+      body: 'Compare 2 to 4 assets apples-to-apples over the same period using lump sum or monthly DCA.'
+    }
+  };
+
+  function showModeTooltip(event, mode) {
+    const tooltip = document.getElementById('hero-chart-tooltip');
+    const copy = modeTooltipCopy[mode];
+    if (!tooltip || !copy) return;
+
+    const anchor = event.currentTarget || event.target;
+    const rect = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
+    const clientX = event.clientX || (rect ? rect.left + rect.width / 2 : window.innerWidth / 2);
+    const clientY = event.clientY || (rect ? rect.top : 120);
+
+    tooltip.innerHTML = `
+      <div class="tooltip-label">${copy.title}</div>
+      <div class="tooltip-copy">${copy.body}</div>
+    `;
+    positionHeroTooltip(tooltip, clientX, clientY);
+  }
+
   function showInfoTooltip(event, key) {
     const tooltip = document.getElementById('hero-chart-tooltip');
     const copy = infoTooltipCopy[key];
@@ -2353,6 +3602,7 @@
     const tooltip = document.getElementById('hero-chart-tooltip');
     if (tooltip) tooltip.classList.remove('show', 'below');
     clearRollingBarHover();
+    clearCompareHighlight();
   }
 
   function positionHeroTooltip(tooltip, clientX, clientY) {
@@ -2378,8 +3628,11 @@
       if (!response.ok) throw new Error('Historical data request failed');
       historicalData = await response.json();
       populateHistoricalAssets();
+      populateCompareAssets();
       initializeHistoricalDates();
       if (appMode === 'historical') recalcHistorical();
+      if (appMode === 'rolling') recalcRolling();
+      if (appMode === 'compare') recalcCompare();
     } catch (error) {
       document.getElementById('result-label').textContent = 'Historical Data Unavailable';
       document.getElementById('result').textContent = '—';
@@ -2414,6 +3667,20 @@
       </button>`;
     }).join('');
     grid.innerHTML = assetOrder.map(symbol => `<button class="asset-pill" type="button" data-symbol="${symbol}" aria-pressed="false" onclick="selectHistoricalAsset('${symbol}')">${symbol}</button>`).join('');
+  }
+
+  function populateCompareAssets() {
+    const wrap = document.getElementById('compare-asset-groups');
+    if (!wrap || !historicalData) return;
+    const stockSymbols = assetOrder.filter(symbol => !compareEtfs.includes(symbol));
+    const groupHtml = (label, symbols) => `<div>
+      <div class="compare-asset-group-label">${label}</div>
+      <div class="asset-grid">
+        ${symbols.filter(symbol => historicalData.assets[symbol]).map(symbol => `<button class="asset-pill" type="button" data-symbol="${symbol}" aria-pressed="false" onclick="toggleCompareAsset('${symbol}')">${symbol}</button>`).join('')}
+      </div>
+    </div>`;
+    wrap.innerHTML = groupHtml('ETFs', compareEtfs) + groupHtml('Mag 7 stocks', stockSymbols);
+    syncCompareAssetPills();
   }
 
   function initializeHistoricalDates() {
@@ -2682,9 +3949,628 @@
     return `${verb} grew to <strong>${fmt(projection.total)}</strong>, a ${fmtPct(projection.totalReturn)} total return and ${fmtPct(projection.annualized)} annualized over ${projection.years.toFixed(1)} years.${clipText}`;
   }
 
+  // ── Compare Assets ──
+  function getCompareAsset(symbol) {
+    return historicalData?.assets?.[symbol];
+  }
+
+  function compareAssetFirstYear(symbol) {
+    const asset = getCompareAsset(symbol);
+    if (!asset) return 9999;
+    return Number((asset.firstSavedDate || asset.rows[0][0]).slice(0, 4));
+  }
+
+  function compareAssetFirstFullYear(symbol) {
+    const asset = getCompareAsset(symbol);
+    if (!asset) return 9999;
+    const first = asset.firstSavedDate || asset.rows[0][0];
+    const year = Number(first.slice(0, 4));
+    const monthDay = first.slice(5);
+    return monthDay <= '01-10' ? year : year + 1;
+  }
+
+  function compareAssetLatestYear(symbol) {
+    const asset = getCompareAsset(symbol);
+    if (!asset) return 0;
+    return Number((asset.latestTradingDate || asset.rows[asset.rows.length - 1][0]).slice(0, 4));
+  }
+
+  function compareBounds(symbols = compareState.selected) {
+    const firstYears = symbols.map(compareAssetFirstYear).filter(Number.isFinite);
+    const firstFullYears = symbols.map(compareAssetFirstFullYear).filter(Number.isFinite);
+    const latestYears = symbols.map(compareAssetLatestYear).filter(Number.isFinite);
+    return {
+      firstYear: Math.min(...firstYears, 1980),
+      commonStartYear: Math.max(...firstFullYears, compareState.startYear),
+      latestYear: Math.min(...latestYears, 2026)
+    };
+  }
+
+  function normalizeCompareState() {
+    const bounds = compareBounds(compareState.selected);
+    compareState.amount = Math.max(1, Number(compareState.amount) || 10000);
+    compareState.monthly = Math.max(0, Number(compareState.monthly) || 0);
+    compareState.startYear = Math.max(bounds.firstYear, Math.min(bounds.latestYear - 1, parseInt(compareState.startYear, 10) || 2006));
+    compareState.endYear = Math.max(compareState.startYear + 1, Math.min(bounds.latestYear, parseInt(compareState.endYear, 10) || bounds.latestYear));
+    compareState.selected = compareState.selected.filter(symbol => getCompareAsset(symbol));
+    if (compareState.selected.length < 2) compareState.selected = ['SPY', 'VTI'].filter(symbol => getCompareAsset(symbol));
+    if (compareState.selected.length > 4) compareState.selected = compareState.selected.slice(0, 4);
+    document.body.dataset.compareStrategy = compareState.strategy;
+  }
+
+  function compareEligibleSymbols() {
+    return compareState.selected.filter(symbol => compareAssetFirstFullYear(symbol) <= compareState.startYear);
+  }
+
+  function compareUnavailableSymbols() {
+    return compareState.selected.filter(symbol => compareAssetFirstFullYear(symbol) > compareState.startYear);
+  }
+
+  function syncCompareInputs() {
+    if (!historicalData) return;
+    normalizeCompareState();
+    const bounds = compareBounds(compareState.selected);
+    const values = {
+      'compare-amount': Math.round(compareState.amount).toLocaleString(),
+      'compare-monthly': Math.round(compareState.monthly).toLocaleString(),
+      'compare-start-year': compareState.startYear,
+      'compare-end-year': compareState.endYear,
+      'compare-start-year-control': compareState.startYear,
+      'compare-end-year-control': compareState.endYear
+    };
+    Object.entries(values).forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.value = value;
+      if (id.includes('year')) {
+        el.min = bounds.firstYear;
+        el.max = bounds.latestYear;
+      }
+      if (el.classList.contains('blank-input')) autosizeInput(el);
+    });
+    document.getElementById('compare-strategy-button').textContent = compareState.strategy === 'dca' ? 'invested monthly' : 'invested';
+    renderCompareInlineAssets();
+    document.getElementById('d-compare-amount').textContent = fmt(compareState.amount);
+    document.getElementById('d-compare-monthly').textContent = fmt(compareState.monthly);
+    syncCompareStrategyControls();
+    document.getElementById('compare-strategy-note').textContent = compareState.strategy === 'lump'
+      ? 'Buy once on the first available trading day on or after Jan 1 of the start year.'
+      : 'Buy the initial amount at the start, then add monthly buys through the end date.';
+    updateCompareSlider('amount');
+    updateCompareSlider('monthly');
+    syncCompareAssetPills();
+  }
+
+  function formatAssetList(symbols) {
+    if (symbols.length <= 1) return symbols[0] || '';
+    if (symbols.length === 2) return `${symbols[0]} and ${symbols[1]}`;
+    return `${symbols.slice(0, -1).join(', ')}, and ${symbols[symbols.length - 1]}`;
+  }
+
+  function renderCompareInlineAssets() {
+    const host = document.getElementById('compare-selected-inline');
+    if (!host || !historicalData) return;
+    const available = assetOrder.filter(symbol => historicalData.assets[symbol]);
+    const lastIndex = compareState.selected.length - 1;
+    host.innerHTML = compareState.selected.map((symbol, index) => {
+      const separator = index === 0 ? '' : `<span class="compare-asset-sep">${index === lastIndex ? (compareState.selected.length > 2 ? ', and' : 'and') : ','}</span>`;
+      const options = available
+        .filter(option => option === symbol || !compareState.selected.includes(option))
+        .map(option => `<option value="${option}" ${option === symbol ? 'selected' : ''}>${option}</option>`)
+        .join('');
+      const removeButton = compareState.selected.length > 2
+        ? `<button class="compare-asset-remove" type="button" aria-label="Remove ${symbol} from comparison" title="Remove ${symbol}" onclick="removeCompareAsset('${symbol}')">x</button>`
+        : '';
+      return `${separator}<span class="compare-asset-token"><select class="compare-asset-select" aria-label="Compare asset ${index + 1}" onchange="setCompareAssetAt(${index}, this.value)">${options}</select>${removeButton}</span>`;
+    }).join('');
+  }
+
+  function syncCompareStrategyControls() {
+    const label = compareState.strategy === 'dca' ? 'Monthly DCA' : 'Lump Sum';
+    const heroToggle = document.getElementById('compare-hero-strategy-toggle');
+    if (heroToggle) heroToggle.innerHTML = `Strategy: <strong>${label}</strong>`;
+    document.getElementById('compare-strategy-lump').classList.toggle('active', compareState.strategy === 'lump');
+    document.getElementById('compare-strategy-dca').classList.toggle('active', compareState.strategy === 'dca');
+    document.getElementById('compare-strategy-lump').setAttribute('aria-pressed', String(compareState.strategy === 'lump'));
+    document.getElementById('compare-strategy-dca').setAttribute('aria-pressed', String(compareState.strategy === 'dca'));
+  }
+
+  function syncCompareAssetPills() {
+    if (!historicalData) return;
+    const maxReached = compareState.selected.length >= 4;
+    document.querySelectorAll('#compare-asset-groups .asset-pill').forEach(btn => {
+      const selected = compareState.selected.includes(btn.dataset.symbol);
+      const disabled = !selected && maxReached;
+      btn.classList.toggle('active', selected);
+      btn.classList.toggle('disabled', disabled);
+      btn.disabled = disabled;
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+  }
+
+  function updateCompareSlider(key) {
+    const sl = document.getElementById(`sl-compare-${key}`);
+    if (!sl) return;
+    sl.value = Math.max(Number(sl.min), Math.min(Number(sl.max), compareState[key]));
+    const pct = Math.max(0, Math.min(100, (sl.value - sl.min) / (sl.max - sl.min) * 100));
+    document.getElementById(`sf-compare-${key}`).style.width = pct + '%';
+    document.getElementById(`st-compare-${key}`).style.left = pct + '%';
+  }
+
+  function readCompareInputs() {
+    const amount = parseFloat(document.getElementById('compare-amount')?.value.replace(/[^0-9.]/g, ''));
+    const monthly = parseFloat(document.getElementById('compare-monthly')?.value.replace(/[^0-9.]/g, ''));
+    const startYear = parseInt(document.getElementById('compare-start-year')?.value || compareState.startYear, 10);
+    const endYear = parseInt(document.getElementById('compare-end-year')?.value || compareState.endYear, 10);
+    if (!Number.isNaN(amount)) compareState.amount = Math.max(1, amount);
+    if (!Number.isNaN(monthly)) compareState.monthly = Math.max(0, monthly);
+    if (!Number.isNaN(startYear)) compareState.startYear = startYear;
+    if (!Number.isNaN(endYear)) compareState.endYear = endYear;
+  }
+
+  function formatCompareMoney(el, key) {
+    const n = parseFloat(el.value.replace(/[^0-9.]/g, ''));
+    if (!Number.isNaN(n)) compareState[key] = key === 'monthly' ? Math.max(0, n) : Math.max(1, n);
+    el.value = Math.round(compareState[key]).toLocaleString();
+    autosizeInput(el);
+    syncCompareInputs();
+    recalcCompare();
+  }
+
+  function syncCompareMoney(key, value) {
+    compareState[key] = key === 'monthly'
+      ? Math.max(0, parseFloat(value) || 0)
+      : Math.max(1, parseFloat(value) || 1);
+    syncCompareInputs();
+  }
+
+  function syncCompareYear(key, value) {
+    const clean = String(value).replace(/[^0-9]/g, '');
+    const year = parseInt(clean, 10);
+    if (Number.isNaN(year)) return;
+    if (key === 'start') compareState.startYear = year;
+    if (key === 'end') compareState.endYear = year;
+    if (clean.length < 4) return;
+    syncCompareInputs();
+    recalcCompare();
+  }
+
+  function normalizeCompareYears() {
+    syncCompareInputs();
+    recalcCompare();
+  }
+
+  function setCompareStrategy(strategy) {
+    compareState.strategy = strategy === 'dca' ? 'dca' : 'lump';
+    syncCompareInputs();
+    recalcCompare();
+  }
+
+  function toggleCompareStrategy() {
+    setCompareStrategy(compareState.strategy === 'lump' ? 'dca' : 'lump');
+  }
+
+  function setCompareAssetAt(index, symbol) {
+    if (!getCompareAsset(symbol) || compareState.selected.includes(symbol)) {
+      renderCompareInlineAssets();
+      return;
+    }
+    compareState.selected[index] = symbol;
+    syncCompareInputs();
+    recalcCompare();
+  }
+
+  function removeCompareAsset(symbol) {
+    if (compareState.selected.length <= 2) return;
+    compareState.selected = compareState.selected.filter(item => item !== symbol);
+    syncCompareInputs();
+    recalcCompare();
+  }
+
+  function toggleCompareAsset(symbol) {
+    if (!getCompareAsset(symbol)) return;
+    const isSelected = compareState.selected.includes(symbol);
+    if (isSelected) {
+      if (compareState.selected.length <= 2) return;
+      compareState.selected = compareState.selected.filter(item => item !== symbol);
+    } else if (compareState.selected.length < 4) {
+      compareState.selected.push(symbol);
+    }
+    syncCompareInputs();
+    recalcCompare();
+  }
+
+  function useCompareCommonStart() {
+    compareState.startYear = compareBounds(compareState.selected).commonStartYear;
+    syncCompareInputs();
+    recalcCompare();
+  }
+
+  function removeCompareUnavailableAssets() {
+    const eligible = compareEligibleSymbols();
+    if (eligible.length >= 2) {
+      compareState.selected = eligible;
+    } else {
+      compareState.startYear = compareBounds(compareState.selected).commonStartYear;
+    }
+    syncCompareInputs();
+    recalcCompare();
+  }
+
+  function comparePortfolioForAsset(symbol) {
+    const asset = getCompareAsset(symbol);
+    if (!asset) return null;
+    const rows = asset.rows;
+    const startRow = rowOnOrAfter(rows, yearStart(compareState.startYear));
+    const endRow = rowOnOrBefore(rows, yearEnd(compareState.endYear));
+    if (!startRow || !endRow || endRow[0] <= startRow[0]) return null;
+
+    let shares = compareState.amount / startRow[2];
+    let invested = compareState.amount;
+    const buys = [{ date: startRow[0], amount: compareState.amount, adjustedClose: startRow[2], shares }];
+    let buyDate = addMonths(startRow[0], 1);
+    while (compareState.strategy === 'dca' && compareState.monthly > 0 && buyDate <= endRow[0]) {
+      const buyRow = rowOnOrAfter(rows, buyDate);
+      if (!buyRow || buyRow[0] > endRow[0]) break;
+      const buyShares = compareState.monthly / buyRow[2];
+      shares += buyShares;
+      invested += compareState.monthly;
+      buys.push({ date: buyRow[0], amount: compareState.monthly, adjustedClose: buyRow[2], shares: buyShares });
+      buyDate = addMonths(buyDate, 1);
+    }
+
+    const valueAtDate = date => {
+      const row = rowOnOrBefore(rows, date);
+      const sharesAtDate = buys
+        .filter(buy => buy.date <= row[0])
+        .reduce((sum, buy) => sum + buy.shares, 0);
+      const investedAtDate = buys
+        .filter(buy => buy.date <= row[0])
+        .reduce((sum, buy) => sum + buy.amount, 0);
+      return { date: row[0], year: Number(row[0].slice(0, 4)), value: sharesAtDate * row[2], invested: investedAtDate };
+    };
+
+    const series = [{ year: compareState.startYear, date: startRow[0], value: compareState.amount, invested: compareState.amount }];
+    for (let year = compareState.startYear + 1; year <= compareState.endYear; year++) {
+      series.push(valueAtDate(yearEnd(year)));
+    }
+
+    const annualReturns = [];
+    for (let year = compareState.startYear; year <= compareState.endYear; year++) {
+      const start = rowOnOrAfter(rows, yearStart(year));
+      const end = rowOnOrBefore(rows, yearEnd(year));
+      if (start && end && end[0] > start[0]) {
+        annualReturns.push({ year, return: (end[2] / start[2] - 1) * 100 });
+      }
+    }
+
+    const endingValue = shares * endRow[2];
+    const gain = endingValue - invested;
+    const years = yearDiff(startRow[0], endRow[0]);
+    const totalReturn = invested > 0 ? (endingValue / invested - 1) * 100 : 0;
+    const cagr = years > 0 && invested > 0 ? (Math.pow(endingValue / invested, 1 / years) - 1) * 100 : 0;
+    const bestYear = annualReturns.length ? [...annualReturns].sort((a, b) => b.return - a.return)[0] : null;
+    const worstYear = annualReturns.length ? [...annualReturns].sort((a, b) => a.return - b.return)[0] : null;
+    return { symbol, asset, startRow, endRow, shares, invested, buys, endingValue, gain, years, totalReturn, cagr, series, annualReturns, bestYear, worstYear };
+  }
+
+  function recalcCompare() {
+    if (!historicalData) {
+      document.getElementById('result-label').textContent = 'Loading Compare Data';
+      document.getElementById('result').textContent = '—';
+      return;
+    }
+    readCompareInputs();
+    syncCompareInputs();
+    const unavailable = compareUnavailableSymbols();
+    const eligibleSymbols = compareEligibleSymbols();
+    const commonStartYear = compareBounds(compareState.selected).commonStartYear;
+    const warning = document.getElementById('compare-warning');
+    if (warning) {
+      warning.hidden = unavailable.length === 0;
+      document.getElementById('compare-warning-text').textContent = unavailable.length
+        ? `${formatAssetList(unavailable)} ${unavailable.length === 1 ? 'does' : 'do'} not cover ${compareState.startYear}-${compareState.endYear}.`
+        : '';
+      document.getElementById('compare-use-common').textContent = `Use common start year: ${commonStartYear}`;
+      document.getElementById('compare-remove-unavailable').disabled = eligibleSymbols.length < 2;
+    }
+
+    const results = eligibleSymbols.map(comparePortfolioForAsset).filter(Boolean);
+    if (results.length < 2) {
+      document.getElementById('result-label').textContent = 'Adjust Compare Period';
+      document.getElementById('result').textContent = '—';
+      document.getElementById('gain-label').textContent = `${eligibleSymbols.length} eligible`;
+      document.getElementById('gain-text').textContent = 'asset';
+      document.getElementById('principal-label').textContent = `${compareState.selected.length} selected`;
+      document.getElementById('principal-text').textContent = 'assets';
+      return;
+    }
+
+    const ranked = [...results].sort((a, b) => b.endingValue - a.endingValue);
+    const winner = ranked[0];
+    const periodYears = Math.max(...results.map(r => r.years));
+    document.getElementById('result-label').textContent = `${winner.symbol} ended highest`;
+    animateNumber(document.getElementById('result'), winner.endingValue);
+    document.getElementById('gain-label').textContent = fmt(winner.gain);
+    document.getElementById('gain-text').textContent = 'winner gain';
+    document.getElementById('principal-label').textContent = `${periodYears.toFixed(1)} yrs`;
+    document.getElementById('principal-text').textContent = `${results.length} assets compared`;
+
+    renderCompareMetricCards(results, ranked);
+    renderCompareGrowthChart(results);
+    renderCompareAnnualChart(results);
+    renderCompareDetail(results, ranked);
+    document.getElementById('compare-data-note').textContent = `Using adjusted-close history through ${winner.endRow[0]}.`;
+  }
+
+  function renderCompareMetricCards(results, ranked) {
+    const rankBySymbol = new Map(ranked.map((result, index) => [result.symbol, index + 1]));
+    const cards = ['metric-card-1', 'metric-card-2', null, 'metric-card-4'];
+    const cardEls = [
+      document.getElementById('metric-card-1'),
+      document.getElementById('metric-card-2'),
+      document.querySelector('.hero-metrics .hero-metric:not(#metric-card-1):not(#metric-card-2):not(#metric-card-4)'),
+      document.getElementById('metric-card-4')
+    ];
+    cardEls.forEach((card, index) => {
+      if (!card) return;
+      const result = results[index];
+      card.classList.toggle('hidden', !result);
+      card.className = 'hero-metric compare-card' + (!result ? ' hidden' : '');
+      card.removeAttribute('role');
+      card.removeAttribute('aria-checked');
+      card.removeAttribute('aria-pressed');
+      card.removeAttribute('aria-disabled');
+      card.removeAttribute('onclick');
+      card.removeAttribute('onkeydown');
+      card.tabIndex = -1;
+      if (!result) return;
+      card.innerHTML = `
+        <div class="compare-card-name">${result.symbol} · ${result.asset.name}</div>
+        <strong>
+          <div class="compare-card-top"><div>${result.symbol}</div><div class="compare-rank">#${rankBySymbol.get(result.symbol) || index + 1}</div></div>
+          <div class="compare-card-value">${fmt(result.endingValue)}</div>
+          <div class="compare-card-details">
+            <span><b>${fmtPct(result.totalReturn)}</b> total · <b>${fmtPct(result.cagr)}</b> CAGR</span>
+            <span>Best ${result.bestYear ? result.bestYear.year + ' ' + fmtPct(result.bestYear.return) : '—'}</span>
+            <span>Worst ${result.worstYear ? result.worstYear.year + ' ' + fmtPct(result.worstYear.return) : '—'}</span>
+          </div>
+        </strong>
+      `;
+    });
+  }
+
+  function renderCompareGrowthChart(results) {
+    const width = 1000;
+    const height = 440;
+    const pad = { top: 28, right: 42, bottom: 44, left: 100 };
+    const plotW = width - pad.left - pad.right;
+    const plotH = height - pad.top - pad.bottom;
+    const allPoints = results.flatMap(r => r.series);
+    const yTicks = buildMoneyTicks(Math.max(...allPoints.map(p => p.value), compareState.amount), 5);
+    const yMax = yTicks[0] || compareState.amount;
+    const years = results[0].series.map(p => p.year);
+    const toX = index => pad.left + (years.length === 1 ? 0 : index / (years.length - 1) * plotW);
+    const toY = value => pad.top + (1 - Math.max(0, value) / yMax) * plotH;
+    heroChartPayload = { type: 'compare', results };
+    heroTooltipPoints = years.map((year, index) => ({
+      year,
+      values: results.map((result, resultIndex) => ({
+        symbol: result.symbol,
+        color: compareColors[resultIndex % compareColors.length],
+        value: result.series[index]?.value || 0
+      })).sort((a, b) => b.value - a.value),
+      coords: results.map((result, resultIndex) => ({
+        symbol: result.symbol,
+        y: toY(result.series[index]?.value || 0),
+        color: compareColors[resultIndex % compareColors.length]
+      }))
+    }));
+
+    document.getElementById('hero-chart-kicker').textContent = `Growth of ${fmt(compareState.amount)}`;
+    document.querySelector('.hero-chart-shell').setAttribute('aria-label', `Growth of ${fmt(compareState.amount)} comparing ${formatAssetList(results.map(r => r.symbol))}`);
+    document.getElementById('hero-invested-area-path').setAttribute('d', '');
+    document.getElementById('hero-gain-area-path').setAttribute('d', '');
+    document.getElementById('hero-line-path').setAttribute('d', '');
+    document.getElementById('hero-chart-end-dot').style.display = 'none';
+    document.getElementById('hero-chart-grid').innerHTML = yTicks.map(value => {
+      const y = toY(value);
+      return `<line class="hero-chart-grid" x1="${pad.left}" y1="${y}" x2="${width - pad.right}" y2="${y}"></line>`;
+    }).join('');
+    const renderedWidth = getSvgClientWidth('hero-chart-svg', width);
+    const xTickIndices = chooseTickIndices(years.length, Math.max(2, Math.min(years.length, Math.floor(renderedWidth / 95))));
+    const xLabels = xTickIndices.map(index => {
+      const anchor = index === 0 ? 'start' : index === years.length - 1 ? 'end' : 'middle';
+      return `<text class="hero-chart-axis" text-anchor="${anchor}" x="${toX(index).toFixed(2)}" y="${height - 12}">${years[index]}</text>`;
+    }).join('');
+    const yLabels = yTicks.map(value => `<text class="hero-chart-axis" text-anchor="end" x="${pad.left - 24}" y="${Math.min(height - pad.bottom - 4, toY(value) + 4).toFixed(2)}">${fmtAxisMoney(value)}</text>`).join('');
+    document.getElementById('hero-chart-axis').innerHTML = xLabels + yLabels;
+
+    document.getElementById('hero-chart-bars').innerHTML = results.map((result, resultIndex) => {
+      const color = compareColors[resultIndex % compareColors.length];
+      const dash = compareLineDashes[resultIndex % compareLineDashes.length];
+      const dashAttr = dash ? `stroke-dasharray="${dash}"` : '';
+      const d = result.series.map((point, index) => `${index ? 'L' : 'M'} ${toX(index).toFixed(2)} ${toY(point.value).toFixed(2)}`).join(' ');
+      const last = result.series[result.series.length - 1];
+      return `
+        <path class="compare-chart-line" data-symbol="${result.symbol}" d="${d}" stroke="${color}" ${dashAttr}></path>
+        <circle class="compare-chart-dot" data-symbol="${result.symbol}" cx="${toX(result.series.length - 1).toFixed(2)}" cy="${toY(last.value).toFixed(2)}" r="6" fill="${color}"></circle>
+      `;
+    }).join('');
+    document.getElementById('compare-growth-legend').innerHTML = results.map((result, index) => `
+      <div class="compare-legend-item"><span class="compare-legend-dot" style="--asset-color:${compareColors[index % compareColors.length]}"></span>${result.symbol}</div>
+    `).join('');
+
+    const hitW = Math.max(30, plotW / Math.max(1, years.length - 1));
+    document.getElementById('hero-chart-hotspots').innerHTML = years.map((year, index) => `
+      <rect class="hero-chart-hotspot" x="${Math.max(pad.left, toX(index) - hitW / 2).toFixed(2)}" y="${pad.top}" width="${Math.min(hitW, width - pad.right - pad.left).toFixed(2)}" height="${plotH}"
+        onmouseenter="showCompareChartTooltip(event, ${index})"
+        onmousemove="showCompareChartTooltip(event, ${index})"
+        onmouseleave="clearCompareHighlight();hideHeroChartTooltip()"></rect>
+    `).join('');
+  }
+
+  function showCompareChartTooltip(event, index) {
+    const point = heroTooltipPoints[index];
+    const tooltip = document.getElementById('hero-chart-tooltip');
+    if (!point || !tooltip) return;
+    const svg = document.getElementById('hero-chart-svg');
+    const rect = svg.getBoundingClientRect();
+    const y = (event.clientY - rect.top) / rect.height * 440;
+    const nearest = point.coords.reduce((best, coord) => Math.abs(coord.y - y) < Math.abs(best.y - y) ? coord : best, point.coords[0]);
+    setCompareHighlight(nearest.symbol);
+    tooltip.innerHTML = `
+      <div class="tooltip-label">${point.year}</div>
+      ${point.values.map(row => `<div class="tooltip-row"><span style="color:${row.color}">${row.symbol}</span><strong>${fmt(row.value)}</strong></div>`).join('')}
+    `;
+    positionHeroTooltip(tooltip, event.clientX, event.clientY);
+  }
+
+  function setCompareHighlight(symbol) {
+    document.querySelectorAll('.compare-chart-line,.compare-chart-dot').forEach(el => {
+      const active = el.dataset.symbol === symbol;
+      el.classList.toggle('highlighted', active);
+      el.classList.toggle('dimmed', !active);
+      if (el.classList.contains('compare-chart-dot')) el.setAttribute('r', active ? '8' : '5');
+    });
+  }
+
+  function clearCompareHighlight() {
+    document.querySelectorAll('.compare-chart-line,.compare-chart-dot').forEach(el => {
+      el.classList.remove('highlighted', 'dimmed');
+      if (el.classList.contains('compare-chart-dot')) el.setAttribute('r', '6');
+    });
+  }
+
+  function setCompareAnnualView(view) {
+    compareState.annualView = view === 'heatmap' ? 'heatmap' : 'bars';
+    compareState.annualViewTouched = true;
+    const results = compareEligibleSymbols().map(comparePortfolioForAsset).filter(Boolean);
+    renderCompareAnnualChart(results);
+  }
+
+  function renderCompareAnnualChart(results) {
+    if (!results.length) return;
+    if (!compareState.annualViewTouched) {
+      compareState.annualView = window.innerWidth <= 760 ? 'heatmap' : 'bars';
+    }
+    document.getElementById('compare-view-bars').classList.toggle('active', compareState.annualView === 'bars');
+    document.getElementById('compare-view-heatmap').classList.toggle('active', compareState.annualView === 'heatmap');
+    document.getElementById('compare-view-bars').setAttribute('aria-pressed', String(compareState.annualView === 'bars'));
+    document.getElementById('compare-view-heatmap').setAttribute('aria-pressed', String(compareState.annualView === 'heatmap'));
+    const chart = document.getElementById('compare-annual-chart');
+    const years = Array.from(new Set(results.flatMap(r => r.annualReturns.map(item => item.year)))).sort((a, b) => a - b);
+    const maxAbs = Math.max(...results.flatMap(r => r.annualReturns.map(item => Math.abs(item.return))), 1);
+    const returnFor = (result, year) => result.annualReturns.find(item => item.year === year)?.return;
+    compareAnnualTooltipRows = {};
+    years.forEach(year => {
+      const rows = results.map((result, index) => ({
+        symbol: result.symbol,
+        color: compareColors[index % compareColors.length],
+        value: returnFor(result, year)
+      })).filter(row => row.value != null).sort((a, b) => b.value - a.value);
+      rows.forEach(row => {
+        compareAnnualTooltipRows[`${year}-${row.symbol}`] = { year, focus: row.symbol, rows };
+      });
+    });
+    if (compareState.annualView === 'heatmap') {
+      chart.className = 'compare-heatmap';
+      chart.style.setProperty('--asset-count', results.length);
+      chart.innerHTML = years.map(year => `<div class="compare-heat-row">
+        <div class="compare-heat-label">${year}</div>
+        ${results.map((result, index) => {
+          const value = returnFor(result, year);
+          const intensity = value == null ? 0 : Math.min(0.78, Math.abs(value) / maxAbs * 0.72 + 0.08);
+          const color = value == null ? 'rgba(255,255,255,0.04)' : value >= 0 ? `rgba(125,249,200,${intensity})` : `rgba(255,107,138,${intensity})`;
+          return `<div class="compare-heat-cell" style="background:${color}"
+            onmouseenter="showCompareAnnualTooltip(event, '${result.symbol}', ${year})"
+            onmousemove="showCompareAnnualTooltip(event, '${result.symbol}', ${year})"
+            onmouseleave="hideHeroChartTooltip()">${result.symbol} ${value == null ? '—' : fmtPct(value)}</div>`;
+        }).join('')}
+      </div>`).join('');
+    } else {
+      chart.className = 'compare-bars-chart';
+      chart.innerHTML = years.map(year => `<div class="compare-year-group">
+        <div class="compare-year-bars">
+          <div class="compare-year-half positive">
+            ${results.map((result, index) => {
+              const value = returnFor(result, year);
+              if (value == null || value < 0) return '';
+              const h = Math.max(3, value / maxAbs * 100);
+              return `<div class="compare-return-bar" style="height:${h}%;--asset-color:${compareColors[index % compareColors.length]}"
+                onmouseenter="showCompareAnnualTooltip(event, '${result.symbol}', ${year})"
+                onmousemove="showCompareAnnualTooltip(event, '${result.symbol}', ${year})"
+                onmouseleave="hideHeroChartTooltip()"></div>`;
+            }).join('')}
+          </div>
+          <div class="compare-year-half negative">
+            ${results.map((result, index) => {
+              const value = returnFor(result, year);
+              if (value == null || value >= 0) return '';
+              const h = Math.max(3, Math.abs(value) / maxAbs * 100);
+              return `<div class="compare-return-bar loss" style="height:${h}%;--asset-color:${compareColors[index % compareColors.length]}"
+                onmouseenter="showCompareAnnualTooltip(event, '${result.symbol}', ${year})"
+                onmousemove="showCompareAnnualTooltip(event, '${result.symbol}', ${year})"
+                onmouseleave="hideHeroChartTooltip()"></div>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="compare-year-label">${year}</div>
+      </div>`).join('');
+    }
+    document.getElementById('compare-legend').innerHTML = results.map((result, index) => `
+      <div class="compare-legend-item"><span class="compare-legend-dot" style="--asset-color:${compareColors[index % compareColors.length]}"></span>${result.symbol}</div>
+    `).join('');
+  }
+
+  function showCompareAnnualTooltip(event, symbol, year) {
+    const data = compareAnnualTooltipRows[`${year}-${symbol}`];
+    const tooltip = document.getElementById('hero-chart-tooltip');
+    if (!data || !tooltip) return;
+    tooltip.innerHTML = `
+      <div class="tooltip-label">${year} annual return</div>
+      ${data.rows.map(row => `<div class="tooltip-row ${row.symbol === data.focus ? 'accent' : ''}"><span style="color:${row.color}">${row.symbol}</span><strong>${fmtPct(row.value)}</strong></div>`).join('')}
+    `;
+    positionHeroTooltip(tooltip, event.clientX, event.clientY);
+  }
+
+  function renderCompareDetail(results, ranked) {
+    const winner = ranked[0];
+    const positiveCounts = results.map(result => result.annualReturns.filter(item => item.return > 0).length);
+    const annualReturns = results.flatMap(result => result.annualReturns.map(item => item.return));
+    document.getElementById('chart-title').textContent = 'Compare Summary';
+    document.getElementById('chart-stat-label-1').textContent = 'Winner';
+    document.getElementById('chart-stat-label-2').textContent = 'Avg Annual Return';
+    document.getElementById('chart-principal').textContent = winner.symbol;
+    document.getElementById('chart-interest').textContent = fmtPct(mean(results.map(r => r.cagr)));
+    document.getElementById('bar-chart').className = 'bar-chart';
+    document.getElementById('bar-chart').innerHTML = ranked.map((result, index) => {
+      const max = Math.max(...ranked.map(r => r.endingValue), 1);
+      return `<div class="bar-col">
+        <div class="bar-seg interest" style="height:${Math.max(3, result.endingValue / max * 100)}%;background:${compareColors[index % compareColors.length]}"></div>
+        <div class="bar-label">${result.symbol}</div>
+      </div>`;
+    }).join('');
+    document.getElementById('legend-principal').textContent = 'Final value';
+    document.getElementById('legend-interest').textContent = 'Ranked by ending portfolio';
+    document.getElementById('goal-progress').style.width = Math.max(0, Math.min(100, positiveCounts.reduce((a, b) => a + b, 0) / Math.max(1, annualReturns.length) * 100)).toFixed(1) + '%';
+    document.getElementById('goal-progress-label').textContent = `${results.length} assets`;
+    document.getElementById('real-power-label').textContent = fmtPct(mean(results.map(r => r.cagr)));
+    document.getElementById('interest-share-label').textContent = fmt(winner.endingValue);
+    document.getElementById('mix-label-1').textContent = 'Assets compared';
+    document.getElementById('mix-label-2').textContent = 'Average CAGR';
+    document.getElementById('mix-label-3').textContent = 'Winner value';
+    document.getElementById('insight-copy').innerHTML = `${winner.symbol} led this comparison, ending at <strong>${fmt(winner.endingValue)}</strong>. The chart above normalizes each selected asset from the same starting dollars, so the winner is based on portfolio value rather than raw share price.`;
+    document.getElementById('milestone-list').innerHTML = ranked.map((result, index) => `<div class="milestone">
+      <div class="milestone-year">#${index + 1}</div>
+      <div><div>${result.symbol} · ${fmtPct(result.totalReturn)} total</div><div class="milestone-rule"></div></div>
+      <div class="milestone-amount">${fmt(result.endingValue)}</div>
+    </div>`).join('');
+  }
+
   // ── Period Deep Dive ──
   function getPeriodAsset() {
-    return rollingData?.assets?.[rollingState.asset];
+    return rollingData?.assets?.SP500TR;
   }
 
   function periodBounds() {
@@ -2938,12 +4824,39 @@
   }
 
   // ── Rolling Returns ──
+  function rollingUsesLongHistory() {
+    return rollingState.asset === 'SPY';
+  }
+
   function rollingAssetName() {
-    return 'S&P 500 Composite';
+    const asset = getRollingAsset();
+    if (rollingUsesLongHistory()) return 'S&P 500 Composite';
+    return asset?.name || rollingState.asset;
   }
 
   function getRollingAsset() {
-    return rollingData?.assets?.[rollingState.asset];
+    if (rollingUsesLongHistory()) return rollingData?.assets?.SP500TR;
+    return historicalData?.assets?.[rollingState.asset];
+  }
+
+  function rollingRowValue(row) {
+    return Number.isFinite(row?.[3]) ? row[3] : row?.[2];
+  }
+
+  function rollingAssetYearBounds() {
+    const asset = getRollingAsset();
+    const rows = asset?.rows || [];
+    const first = asset?.firstSavedDate || asset?.firstTradeDate || rows[0]?.[0];
+    const latest = asset?.latestTradingDate || rows[rows.length - 1]?.[0];
+    return {
+      firstYear: Number(String(first || '1993').slice(0, 4)),
+      latestYear: Number(String(latest || '2026').slice(0, 4))
+    };
+  }
+
+  function rollingMaxSpan() {
+    const { firstYear, latestYear } = rollingAssetYearBounds();
+    return Math.max(1, Math.min(30, latestYear - firstYear));
   }
 
   function calcRollingWindows() {
@@ -2962,12 +4875,19 @@
       if (!startRow || !endRow || endRow[0] > latest || endRow[0] <= startRow[0]) continue;
       const years = yearDiff(startRow[0], endRow[0]);
       if (years <= 0) continue;
-      const totalReturn = (endRow[3] / startRow[3] - 1) * 100;
-      const annualized = (Math.pow(endRow[3] / startRow[3], 1 / years) - 1) * 100;
+      const startValue = rollingRowValue(startRow);
+      const endValue = rollingRowValue(endRow);
+      if (!Number.isFinite(startValue) || !Number.isFinite(endValue) || startValue <= 0) continue;
+      const totalReturn = (endValue / startValue - 1) * 100;
+      const annualized = (Math.pow(endValue / startValue, 1 / years) - 1) * 100;
+      const endBoundaryYear = startYear + rollingState.span;
+      const includedEndYear = endBoundaryYear - 1;
       windows.push({
-        label: `${startYear}-${startYear + rollingState.span}`,
+        label: `${startYear}-${includedEndYear}`,
+        measuredLabel: `Measured Jan ${startYear} to Jan ${endBoundaryYear}`,
         startYear,
-        endYear: startYear + rollingState.span,
+        endYear: endBoundaryYear,
+        includedEndYear,
         startRow,
         endRow,
         years,
@@ -3008,9 +4928,13 @@
   }
 
   function recalcRolling() {
-    if (!rollingData) {
-      document.getElementById('result-label').textContent = 'Loading S&P 500 Returns';
+    const missingRollingSource = rollingUsesLongHistory() ? !rollingData : !historicalData;
+    if (missingRollingSource) {
+      cancelAnimationFrame(animFrame);
+      document.getElementById('result-label').textContent = 'Loading Rolling Returns';
       document.getElementById('result').textContent = '—';
+      if (rollingUsesLongHistory()) loadRollingData();
+      else loadHistoricalData();
       return;
     }
 
@@ -3019,11 +4943,15 @@
     const summary = summarizeRolling(windows);
     const asset = getRollingAsset();
     if (!windows.length || !summary.best || !summary.worst) {
+      cancelAnimationFrame(animFrame);
       document.getElementById('result-label').textContent = 'Rolling Returns Unavailable';
       document.getElementById('result').textContent = '—';
+      document.getElementById('rolling-data-note').textContent =
+        `${rollingState.asset} does not have enough saved history for a ${rollingState.span}-year rolling window.`;
       return;
     }
 
+    cancelAnimationFrame(animFrame);
     document.getElementById('result-label').textContent = `${rollingAssetName()} ${rollingState.span}-Year Average Annual Return`;
     document.getElementById('result').dataset.raw = summary.avgAnnualized;
     document.getElementById('result').textContent = fmtPct(summary.avgAnnualized);
@@ -3055,8 +4983,11 @@
     document.getElementById('mix-label-2').textContent = 'Average CAGR';
     document.getElementById('mix-label-3').textContent = 'Average total';
     document.getElementById('insight-copy').innerHTML = buildRollingInsight(summary);
-    document.getElementById('rolling-data-note').textContent =
-      `Using Shiller S&P Composite total-return history and SPY adjusted close from ${asset.firstSavedDate || asset.rows[0][0]} through ${asset.latestTradingDate || asset.rows[asset.rows.length - 1][0]}.`;
+    const firstDate = asset.firstSavedDate || asset.firstTradeDate || asset.rows[0][0];
+    const latestDate = asset.latestTradingDate || asset.rows[asset.rows.length - 1][0];
+    document.getElementById('rolling-data-note').textContent = rollingUsesLongHistory()
+      ? `SPY selection uses long-history S&P 500 Composite total-return data from ${firstDate} through ${latestDate}, with SPY adjusted close spliced in after ETF inception.`
+      : `Using ${rollingState.asset} adjusted-close history from ${firstDate} through ${latestDate}.`;
 
     renderRollingHeroChart(windows, {
       kicker: `${rollingAssetName()} ${rollingState.span}-year rolling ${rollingState.metric === 'annualized' ? 'CAGR' : 'total return'}`,
@@ -3226,7 +5157,7 @@
   }
 
   function buildRollingInsight(summary) {
-    return `Across <strong>${summary.count.toLocaleString()}</strong> ${rollingState.span}-year S&P 500 Composite windows, the average annual return was <strong>${fmtPct(summary.avgAnnualized)}</strong>. The best stretch was <strong>${summary.best.label}</strong>, while the weakest was <strong>${summary.worst.label}</strong>.`;
+    return `Across <strong>${summary.count.toLocaleString()}</strong> ${rollingState.span}-year ${rollingAssetName()} windows, the average annual return was <strong>${fmtPct(summary.avgAnnualized)}</strong>. The best stretch was <strong>${summary.best.label}</strong>, while the weakest was <strong>${summary.worst.label}</strong>.`;
   }
 
   function showRollingChartTooltip(event, index) {
@@ -3240,7 +5171,8 @@
       <div class="tooltip-label">${point.label}</div>
       <div class="tooltip-row"><span>CAGR</span><strong class="teal">${fmtPct(point.annualized)}</strong></div>
       <div class="tooltip-row"><span>Total</span><strong>${fmtPct(point.totalReturn)}</strong></div>
-      <div class="tooltip-row"><span>Years</span><strong class="accent">${point.startYear} to ${point.endYear}</strong></div>
+      <div class="tooltip-row"><span>Period</span><strong class="accent">${point.startYear} to ${point.includedEndYear}</strong></div>
+      <div class="tooltip-copy">${point.measuredLabel}</div>
       <div class="tooltip-copy">Double-click this window to deep dive.</div>
     `;
     positionHeroTooltip(tooltip, event.clientX, event.clientY);
@@ -3259,16 +5191,23 @@
   }
 
   function syncRollingInputs() {
-    rollingState.span = Math.max(1, Math.min(30, parseInt(rollingState.span, 10) || 10));
+    const maxSpan = rollingMaxSpan();
+    rollingState.span = Math.max(1, Math.min(maxSpan, parseInt(rollingState.span, 10) || 10));
     const spanInput = document.getElementById('rolling-span');
     if (spanInput) {
       spanInput.value = rollingState.span;
       autosizeInput(spanInput);
     }
+    const assetSelect = document.getElementById('rolling-asset-select');
+    if (assetSelect) assetSelect.value = rollingState.asset;
     document.querySelectorAll('#rolling-span-pills .freq-pill').forEach(btn => {
-      const active = Number(btn.dataset.span) === rollingState.span;
+      const span = Number(btn.dataset.span);
+      const active = span === rollingState.span;
+      const disabled = span > maxSpan;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', String(active));
+      btn.disabled = disabled;
+      btn.setAttribute('aria-disabled', String(disabled));
     });
     document.getElementById('rolling-metric-annualized').classList.toggle('active', rollingState.metric === 'annualized');
     document.getElementById('rolling-metric-total').classList.toggle('active', rollingState.metric === 'total');
@@ -3277,17 +5216,17 @@
   }
 
   function setRollingSpan(span) {
-    rollingState.span = Math.max(1, Math.min(30, parseInt(span, 10) || rollingState.span));
+    rollingState.span = Math.max(1, Math.min(rollingMaxSpan(), parseInt(span, 10) || rollingState.span));
     recalcRolling();
   }
 
   function stepRollingSpan(delta) {
-    rollingState.span = Math.max(1, Math.min(30, rollingState.span + delta));
+    rollingState.span = Math.max(1, Math.min(rollingMaxSpan(), rollingState.span + delta));
     recalcRolling();
   }
 
   function syncRollingSpan(value) {
-    rollingState.span = Math.max(1, Math.min(30, parseInt(String(value).replace(/[^0-9]/g, ''), 10) || rollingState.span));
+    rollingState.span = Math.max(1, Math.min(rollingMaxSpan(), parseInt(String(value).replace(/[^0-9]/g, ''), 10) || rollingState.span));
     autosizeInput(document.getElementById('rolling-span'));
     recalcRolling();
   }
@@ -3299,6 +5238,14 @@
 
   function setRollingMetric(metric) {
     rollingState.metric = metric === 'total' ? 'total' : 'annualized';
+    recalcRolling();
+  }
+
+  function setRollingAsset(symbol) {
+    if (!historicalData?.assets?.[symbol]) return;
+    rollingState.asset = symbol;
+    if (rollingUsesLongHistory()) loadRollingData();
+    rollingState.span = Math.min(rollingState.span, rollingMaxSpan());
     recalcRolling();
   }
 
@@ -3326,7 +5273,7 @@
     else d.textContent=val;
     updateSliderVisual(key);
     const hi=document.getElementById(key);
-    if(hi){ hi.value=type==='money'?Math.round(val).toLocaleString():val; autosizeInput(hi); }
+    if(hi){ hi.value=type==='money'?Math.round(val).toLocaleString():(key === 'inflation' ? Number(val).toFixed(1) : val); autosizeInput(hi); }
   }
   function updateSliderVisual(key){
     const sl=document.getElementById('sl-'+key); if(!sl)return;
@@ -3347,16 +5294,41 @@
     state.years = Math.max(1, Math.min(50, parseInt(g('years',/[^0-9]/g))||1));
     state.rate = Math.max(0, Math.min(20, parseFloat(g('rate',/[^0-9.]/g))||0));
     state.contrib = Math.max(0, parseFloat(g('contrib',/[^0-9.]/g))||0);
+    const inflationInput = document.getElementById('inflation');
+    if (inflationInput) state.inflation = Math.max(0, Math.min(8.5, parseFloat(inflationInput.value.replace(/[^0-9.]/g, '')) || 0));
     document.getElementById('d-initial').textContent='$'+Math.round(state.initial).toLocaleString();
     document.getElementById('d-years').textContent=state.years;
     document.getElementById('d-rate').textContent=fmtPct(state.rate);
     document.getElementById('d-contrib').textContent='$'+Math.round(state.contrib).toLocaleString();
     document.getElementById('d-goal').textContent='$'+Math.round(state.goal).toLocaleString();
-    document.getElementById('d-inflation').textContent=fmtPct(state.inflation);
+    document.getElementById('d-inflation').textContent=fmtPctFixed(state.inflation);
     ['initial','years','rate','contrib','goal','inflation'].forEach(k=>{
       document.getElementById('sl-'+k).value=state[k];
       updateSliderVisual(k);
     });
+  }
+
+  function setInflationRate(value) {
+    state.inflation = Math.max(0, Math.min(8.5, parseFloat(value) || 0));
+    const input = document.getElementById('inflation');
+    if (input) {
+      input.value = state.inflation.toFixed(1);
+      autosizeInput(input);
+    }
+    const display = document.getElementById('d-inflation');
+    if (display) display.textContent = fmtPctFixed(state.inflation);
+    const slider = document.getElementById('sl-inflation');
+    if (slider) slider.value = state.inflation;
+    updateSliderVisual('inflation');
+  }
+
+  function syncInflationInput(value) {
+    setInflationRate(value);
+    if (state.inflationAdjusted) {
+      recalc();
+    } else {
+      setProjectedLabels();
+    }
   }
 
   function autosizeInput(el){
@@ -3384,10 +5356,11 @@
   function heroNumberConfig(key) {
     const million = 1000000;
     const projected = {
-      initial: { min: 0, max: 10000000, step: 1000, type: 'projected-money' },
+      initial: { min: 0, max: 10000000, step: 5000, type: 'projected-money' },
       years: { min: 1, max: 50, step: 1, type: 'projected-int', shiftMultiplier: 5 },
       contrib: { min: 0, max: 100000, step: 100, type: 'projected-money' },
-      rate: { min: 0, max: 20, step: 0.1, type: 'projected-pct' }
+      rate: { min: 0, max: 20, step: 0.1, type: 'projected-pct' },
+      inflation: { min: 0, max: 8.5, step: 0.1, type: 'projected-pct' }
     };
     if (projected[key]) return projected[key];
 
@@ -3403,7 +5376,7 @@
         type: 'historical-year'
       };
     }
-    if (key === 'rolling-span') return { min: 1, max: 30, step: 1, type: 'rolling-span' };
+    if (key === 'rolling-span') return { min: 1, max: rollingMaxSpan(), step: 1, type: 'rolling-span' };
 
     if (key === 'period-amount') return { min: 1, max: million, step: 100, type: 'period-money', periodKey: 'amount' };
     if (key === 'period-monthly') return { min: 0, max: 100000, step: 100, type: 'period-money', periodKey: 'monthly' };
@@ -3417,6 +5390,18 @@
         periodKey: key === 'period-start-year' ? 'start' : 'end'
       };
     }
+    if (key === 'compare-amount') return { min: 1, max: million, step: 5000, type: 'compare-money', compareKey: 'amount' };
+    if (key === 'compare-monthly') return { min: 0, max: 100000, step: 100, type: 'compare-money', compareKey: 'monthly' };
+    if (key === 'compare-start-year' || key === 'compare-end-year') {
+      const bounds = historicalData ? compareBounds(compareState.selected) : { firstYear: 1980, latestYear: 2026 };
+      return {
+        min: key === 'compare-end-year' ? compareState.startYear + 1 : bounds.firstYear,
+        max: key === 'compare-start-year' ? bounds.latestYear - 1 : bounds.latestYear,
+        step: 1,
+        type: 'compare-year',
+        compareKey: key === 'compare-start-year' ? 'start' : 'end'
+      };
+    }
     return null;
   }
 
@@ -3426,6 +5411,10 @@
   }
 
   function applyHeroNumberValue(key, value, config) {
+    if (key === 'inflation') {
+      syncInflationInput(value);
+      return;
+    }
     if (config.type.startsWith('projected')) {
       const type = config.type === 'projected-money' ? 'money' : config.type === 'projected-pct' ? 'pct' : 'int';
       syncSlider(key, value, type);
@@ -3454,6 +5443,16 @@
     if (config.type === 'period-year') {
       periodState[config.periodKey === 'start' ? 'startYear' : 'endYear'] = value;
       normalizePeriodYears();
+      return;
+    }
+    if (config.type === 'compare-money') {
+      syncCompareMoney(config.compareKey, value);
+      recalcCompare();
+      return;
+    }
+    if (config.type === 'compare-year') {
+      compareState[config.compareKey === 'start' ? 'startYear' : 'endYear'] = value;
+      normalizeCompareYears();
     }
   }
 
@@ -3461,7 +5460,9 @@
     const config = heroNumberConfig(key);
     if (!config) return;
     event.preventDefault();
-    const fallback = config.type === 'period-money' ? periodState[config.periodKey]
+    const fallback = config.type === 'compare-money' ? compareState[config.compareKey]
+      : config.type === 'compare-year' ? compareState[config.compareKey === 'start' ? 'startYear' : 'endYear']
+      : config.type === 'period-money' ? periodState[config.periodKey]
       : config.type === 'historical-money' ? historicalState.amount
         : config.type === 'rolling-span' ? rollingState.span
           : state[key] ?? config.min;
@@ -3475,7 +5476,9 @@
     const config = heroNumberConfig(key);
     if (!config) return;
     event.preventDefault();
-    const fallback = config.type === 'period-money' ? periodState[config.periodKey]
+    const fallback = config.type === 'compare-money' ? compareState[config.compareKey]
+      : config.type === 'compare-year' ? compareState[config.compareKey === 'start' ? 'startYear' : 'endYear']
+      : config.type === 'period-money' ? periodState[config.periodKey]
       : config.type === 'historical-money' ? historicalState.amount
         : config.type === 'rolling-span' ? rollingState.span
           : state[key] ?? config.min;
@@ -3490,13 +5493,18 @@
       'years',
       'contrib',
       'rate',
+      'inflation',
       'hist-amount',
       'hist-start-year',
       'rolling-span',
       'period-amount',
       'period-start-year',
       'period-end-year',
-      'period-monthly'
+      'period-monthly',
+      'compare-amount',
+      'compare-start-year',
+      'compare-end-year',
+      'compare-monthly'
     ].forEach(key => {
       const input = document.getElementById(key);
       if (!input) return;
@@ -3508,6 +5516,12 @@
   function normalizeInlineInput(key,type){
     const el=document.getElementById(key);
     if(!el)return;
+    if (key === 'inflation') {
+      setInflationRate(el.value);
+      if (state.inflationAdjusted) recalc();
+      else setProjectedLabels();
+      return;
+    }
     if(type==='money') el.value=Math.round(state[key]).toLocaleString();
     else if(type==='pct') el.value=fmtPct(state[key]).replace('%','');
     else el.value=state[key];
@@ -3741,7 +5755,7 @@
 
   // ── Init ──
   bindHeroNumberSteppers();
-  ['initial','years','contrib','rate'].forEach(id=>autosizeInput(document.getElementById(id)));
+  ['initial','years','contrib','rate','compare-amount','compare-start-year','compare-end-year','compare-monthly'].forEach(id=>autosizeInput(document.getElementById(id)));
   recalc();
 </script>
 </body>

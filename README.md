@@ -1,13 +1,18 @@
 # Compound Investment Returns Tracker
 
-A standalone, browser-based investment return calculator with four modes:
+A standalone, browser-based investment return calculator with five modes:
 
 - **Projected returns**: forward-looking compound-interest projections with lump sum, monthly contributions, inflation adjustment, contribution timing, and animated contribution-versus-gain charts.
-- **Historical backtests**: real historical performance for SPY and Magnificent 7 stocks, with both lump sum and monthly DCA strategies.
-- **Rolling returns**: long-history S&P 500 rolling return analysis, including rolling CAGR charts, total-return windows, and a return distribution view.
+- **Historical backtests**: real historical performance for SPY, selected ETFs, and Magnificent 7 stocks, with both lump sum and monthly DCA strategies.
+- **Rolling returns**: selectable ticker rolling-return analysis, defaulting to an SPY-labeled long-history S&P 500 proxy, with rolling CAGR charts, total-return windows, and a return distribution view.
 - **Period deep dives**: inspect a selected S&P 500 rolling window with initial investment, monthly contributions, an investment-growth chart, and annual-return bars.
+- **Compare assets**: normalized return comparisons across 2 to 4 selected ETFs or Mag 7 stocks, with lump sum and monthly DCA strategies.
 
 The calculator is designed around editable hero text. Numerical fields in the hero can be typed into, changed with the arrow keys, or adjusted with the mouse/trackpad wheel.
+
+Projected mode includes an **Inflation adjustment** hero toggle. When the toggle is on, the projected result, chips, charts, milestones, and summary panels are shown in today's-dollar purchasing power using the inflation rate. The rate is editable in the hero card or with the inflation slider; when the toggle is off, those same surfaces use nominal projected dollars.
+
+The default UI theme is light mode. A compact theme toggle remains in the header for dark mode.
 
 Repository:
 
@@ -45,14 +50,18 @@ Historical backtests currently include:
 
 | Symbol | User-facing name | First saved date | Latest saved date | Rows |
 | --- | --- | ---: | ---: | ---: |
-| SPY | S&P 500 ETF proxy | 1993-01-29 | 2026-06-05 | 8,395 |
-| AAPL | Apple | 1980-12-12 | 2026-06-05 | 11,462 |
-| MSFT | Microsoft | 1986-03-13 | 2026-06-05 | 10,136 |
-| NVDA | NVIDIA | 1999-01-22 | 2026-06-05 | 6,885 |
-| AMZN | Amazon | 1997-05-15 | 2026-06-05 | 7,310 |
-| GOOGL | Alphabet | 2004-08-19 | 2026-06-05 | 5,484 |
-| META | Meta Platforms | 2012-05-18 | 2026-06-05 | 3,532 |
-| TSLA | Tesla | 2010-06-29 | 2026-06-05 | 4,009 |
+| SPY | S&P 500 ETF proxy | 1993-01-29 | 2026-06-09 | 8,397 |
+| VTI | Vanguard Total Stock Market ETF | 2001-06-15 | 2026-06-09 | 6,282 |
+| SCHD | Schwab U.S. Dividend Equity ETF | 2011-10-20 | 2026-06-09 | 3,679 |
+| VGT | Vanguard Information Technology ETF | 2004-01-30 | 2026-06-09 | 5,625 |
+| QQQ | Invesco QQQ Trust | 1999-03-10 | 2026-06-09 | 6,855 |
+| AAPL | Apple | 1980-12-12 | 2026-06-09 | 11,464 |
+| MSFT | Microsoft | 1986-03-13 | 2026-06-09 | 10,138 |
+| NVDA | NVIDIA | 1999-01-22 | 2026-06-09 | 6,887 |
+| AMZN | Amazon | 1997-05-15 | 2026-06-09 | 7,312 |
+| GOOGL | Alphabet | 2004-08-19 | 2026-06-09 | 5,486 |
+| META | Meta Platforms | 2012-05-18 | 2026-06-09 | 3,534 |
+| TSLA | Tesla | 2010-06-29 | 2026-06-09 | 4,011 |
 
 SPY is used as the S&P 500 proxy for historical backtests.
 
@@ -62,10 +71,11 @@ The primary inputs live directly inside the hero sentence for each mode:
 
 | Mode | Hero inputs |
 | --- | --- |
-| Projected | Initial investment, investment period, monthly contribution, annual return |
+| Projected | Initial investment, investment period, additional contribution with month/year interval, annual return |
 | Historical Backtest | Lump sum/monthly strategy, investment amount, asset, start year |
-| Rolling Returns | Rolling window length |
+| Rolling Returns | Rolling window length, ticker |
 | Period Deep Dive | Initial investment, start year, end year, monthly contribution |
+| Compare Assets | Initial investment, start year, end year, lump sum/monthly DCA strategy, selected assets |
 
 Hero numerical inputs support:
 
@@ -78,15 +88,65 @@ Current hero step sizes:
 
 | Field type | Step | Limit |
 | --- | ---: | --- |
-| Projected initial investment | $1,000 | $0 to $10,000,000 |
-| Projected monthly contribution | $100 | $0 to $100,000 |
+| Projected initial investment | $5,000 | $0 to $10,000,000 |
+| Projected additional contribution | $100 | $0 to $100,000 |
 | Historical or Period investment amount | $100 | $1 to $1,000,000 |
 | Period monthly contribution | $100 | $0 to $100,000 |
+| Compare initial investment | $5,000 | $1 to $1,000,000 |
+| Compare monthly contribution | $100 | $0 to $100,000 |
 | Projected years | 1 year | 1 to 50 years |
 | Historical start year | 1 year | Available asset history |
 | Rolling window | 1 year | 1 to 30 years |
 | Period start/end years | 1 year | Available S&P 500 Composite history |
+| Compare start/end years | 1 year | Common available asset history |
 | Annual return rate | 0.1% | 0% to 20% |
+
+## Compare Assets Mode
+
+Compare Assets uses the same Yahoo Finance adjusted-close dataset as Historical Backtest.
+
+Supported comparison assets:
+
+```text
+SPY, VTI, SCHD, VGT, QQQ, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+```
+
+Default selected assets:
+
+```text
+SPY, VTI, QQQ
+```
+
+Selection rules:
+
+- Choose at least 2 and at most 4 assets.
+- ETF pills appear first, followed by Mag 7 stock pills.
+- Clicking a selected asset removes it unless only 2 assets remain.
+- Clicking an unselected asset adds it unless 4 assets are already selected.
+- When 4 assets are selected, the remaining unselected pills stay visible but disabled.
+
+Full-period comparison rule:
+
+- Compare mode is apples-to-apples by default.
+- The app computes the earliest clean full-year start shared by the selected assets.
+- If the selected start year is earlier than that common start, incomplete assets are flagged and excluded from the winner, cards, and charts until the user resolves the warning.
+- The warning offers two actions: use the common start year, or remove unavailable assets.
+
+Compare calculation rules:
+
+- Start date: first trading day on or after January 1 of the selected start year.
+- End date: latest saved trading day within the selected end year.
+- Lump sum: buy once at the start date.
+- Monthly DCA: buy the initial amount at the start date, then buy monthly on the first available trading day on or after each monthly buy date.
+- Winner ranking is based on final portfolio value.
+- Each asset card shows final value, total return, CAGR, best calendar year, worst calendar year, and rank.
+
+Compare charts:
+
+- Main chart: normalized growth of the same starting dollars, one line per selected eligible asset.
+- Main tooltip: shows all selected eligible assets at the hovered year, sorted by portfolio value.
+- Annual chart: grouped bars on desktop by default; heatmap on mobile by default. Positive returns are above 0%, negative returns below 0%.
+- The annual chart uses calendar-year adjusted-close asset returns so annual return comparison stays asset-to-asset comparable even when the portfolio strategy is monthly DCA.
 
 ## Historical Price Data
 
@@ -119,9 +179,25 @@ Refresh script:
 scripts/fetch_historical_prices.py
 ```
 
-## Long-History S&P 500 Rolling Returns
+## Rolling Returns
 
-Rolling Returns uses:
+Rolling Returns defaults to **SPY**, but that option intentionally uses the long-history S&P 500 Composite total-return proxy rather than only the SPY ETF's 1993-forward trading history. This gives the default rolling-return view the full 1871-forward S&P history while keeping SPY as the familiar user-facing S&P 500 selection.
+
+The other Rolling Returns ticker options use their saved Yahoo Finance adjusted-close rows:
+
+```text
+SPY, VTI, SCHD, VGT, QQQ, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+```
+
+For those ETF and stock tickers, rolling windows use the saved Yahoo Finance adjusted-close rows in:
+
+```text
+data/historical-prices.json
+```
+
+Unsupported long windows are disabled when the selected non-SPY asset does not have enough saved history.
+
+The long-history S&P 500 Composite dataset powers the default SPY rolling-return view and **Period Deep Dive**:
 
 ```text
 data/sp500-composite-total-return.json
@@ -131,7 +207,7 @@ The file contains:
 
 | Symbol | User-facing name | First saved date | Latest saved date | Rows |
 | --- | --- | ---: | ---: | ---: |
-| SP500TR | S&P 500 Composite Total Return | 1871-01-01 | 2026-06-05 | 9,860 |
+| SP500TR | S&P 500 Composite Total Return | 1871-01-01 | 2026-06-09 | 9,862 |
 
 The long-history source is Robert Shiller's public S&P Composite/S&P 500 monthly data, via the maintained CSV mirror from `datasets/s-and-p-500`:
 
@@ -152,7 +228,7 @@ For rolling returns, the app builds a nominal total-return index:
 monthly total return = (current price + current annual dividend / 12) / previous price
 ```
 
-Rolling windows are measured from the first available trading day on or after January 1 of the start year to the first available trading day on or after January 1 of the end boundary year. For example, a 10-year window labeled `1999-2009` is measured from early January 1999 to early January 2009, so it covers roughly the calendar years 1999 through 2008.
+Rolling windows are measured from the first available trading day on or after January 1 of the start year to the first available trading day on or after January 1 of the end boundary year. The visible chart label shows the included calendar years; for example, a 10-year window displays as `1999-2008`, while the tooltip clarifies that it was measured from January 1999 to January 2009.
 
 Double-clicking a rolling-return bar opens **Period Deep Dive** with that window pre-populated. The deep dive then shows:
 
@@ -165,7 +241,7 @@ Important caveats:
 - Pre-1957 history reflects predecessor S&P Composite-style indexes, not the modern 500-stock S&P 500.
 - Shiller's dividend data is monthly/interpolated and is used here to approximate reinvested-dividend total return.
 - From SPY inception onward, the file splices in SPY adjusted close scaled onto the Shiller total-return index so modern rolling windows remain dividend-aware through the latest saved ETF data.
-- This long-history dataset is used for Rolling Returns and Period Deep Dive. Historical asset backtests use Yahoo Finance adjusted-close data.
+- The SPY option in Rolling Returns and Period Deep Dive use this long-history dataset. Other Rolling Returns tickers and Historical Backtest use Yahoo Finance adjusted-close data.
 
 ## Why Adjusted Close
 
@@ -193,6 +269,31 @@ If the selected start date is not a trading day, the app uses the first availabl
 
 If the selected asset was not public yet, the app uses the first saved trading date and shows that date in the UI.
 
+## Methodology, Assumptions, And Disclaimer
+
+Core formulas:
+
+```text
+lump sum shares = investment / adjusted close on start date
+ending value = shares * adjusted close on end date
+total return = ending value / invested capital - 1
+CAGR = (ending value / invested capital) ^ (1 / years) - 1
+inflation-adjusted value = nominal value / (1 + inflation rate) ^ years
+```
+
+Assumptions and limitations:
+
+- Adjusted close is used to reflect splits, dividends, and corporate actions.
+- Taxes, fees, bid/ask spreads, slippage, account restrictions, and behavioral timing decisions are excluded.
+- DCA buys use the first available trading day on or after each scheduled buy date.
+- Inflation adjustment in Projected mode is a user-provided assumption, not a CPI forecast.
+- Historical data may lag the current date by the latest completed trading day and may vary by source or symbol history.
+- Past performance does not predict future returns.
+
+Disclaimer:
+
+This calculator is for education and scenario analysis only. It is not financial, investment, tax, or legal advice, and it is not a recommendation to buy, sell, or hold any security.
+
 ## Refreshing Data
 
 Refresh historical prices:
@@ -207,10 +308,16 @@ Refresh the long-history S&P 500 rolling return dataset after historical prices 
 python3 scripts/fetch_sp500_composite_returns.py
 ```
 
-The current saved data was fetched at:
+The current saved historical price data was fetched at:
 
 ```text
-2026-06-08T01:17:30.661406+00:00
+2026-06-10T00:56:11.862484+00:00
+```
+
+The current saved long-history rolling-return data was fetched at:
+
+```text
+2026-06-10T00:57:44.367111+00:00
 ```
 
 ## Validation

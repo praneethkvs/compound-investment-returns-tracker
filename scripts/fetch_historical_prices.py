@@ -17,6 +17,10 @@ from pathlib import Path
 
 SYMBOLS = {
     "SPY": "S&P 500 ETF proxy",
+    "VTI": "Vanguard Total Stock Market ETF",
+    "SCHD": "Schwab U.S. Dividend Equity ETF",
+    "VGT": "Vanguard Information Technology ETF",
+    "QQQ": "Invesco QQQ Trust",
     "AAPL": "Apple",
     "MSFT": "Microsoft",
     "NVDA": "NVIDIA",
