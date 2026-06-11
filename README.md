@@ -12,7 +12,9 @@ The calculator is designed around editable hero text. Numerical fields in the he
 
 Projected mode includes an **Inflation adjustment** hero toggle. When the toggle is on, the projected result, chips, charts, milestones, and summary panels are shown in today's-dollar purchasing power using the inflation rate. The rate is editable in the hero card or with the inflation slider; when the toggle is off, those same surfaces use nominal projected dollars.
 
-The default UI theme is light mode. A compact theme toggle remains in the header for dark mode.
+The default UI theme is light mode. A compact icon-only theme toggle remains in the header for dark mode.
+
+The page includes a methodology/trust section and a professional footer with source notes, data freshness, methodology links, repository link, and financial-disclaimer language.
 
 Repository:
 
@@ -34,14 +36,33 @@ Then open:
 http://127.0.0.1:4173/investment-calculator.html
 ```
 
+## Deployment
+
+The app deploys as a static Vercel project. `index.html` sends root traffic to the calculator, while `vercel.json` enables clean URLs and sets a short cache header for JSON data files.
+
+Preview deploy:
+
+```bash
+npx vercel deploy
+```
+
+Production deploy:
+
+```bash
+npx vercel deploy --prod
+```
+
 ## Project Files
 
 ```text
+index.html                              # Root entry point that opens the calculator
 investment-calculator.html              # Main standalone app
 data/historical-prices.json             # Yahoo Finance adjusted-close history
 data/sp500-composite-total-return.json  # Long-history S&P 500 total-return series
 scripts/fetch_historical_prices.py      # Refreshes historical asset prices
 scripts/fetch_sp500_composite_returns.py # Builds long-history rolling return data
+vercel.json                            # Static deployment config
+.vercelignore                          # Files ignored by Vercel uploads
 ```
 
 ## Included Assets
@@ -100,6 +121,28 @@ Current hero step sizes:
 | Period start/end years | 1 year | Available S&P 500 Composite history |
 | Compare start/end years | 1 year | Common available asset history |
 | Annual return rate | 0.1% | 0% to 20% |
+
+## Responsive UX
+
+Desktop uses a pill-style mode switcher across the top of the hero. Each mode tab has a hover/focus tooltip explaining when to use that mode.
+
+Mobile uses a single pill-style mode dropdown instead of a horizontally scrolling tab list. This keeps the calculator mode control inside the viewport and reduces hero clutter on narrow screens.
+
+The app also adjusts hero typography, chart width, metric-card grids, trust cards, and footer layout at mobile widths to avoid page-level horizontal overflow.
+
+## Trust And Footer
+
+The app has two trust surfaces:
+
+- A **Methodology and trust** section after the calculator controls, covering sources, assumptions, inflation, formulas, limitations, and disclaimer.
+- A footer summarizing the product purpose, sources, saved-through date, methodology/disclaimer review date, and GitHub repository.
+
+Footer links include:
+
+- Calculator
+- Methodology
+- GitHub
+- Not Financial Advice
 
 ## Compare Assets Mode
 
