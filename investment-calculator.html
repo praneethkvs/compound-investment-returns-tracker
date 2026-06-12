@@ -292,6 +292,21 @@
     caret-color: var(--accent2);
     transition: border-color 0.25s, color 0.25s;
   }
+  .blank-input.hero-stepper,
+  .metric-rate-input.hero-stepper {
+    cursor: ns-resize;
+  }
+  .blank-input.hero-stepper:hover,
+  .metric-rate-input.hero-stepper:hover {
+    color: var(--accent2);
+    border-bottom-color: var(--accent2);
+  }
+  .blank-input.is-scrubbing,
+  .metric-rate-input.is-scrubbing {
+    color: var(--accent2);
+    border-bottom-color: var(--accent2);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--accent2) 42%, transparent);
+  }
   .blank-input:focus-visible {
     outline: none;
   }
@@ -337,16 +352,34 @@
     z-index: 40;
     display: none;
     grid-template-columns: repeat(4, minmax(88px, 1fr));
+    align-content: start;
     gap: 8px;
     width: min(520px, calc(100vw - 32px));
+    max-height: min(360px, calc(100vh - 32px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 10px;
     border: 1px solid var(--border-strong);
     border-radius: 12px;
     background: color-mix(in srgb, var(--surface) 94%, transparent);
     box-shadow: var(--shadow);
     backdrop-filter: blur(24px);
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+  }
+  .asset-menu::-webkit-scrollbar { width: 8px; }
+  .asset-menu::-webkit-scrollbar-track { background: transparent; }
+  .asset-menu::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--accent) 72%, transparent);
+    border-radius: 999px;
   }
   .asset-menu.open { display: grid; }
+  .ticker-select-menu {
+    z-index: 1002;
+    grid-template-columns: repeat(3, minmax(86px, 1fr));
+    width: min(390px, calc(100vw - 32px));
+    max-height: min(300px, calc(100vh - 32px));
+  }
   .asset-option {
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -816,6 +849,14 @@
   .chart-tooltip.below.show {
     transform: translate(-50%, 20px) scale(1);
   }
+  .chart-tooltip.mode-tooltip {
+    min-width: 250px;
+    max-width: min(360px, calc(100vw - 28px));
+    transform: translateY(-6px) scale(0.98);
+  }
+  .chart-tooltip.mode-tooltip.show {
+    transform: translateY(0) scale(1);
+  }
   .tooltip-label {
     font-size: 10px;
     letter-spacing: 0.12em;
@@ -851,8 +892,19 @@
     display: flex; flex-direction: column; align-items: center; gap: 8px;
     width: 100%;
     margin-top: 36px;
+    max-height: 64px;
+    overflow: hidden;
     color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
     animation: fadeUp 0.6s 0.9s ease both;
+    transition: opacity 0.24s ease, transform 0.24s ease, max-height 0.24s ease, margin-top 0.24s ease;
+  }
+  .scroll-hint.is-hidden {
+    opacity: 0;
+    transform: translateY(-8px);
+    max-height: 0;
+    margin-top: 0;
+    pointer-events: none;
+    visibility: hidden;
   }
   .scroll-arrow {
     width: 18px; height: 18px;
@@ -1159,7 +1211,11 @@
     gap: 0 0.22em;
   }
   .compare-asset-select {
-    appearance: auto;
+    appearance: none;
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.18em;
     max-width: 5.5em;
     border: 0;
     border-bottom: 2px solid var(--accent);
@@ -1173,14 +1229,17 @@
     padding: 0 0.42em 0.02em 0;
     text-align: center;
   }
+  .compare-asset-select::after {
+    content: '';
+    width: 0.22em;
+    height: 0.22em;
+    border-right: 0.06em solid currentColor;
+    border-bottom: 0.06em solid currentColor;
+    transform: translateY(-0.13em) rotate(45deg);
+  }
   .compare-asset-select:focus {
     border-bottom-color: var(--accent2);
     color: var(--accent);
-  }
-  .compare-asset-select option {
-    background: var(--surface);
-    color: var(--text);
-    font-family: 'DM Mono', monospace;
   }
   .compare-asset-token {
     display: inline-flex;
@@ -1925,6 +1984,10 @@
     .compare-asset-token {
       display: inline-flex;
     }
+    .blank-input.hero-stepper,
+    .metric-rate-input.hero-stepper {
+      touch-action: none;
+    }
     .sentence-button.asset,
     .compare-asset-select {
       font-size: inherit;
@@ -2132,6 +2195,7 @@
   </div>
 
   <div class="asset-menu historical-only" id="hist-asset-menu" role="menu"></div>
+  <div class="asset-menu ticker-select-menu" id="ticker-select-menu" role="menu"></div>
 
   <div class="sentence-wrap rolling-only" id="rolling-sentence">
     <span class="sw-chunk">Average&nbsp;annual&nbsp;returns</span>
@@ -2147,20 +2211,7 @@
     </span>
     <span class="sw-chunk">window&nbsp;in</span>
     <span class="sw-chunk">
-      <select class="compare-asset-select rolling-asset-select" id="rolling-asset-select" aria-label="Rolling returns ticker" onchange="setRollingAsset(this.value)">
-        <option value="SPY">SPY</option>
-        <option value="VTI">VTI</option>
-        <option value="SCHD">SCHD</option>
-        <option value="VGT">VGT</option>
-        <option value="QQQ">QQQ</option>
-        <option value="AAPL">AAPL</option>
-        <option value="MSFT">MSFT</option>
-        <option value="NVDA">NVDA</option>
-        <option value="AMZN">AMZN</option>
-        <option value="GOOGL">GOOGL</option>
-        <option value="META">META</option>
-        <option value="TSLA">TSLA</option>
-      </select>
+      <button class="compare-asset-select rolling-asset-select" id="rolling-asset-button" type="button" aria-label="Rolling returns ticker" aria-haspopup="true" aria-expanded="false" onclick="openTickerSelectMenu(event, 'rolling')">SPY</button>
     </span>
     <span class="sw-chunk">history</span>
   </div>
@@ -2863,8 +2914,21 @@
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function updateScrollHintVisibility() {
+    const hint = document.querySelector('.scroll-hint');
+    const calculator = document.getElementById('calculator');
+    if (!hint || !calculator) return;
+
+    const calculatorTop = calculator.getBoundingClientRect().top;
+    const shouldHide = window.scrollY > 56 || calculatorTop < -28;
+    hint.classList.toggle('is-hidden', shouldHide);
+    hint.setAttribute('aria-hidden', String(shouldHide));
+  }
+
   function setMode(mode) {
     if (!['projected', 'historical', 'rolling', 'period', 'compare'].includes(mode)) mode = 'projected';
+    closeTickerSelectMenu();
+    closeAssetMenu();
     appMode = mode;
     document.body.dataset.mode = mode;
     if (mode !== 'compare') restoreDefaultMetricCards();
@@ -2884,6 +2948,7 @@
     };
     document.getElementById('section-label').textContent = copy[mode][0];
     document.querySelector('.scroll-hint span').textContent = copy[mode][1];
+    updateScrollHintVisibility();
     const metricToggle = document.getElementById('metric-card-1');
     if (metricToggle) {
       metricToggle.tabIndex = mode === 'projected' ? 0 : -1;
@@ -2928,7 +2993,7 @@
   };
 
   const scenarioRates = { steady: 4, balanced: 7, growth: 10, high: 13 };
-  const assetOrder = ['SPY','VTI','SCHD','VGT','QQQ','AAPL','MSFT','NVDA','AMZN','GOOGL','META','TSLA'];
+  const assetOrder = ['SPY','VTI','SCHD','VGT','QQQ','XLK','XLP','XLV','XLU','VUG','VTV','IWF','IJG','VIG','IJR','VO','VYM','IWM','VB','AAPL','MSFT','NVDA','AMZN','GOOGL','META','TSLA'];
   let appMode = 'projected';
   let heroChartMode = 'area';
   let heroChartPayload = null;
@@ -2963,7 +3028,7 @@
     annualView: null,
     annualViewTouched: false
   };
-  const compareEtfs = ['SPY', 'VTI', 'SCHD', 'VGT', 'QQQ'];
+  const compareEtfs = ['SPY','VTI','SCHD','VGT','QQQ','XLK','XLP','XLV','XLU','VUG','VTV','IWF','IJG','VIG','IJR','VO','VYM','IWM','VB'];
   const compareColors = ['#7df9c8', '#c8f542', '#b7a7ff', '#ff78a5'];
   const compareLineDashes = ['', '9 8', '1 10', '3 7'];
   let compareAnnualTooltipRows = {};
@@ -3000,8 +3065,7 @@
     `;
     const inflation = document.getElementById('inflation');
     if (inflation) {
-      inflation.addEventListener('wheel', event => handleHeroNumberWheel(event, 'inflation'), { passive: false });
-      inflation.addEventListener('keydown', event => handleHeroNumberKey(event, 'inflation'));
+      bindHeroNumberInput(inflation, 'inflation');
       setInflationRate(state.inflation);
     }
   }
@@ -3568,17 +3632,17 @@
     const tooltip = document.getElementById('hero-chart-tooltip');
     const copy = modeTooltipCopy[mode];
     if (!tooltip || !copy) return;
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      hideHeroChartTooltip();
+      return;
+    }
 
-    const anchor = event.currentTarget || event.target;
-    const rect = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
-    const clientX = event.clientX || (rect ? rect.left + rect.width / 2 : window.innerWidth / 2);
-    const clientY = event.clientY || (rect ? rect.top : 120);
-
+    tooltip.classList.add('mode-tooltip');
     tooltip.innerHTML = `
       <div class="tooltip-label">${copy.title}</div>
       <div class="tooltip-copy">${copy.body}</div>
     `;
-    positionHeroTooltip(tooltip, clientX, clientY);
+    positionModeTooltip(tooltip);
   }
 
   function showInfoTooltip(event, key) {
@@ -3588,43 +3652,62 @@
 
     const anchor = event.currentTarget || event.target;
     const rect = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
-    const clientX = event.clientX || (rect ? rect.left + rect.width / 2 : window.innerWidth / 2);
-    const clientY = event.clientY || (rect ? rect.top : 120);
+    const clientX = rect ? rect.left + rect.width / 2 : (event.clientX || window.innerWidth / 2);
+    const clientY = rect ? rect.top : (event.clientY || 120);
 
     tooltip.innerHTML = `
       <div class="tooltip-label">${copy.title}</div>
       <div class="tooltip-copy">${copy.body}</div>
     `;
-    positionHeroTooltip(tooltip, clientX, clientY);
+    positionHeroTooltip(tooltip, clientX, clientY, { anchorRect: rect });
   }
 
   function hideHeroChartTooltip() {
     const tooltip = document.getElementById('hero-chart-tooltip');
-    if (tooltip) tooltip.classList.remove('show', 'below');
+    if (tooltip) tooltip.classList.remove('show', 'below', 'mode-tooltip');
     clearRollingBarHover();
     clearCompareHighlight();
   }
 
-  function positionHeroTooltip(tooltip, clientX, clientY) {
-    tooltip.classList.remove('below');
+  function positionHeroTooltip(tooltip, clientX, clientY, options = {}) {
+    tooltip.classList.remove('below', 'mode-tooltip');
     tooltip.classList.add('show');
     const tooltipRect = tooltip.getBoundingClientRect();
     const viewportPadding = 14;
+    const anchorRect = options.anchorRect || null;
     const minX = viewportPadding + tooltipRect.width / 2;
     const maxX = window.innerWidth - viewportPadding - tooltipRect.width / 2;
     const nextX = Math.max(minX, Math.min(maxX, clientX));
-    const absoluteTopIfAbove = clientY - tooltipRect.height - 18;
-    const shouldFlipBelow = absoluteTopIfAbove < viewportPadding;
+    const anchorTop = anchorRect ? anchorRect.top : clientY;
+    const anchorBottom = anchorRect ? anchorRect.bottom : clientY;
+    const spaceAbove = anchorTop - viewportPadding;
+    const spaceBelow = window.innerHeight - anchorBottom - viewportPadding;
+    const shouldFlipBelow = spaceAbove < tooltipRect.height + 18 && spaceBelow >= spaceAbove;
+    const nextY = shouldFlipBelow ? anchorBottom : anchorTop;
     tooltip.classList.toggle('below', shouldFlipBelow);
     tooltip.style.left = `${nextX}px`;
-    tooltip.style.top = `${Math.max(viewportPadding, Math.min(window.innerHeight - viewportPadding, clientY))}px`;
+    tooltip.style.top = `${Math.max(viewportPadding, Math.min(window.innerHeight - viewportPadding, nextY))}px`;
+  }
+
+  function positionModeTooltip(tooltip) {
+    tooltip.classList.remove('below');
+    tooltip.classList.add('show', 'mode-tooltip');
+
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const navRect = document.querySelector('nav')?.getBoundingClientRect();
+    const viewportPadding = 18;
+    const x = Math.max(viewportPadding, window.innerWidth - tooltipRect.width - viewportPadding);
+    const y = Math.max(viewportPadding, (navRect?.bottom || 0) + 4);
+
+    tooltip.style.left = `${x}px`;
+    tooltip.style.top = `${y}px`;
   }
 
   // ── Historical Backtests ──
   async function loadHistoricalData() {
     if (historicalData) return historicalData;
     try {
-      const response = await fetch('data/historical-prices.json');
+      const response = await fetch('data/historical-prices.json', { cache: 'no-store' });
       if (!response.ok) throw new Error('Historical data request failed');
       historicalData = await response.json();
       populateHistoricalAssets();
@@ -3634,6 +3717,7 @@
       if (appMode === 'rolling') recalcRolling();
       if (appMode === 'compare') recalcCompare();
     } catch (error) {
+      console.error('Could not load historical price data:', error);
       document.getElementById('result-label').textContent = 'Historical Data Unavailable';
       document.getElementById('result').textContent = '—';
       document.getElementById('hist-data-note').textContent = 'Could not load data/historical-prices.json. Run this page through the local server.';
@@ -3644,12 +3728,13 @@
   async function loadRollingData() {
     if (rollingData) return rollingData;
     try {
-      const response = await fetch('data/sp500-composite-total-return.json');
+      const response = await fetch('data/sp500-composite-total-return.json', { cache: 'no-store' });
       if (!response.ok) throw new Error('Rolling data request failed');
       rollingData = await response.json();
       if (appMode === 'rolling') recalcRolling();
       if (appMode === 'period') recalcPeriod();
     } catch (error) {
+      console.error('Could not load rolling return data:', error);
       document.getElementById('result-label').textContent = 'Rolling Data Unavailable';
       document.getElementById('result').textContent = '—';
       document.getElementById('rolling-data-note').textContent = 'Could not load data/sp500-composite-total-return.json. Run this page through the local server.';
@@ -4047,21 +4132,95 @@
     return `${symbols.slice(0, -1).join(', ')}, and ${symbols[symbols.length - 1]}`;
   }
 
+  function tickerMenuSymbols(context, index = 0, currentSymbol = '') {
+    const available = historicalData
+      ? assetOrder.filter(symbol => historicalData.assets[symbol])
+      : assetOrder;
+    if (context !== 'compare') return available;
+    return available.filter(symbol => symbol === currentSymbol || !compareState.selected.includes(symbol));
+  }
+
+  function assetOptionLabel(symbol) {
+    const asset = historicalData?.assets?.[symbol];
+    return asset?.name || symbol;
+  }
+
+  function positionFloatingAssetMenu(menu, anchor, preferredWidth = 390) {
+    const rect = anchor.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = window.innerHeight;
+    const menuWidth = Math.min(preferredWidth, viewportWidth - 32);
+    const spaceBelow = viewportHeight - rect.bottom - 16;
+    const spaceAbove = rect.top - 16;
+    const placeAbove = spaceBelow < 190 && spaceAbove > spaceBelow;
+    const maxMenuHeight = menu.classList.contains('ticker-select-menu') ? 300 : 360;
+    const availableHeight = Math.max(160, Math.min(placeAbove ? spaceAbove - 10 : spaceBelow - 10, maxMenuHeight));
+    menu.style.width = `${menuWidth}px`;
+    menu.style.maxHeight = `${availableHeight}px`;
+    menu.style.left = `${Math.min(viewportWidth - menuWidth - 16, Math.max(16, rect.left - 12))}px`;
+    menu.style.top = placeAbove ? `${Math.max(16, rect.top - availableHeight - 10)}px` : `${rect.bottom + 10}px`;
+  }
+
+  function openTickerSelectMenu(event, context, index = 0) {
+    event?.stopPropagation();
+    const menu = document.getElementById('ticker-select-menu');
+    const button = event?.currentTarget;
+    if (!menu || !button) return;
+
+    const isAlreadyOpen = menu.classList.contains('open')
+      && menu.dataset.context === context
+      && menu.dataset.index === String(index);
+    closeTickerSelectMenu();
+    if (isAlreadyOpen) return;
+
+    const currentSymbol = context === 'rolling'
+      ? rollingState.asset
+      : compareState.selected[index];
+    menu.dataset.context = context;
+    menu.dataset.index = String(index);
+    menu.innerHTML = tickerMenuSymbols(context, index, currentSymbol).map(symbol => `
+      <button class="asset-option ${symbol === currentSymbol ? 'active' : ''}" type="button" role="menuitem" onclick="selectTickerFromMenu('${symbol}')">
+        ${symbol}<span>${assetOptionLabel(symbol)}</span>
+      </button>
+    `).join('');
+    menu.classList.add('open');
+    button.setAttribute('aria-expanded', 'true');
+    positionFloatingAssetMenu(menu, button, 390);
+  }
+
+  function closeTickerSelectMenu() {
+    const menu = document.getElementById('ticker-select-menu');
+    if (!menu) return;
+    const { context, index } = menu.dataset;
+    menu.classList.remove('open');
+    if (context === 'rolling') {
+      document.getElementById('rolling-asset-button')?.setAttribute('aria-expanded', 'false');
+    } else if (context === 'compare') {
+      document.querySelector(`[data-compare-asset-index="${index}"]`)?.setAttribute('aria-expanded', 'false');
+    }
+    menu.dataset.context = '';
+    menu.dataset.index = '';
+  }
+
+  function selectTickerFromMenu(symbol) {
+    const menu = document.getElementById('ticker-select-menu');
+    const context = menu?.dataset.context;
+    const index = Number(menu?.dataset.index || 0);
+    if (context === 'rolling') setRollingAsset(symbol);
+    if (context === 'compare') setCompareAssetAt(index, symbol);
+    closeTickerSelectMenu();
+  }
+
   function renderCompareInlineAssets() {
     const host = document.getElementById('compare-selected-inline');
     if (!host || !historicalData) return;
-    const available = assetOrder.filter(symbol => historicalData.assets[symbol]);
     const lastIndex = compareState.selected.length - 1;
     host.innerHTML = compareState.selected.map((symbol, index) => {
       const separator = index === 0 ? '' : `<span class="compare-asset-sep">${index === lastIndex ? (compareState.selected.length > 2 ? ', and' : 'and') : ','}</span>`;
-      const options = available
-        .filter(option => option === symbol || !compareState.selected.includes(option))
-        .map(option => `<option value="${option}" ${option === symbol ? 'selected' : ''}>${option}</option>`)
-        .join('');
       const removeButton = compareState.selected.length > 2
         ? `<button class="compare-asset-remove" type="button" aria-label="Remove ${symbol} from comparison" title="Remove ${symbol}" onclick="removeCompareAsset('${symbol}')">x</button>`
         : '';
-      return `${separator}<span class="compare-asset-token"><select class="compare-asset-select" aria-label="Compare asset ${index + 1}" onchange="setCompareAssetAt(${index}, this.value)">${options}</select>${removeButton}</span>`;
+      return `${separator}<span class="compare-asset-token"><button class="compare-asset-select" type="button" aria-label="Compare asset ${index + 1}" aria-haspopup="true" aria-expanded="false" data-compare-asset-index="${index}" onclick="openTickerSelectMenu(event, 'compare', ${index})">${symbol}</button>${removeButton}</span>`;
     }).join('');
   }
 
@@ -5198,8 +5357,8 @@
       spanInput.value = rollingState.span;
       autosizeInput(spanInput);
     }
-    const assetSelect = document.getElementById('rolling-asset-select');
-    if (assetSelect) assetSelect.value = rollingState.asset;
+    const assetButton = document.getElementById('rolling-asset-button');
+    if (assetButton) assetButton.textContent = rollingState.asset;
     document.querySelectorAll('#rolling-span-pills .freq-pill').forEach(btn => {
       const span = Number(btn.dataset.span);
       const active = span === rollingState.span;
@@ -5345,7 +5504,9 @@
     return Math.max(min, Math.min(max, value));
   }
 
-  function steppedValue(current, direction, config, event) {
+  let activeHeroScrub = null;
+
+  function steppedValue(current, direction, config, event = {}) {
     const step = event.shiftKey ? config.step * (config.shiftMultiplier || 10) : config.step;
     const decimals = Math.max(decimalsForStep(config.step), decimalsForStep(step));
     const next = current + direction * step;
@@ -5410,6 +5571,17 @@
     return Number.isNaN(value) ? fallback : value;
   }
 
+  function heroNumberFallback(key, config) {
+    if (config.type === 'compare-money') return compareState[config.compareKey];
+    if (config.type === 'compare-year') return compareState[config.compareKey === 'start' ? 'startYear' : 'endYear'];
+    if (config.type === 'period-money') return periodState[config.periodKey];
+    if (config.type === 'period-year') return periodState[config.periodKey === 'start' ? 'startYear' : 'endYear'];
+    if (config.type === 'historical-money') return historicalState.amount;
+    if (config.type === 'historical-year') return historicalState.startYear;
+    if (config.type === 'rolling-span') return rollingState.span;
+    return state[key] ?? config.min;
+  }
+
   function applyHeroNumberValue(key, value, config) {
     if (key === 'inflation') {
       syncInflationInput(value);
@@ -5460,12 +5632,7 @@
     const config = heroNumberConfig(key);
     if (!config) return;
     event.preventDefault();
-    const fallback = config.type === 'compare-money' ? compareState[config.compareKey]
-      : config.type === 'compare-year' ? compareState[config.compareKey === 'start' ? 'startYear' : 'endYear']
-      : config.type === 'period-money' ? periodState[config.periodKey]
-      : config.type === 'historical-money' ? historicalState.amount
-        : config.type === 'rolling-span' ? rollingState.span
-          : state[key] ?? config.min;
+    const fallback = heroNumberFallback(key, config);
     const current = parseHeroInputValue(event.currentTarget, fallback);
     const direction = event.deltaY < 0 ? 1 : -1;
     applyHeroNumberValue(key, steppedValue(current, direction, config, event), config);
@@ -5476,15 +5643,79 @@
     const config = heroNumberConfig(key);
     if (!config) return;
     event.preventDefault();
-    const fallback = config.type === 'compare-money' ? compareState[config.compareKey]
-      : config.type === 'compare-year' ? compareState[config.compareKey === 'start' ? 'startYear' : 'endYear']
-      : config.type === 'period-money' ? periodState[config.periodKey]
-      : config.type === 'historical-money' ? historicalState.amount
-        : config.type === 'rolling-span' ? rollingState.span
-          : state[key] ?? config.min;
+    const fallback = heroNumberFallback(key, config);
     const current = parseHeroInputValue(event.currentTarget, fallback);
     const direction = event.key === 'ArrowUp' ? 1 : -1;
     applyHeroNumberValue(key, steppedValue(current, direction, config, event), config);
+  }
+
+  function applyHeroNumberSteps(input, key, count, event = {}) {
+    const config = heroNumberConfig(key);
+    if (!config || count === 0) return;
+    const direction = count > 0 ? 1 : -1;
+    let current = parseHeroInputValue(input, heroNumberFallback(key, config));
+    for (let i = 0; i < Math.abs(count); i += 1) {
+      current = steppedValue(current, direction, config, event);
+      applyHeroNumberValue(key, current, config);
+    }
+  }
+
+  function startHeroNumberScrub(event, key) {
+    if (event.pointerType === 'mouse') return;
+    const config = heroNumberConfig(key);
+    if (!config) return;
+    const input = event.currentTarget;
+    activeHeroScrub = {
+      input,
+      key,
+      pointerId: event.pointerId,
+      lastY: event.clientY,
+      remainder: 0,
+      moved: false
+    };
+    try { input.setPointerCapture(event.pointerId); } catch (error) {}
+  }
+
+  function moveHeroNumberScrub(event, key) {
+    if (!activeHeroScrub || activeHeroScrub.pointerId !== event.pointerId || activeHeroScrub.key !== key) return;
+    const pixelsPerStep = 18;
+    const delta = activeHeroScrub.lastY - event.clientY;
+    activeHeroScrub.lastY = event.clientY;
+    activeHeroScrub.remainder += delta;
+    if (!activeHeroScrub.moved && Math.abs(activeHeroScrub.remainder) < pixelsPerStep) return;
+
+    event.preventDefault();
+    if (!activeHeroScrub.moved) {
+      activeHeroScrub.moved = true;
+      activeHeroScrub.input.blur();
+      activeHeroScrub.input.classList.add('is-scrubbing');
+    }
+
+    const steps = activeHeroScrub.remainder > 0
+      ? Math.floor(activeHeroScrub.remainder / pixelsPerStep)
+      : Math.ceil(activeHeroScrub.remainder / pixelsPerStep);
+    if (steps === 0) return;
+    activeHeroScrub.remainder -= steps * pixelsPerStep;
+    applyHeroNumberSteps(activeHeroScrub.input, key, steps, event);
+  }
+
+  function endHeroNumberScrub(event, key) {
+    if (!activeHeroScrub || activeHeroScrub.pointerId !== event.pointerId || activeHeroScrub.key !== key) return;
+    activeHeroScrub.input.classList.remove('is-scrubbing');
+    try { activeHeroScrub.input.releasePointerCapture(event.pointerId); } catch (error) {}
+    activeHeroScrub = null;
+  }
+
+  function bindHeroNumberInput(input, key) {
+    if (!input || input.dataset.heroStepperBound === 'true') return;
+    input.dataset.heroStepperBound = 'true';
+    input.classList.add('hero-stepper');
+    input.addEventListener('wheel', event => handleHeroNumberWheel(event, key), { passive: false });
+    input.addEventListener('keydown', event => handleHeroNumberKey(event, key));
+    input.addEventListener('pointerdown', event => startHeroNumberScrub(event, key));
+    input.addEventListener('pointermove', event => moveHeroNumberScrub(event, key));
+    input.addEventListener('pointerup', event => endHeroNumberScrub(event, key));
+    input.addEventListener('pointercancel', event => endHeroNumberScrub(event, key));
   }
 
   function bindHeroNumberSteppers() {
@@ -5507,9 +5738,7 @@
       'compare-monthly'
     ].forEach(key => {
       const input = document.getElementById(key);
-      if (!input) return;
-      input.addEventListener('wheel', event => handleHeroNumberWheel(event, key), { passive: false });
-      input.addEventListener('keydown', event => handleHeroNumberKey(event, key));
+      bindHeroNumberInput(input, key);
     });
   }
 
@@ -5681,15 +5910,12 @@
   function toggleAssetMenu() {
     const menu = document.getElementById('hist-asset-menu');
     const button = document.getElementById('hist-asset-button');
+    closeTickerSelectMenu();
     const nextOpen = !menu.classList.contains('open');
     menu.classList.toggle('open', nextOpen);
     button.setAttribute('aria-expanded', String(nextOpen));
     if (nextOpen) {
-      const rect = button.getBoundingClientRect();
-      const viewportWidth = document.documentElement.clientWidth;
-      const menuWidth = Math.min(520, viewportWidth - 32);
-      menu.style.top = `${rect.bottom + 10}px`;
-      menu.style.left = `${Math.min(viewportWidth - menuWidth - 16, Math.max(16, rect.left - 12))}px`;
+      positionFloatingAssetMenu(menu, button, 520);
     }
   }
 
@@ -5699,10 +5925,18 @@
   }
 
   document.addEventListener('click', event => {
-    const menu = document.getElementById('hist-asset-menu');
-    const button = document.getElementById('hist-asset-button');
-    if (!menu || !button) return;
-    if (!menu.contains(event.target) && !button.contains(event.target)) closeAssetMenu();
+    const histMenu = document.getElementById('hist-asset-menu');
+    const histButton = document.getElementById('hist-asset-button');
+    if (histMenu && histButton && !histMenu.contains(event.target) && !histButton.contains(event.target)) closeAssetMenu();
+    const tickerMenu = document.getElementById('ticker-select-menu');
+    const tickerTrigger = event.target.closest?.('.compare-asset-select');
+    if (tickerMenu && !tickerMenu.contains(event.target) && !tickerTrigger) closeTickerSelectMenu();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    closeAssetMenu();
+    closeTickerSelectMenu();
   });
 
   function setFreq(val,btn){
@@ -5756,6 +5990,12 @@
   // ── Init ──
   bindHeroNumberSteppers();
   ['initial','years','contrib','rate','compare-amount','compare-start-year','compare-end-year','compare-monthly'].forEach(id=>autosizeInput(document.getElementById(id)));
+  window.addEventListener('scroll', updateScrollHintVisibility, { passive: true });
+  window.addEventListener('resize', () => {
+    updateScrollHintVisibility();
+    if (window.matchMedia('(max-width: 760px)').matches) hideHeroChartTooltip();
+  });
+  updateScrollHintVisibility();
   recalc();
 </script>
 </body>

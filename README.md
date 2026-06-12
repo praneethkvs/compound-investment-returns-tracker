@@ -71,20 +71,36 @@ Historical backtests currently include:
 
 | Symbol | User-facing name | First saved date | Latest saved date | Rows |
 | --- | --- | ---: | ---: | ---: |
-| SPY | S&P 500 ETF proxy | 1993-01-29 | 2026-06-09 | 8,397 |
-| VTI | Vanguard Total Stock Market ETF | 2001-06-15 | 2026-06-09 | 6,282 |
-| SCHD | Schwab U.S. Dividend Equity ETF | 2011-10-20 | 2026-06-09 | 3,679 |
-| VGT | Vanguard Information Technology ETF | 2004-01-30 | 2026-06-09 | 5,625 |
-| QQQ | Invesco QQQ Trust | 1999-03-10 | 2026-06-09 | 6,855 |
-| AAPL | Apple | 1980-12-12 | 2026-06-09 | 11,464 |
-| MSFT | Microsoft | 1986-03-13 | 2026-06-09 | 10,138 |
-| NVDA | NVIDIA | 1999-01-22 | 2026-06-09 | 6,887 |
-| AMZN | Amazon | 1997-05-15 | 2026-06-09 | 7,312 |
-| GOOGL | Alphabet | 2004-08-19 | 2026-06-09 | 5,486 |
-| META | Meta Platforms | 2012-05-18 | 2026-06-09 | 3,534 |
-| TSLA | Tesla | 2010-06-29 | 2026-06-09 | 4,011 |
+| SPY | S&P 500 ETF proxy | 1993-01-29 | 2026-06-11 | 8,399 |
+| VTI | Vanguard Total Stock Market ETF | 2001-06-15 | 2026-06-11 | 6,284 |
+| SCHD | Schwab U.S. Dividend Equity ETF | 2011-10-20 | 2026-06-11 | 3,681 |
+| VGT | Vanguard Information Technology ETF | 2004-01-30 | 2026-06-11 | 5,627 |
+| QQQ | Invesco QQQ Trust | 1999-03-10 | 2026-06-11 | 6,857 |
+| XLK | Technology Select Sector SPDR Fund | 1998-12-22 | 2026-06-11 | 6,909 |
+| XLP | Consumer Staples Select Sector SPDR Fund | 1998-12-22 | 2026-06-11 | 6,909 |
+| XLV | Health Care Select Sector SPDR Fund | 1998-12-22 | 2026-06-11 | 6,909 |
+| XLU | Utilities Select Sector SPDR Fund | 1998-12-22 | 2026-06-11 | 6,909 |
+| VUG | Vanguard Growth ETF | 2004-01-30 | 2026-06-11 | 5,627 |
+| VTV | Vanguard Value ETF | 2004-01-30 | 2026-06-11 | 5,627 |
+| IWF | iShares Russell 1000 Growth ETF | 2000-05-26 | 2026-06-11 | 6,549 |
+| IJG | iShares S&P Mid-Cap 400 Growth ETF | 1990-12-31 | 2018-01-30 | 6,138 |
+| VIG | Vanguard Dividend Appreciation ETF | 2006-05-02 | 2026-06-11 | 5,060 |
+| IJR | iShares Core S&P Small-Cap ETF | 2000-05-26 | 2026-06-11 | 6,549 |
+| VO | Vanguard Mid-Cap ETF | 2004-01-30 | 2026-06-11 | 5,627 |
+| VYM | Vanguard High Dividend Yield ETF | 2006-11-16 | 2026-06-11 | 4,921 |
+| IWM | iShares Russell 2000 ETF | 2000-05-26 | 2026-06-11 | 6,549 |
+| VB | Vanguard Small-Cap ETF | 2004-01-30 | 2026-06-11 | 5,627 |
+| AAPL | Apple | 1980-12-12 | 2026-06-11 | 11,466 |
+| MSFT | Microsoft | 1986-03-13 | 2026-06-11 | 10,140 |
+| NVDA | NVIDIA | 1999-01-22 | 2026-06-11 | 6,889 |
+| AMZN | Amazon | 1997-05-15 | 2026-06-11 | 7,314 |
+| GOOGL | Alphabet | 2004-08-19 | 2026-06-11 | 5,488 |
+| META | Meta Platforms | 2012-05-18 | 2026-06-11 | 3,536 |
+| TSLA | Tesla | 2010-06-29 | 2026-06-11 | 4,013 |
 
 SPY is used as the S&P 500 proxy for historical backtests.
+
+Note: Yahoo Finance currently returns saved `IJG` adjusted-close rows only through 2018-01-30, so comparison and backtest flows may flag or cap that asset when a later full-period comparison is requested.
 
 ## Interaction Model
 
@@ -151,7 +167,7 @@ Compare Assets uses the same Yahoo Finance adjusted-close dataset as Historical 
 Supported comparison assets:
 
 ```text
-SPY, VTI, SCHD, VGT, QQQ, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+SPY, VTI, SCHD, VGT, QQQ, XLK, XLP, XLV, XLU, VUG, VTV, IWF, IJG, VIG, IJR, VO, VYM, IWM, VB, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
 ```
 
 Default selected assets:
@@ -229,7 +245,7 @@ Rolling Returns defaults to **SPY**, but that option intentionally uses the long
 The other Rolling Returns ticker options use their saved Yahoo Finance adjusted-close rows:
 
 ```text
-SPY, VTI, SCHD, VGT, QQQ, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+SPY, VTI, SCHD, VGT, QQQ, XLK, XLP, XLV, XLU, VUG, VTV, IWF, IJG, VIG, IJR, VO, VYM, IWM, VB, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
 ```
 
 For those ETF and stock tickers, rolling windows use the saved Yahoo Finance adjusted-close rows in:
@@ -250,7 +266,7 @@ The file contains:
 
 | Symbol | User-facing name | First saved date | Latest saved date | Rows |
 | --- | --- | ---: | ---: | ---: |
-| SP500TR | S&P 500 Composite Total Return | 1871-01-01 | 2026-06-09 | 9,862 |
+| SP500TR | S&P 500 Composite Total Return | 1871-01-01 | 2026-06-11 | 9,864 |
 
 The long-history source is Robert Shiller's public S&P Composite/S&P 500 monthly data, via the maintained CSV mirror from `datasets/s-and-p-500`:
 
