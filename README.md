@@ -8,7 +8,7 @@ A standalone, browser-based investment return calculator with five modes:
 - **Period deep dives**: inspect a selected S&P 500 rolling window with initial investment, monthly contributions, an investment-growth chart, and annual-return bars.
 - **Compare assets**: normalized return comparisons across 2 to 4 selected ETFs or Mag 7 stocks, with lump sum and monthly DCA strategies.
 
-The calculator is designed around editable hero text. Numerical fields in the hero can be typed into, changed with the arrow keys, or adjusted with the mouse/trackpad wheel.
+The calculator is designed around editable hero text. Numerical fields in the hero can be typed into, changed with the arrow keys, or adjusted with the mouse/trackpad wheel. The inputs use subtle hover/focus styling instead of floating instructional bubbles, so the hero sentence stays unobstructed.
 
 Projected mode includes an **Inflation adjustment** hero toggle. When the toggle is on, the projected result, chips, charts, milestones, and summary panels are shown in today's-dollar purchasing power using the inflation rate. The rate is editable in the hero card or with the inflation slider; when the toggle is off, those same surfaces use nominal projected dollars.
 
@@ -140,7 +140,7 @@ Current hero step sizes:
 
 ## Responsive UX
 
-Desktop uses a pill-style mode switcher across the top of the hero. Each mode tab has a hover/focus tooltip explaining when to use that mode.
+Desktop uses a pill-style mode switcher across the top of the hero. Mode help appears as a small desktop-only help card near the header, away from the editable hero text.
 
 Mobile uses a single pill-style mode dropdown instead of a horizontally scrolling tab list. This keeps the calculator mode control inside the viewport and reduces hero clutter on narrow screens.
 
@@ -370,13 +370,13 @@ python3 scripts/fetch_sp500_composite_returns.py
 The current saved historical price data was fetched at:
 
 ```text
-2026-06-10T00:56:11.862484+00:00
+2026-06-12T02:48:14.339834+00:00
 ```
 
 The current saved long-history rolling-return data was fetched at:
 
 ```text
-2026-06-10T00:57:44.367111+00:00
+2026-06-12T02:50:24.563223+00:00
 ```
 
 ## Validation
