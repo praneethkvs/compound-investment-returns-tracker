@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Compound logo concept sheet</title>
+  <desc id="desc">Ten vector logo concepts for the compound investment scenario and backtesting app.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f7f1; }
+      .card { fill: #ffffff; stroke: #d9ddd0; stroke-width: 1; }
+      .ink { fill: #101217; }
+      .ink-stroke { stroke: #101217; }
+      .green { fill: #2f7d13; }
+      .green-stroke { stroke: #2f7d13; }
+      .teal { fill: #057a57; }
+      .teal-stroke { stroke: #057a57; }
+      .mint { fill: #7df9c8; }
+      .soft { fill: #ecf3e8; }
+      .muted { fill: #7d8494; }
+      .axis { stroke: #cfd6c7; }
+      .label { fill: #101217; font: 700 18px/1.1 Arial, sans-serif; letter-spacing: .02em; }
+      .sub { fill: #7d8494; font: 700 10px/1.2 Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+      .word { fill: #101217; font: 700 25px Georgia, serif; }
+      .dotword { fill: #2f7d13; }
+      .mono { fill: #101217; font: 700 13px "Courier New", monospace; letter-spacing: .08em; }
+      .line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 7; }
+      .thin { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+      .dash { stroke-dasharray: 7 8; }
+    </style>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#101217" flood-opacity=".09"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1600" height="900"/>
+  <text x="80" y="70" class="label" style="font-size:34px">compound logo concepts</text>
+  <text x="80" y="98" class="sub">vector-friendly directions for the investment calculator</text>
+
+  <!-- 1 -->
+  <g transform="translate(80 140)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(55 54)">
+      <line x1="0" y1="140" x2="150" y2="140" class="thin axis"/>
+      <circle cx="9" cy="140" r="6" class="ink"/>
+      <path d="M9 140 C42 127 78 104 109 67 C125 48 138 30 150 10" class="line green-stroke"/>
+      <circle cx="150" cy="10" r="9" class="green"/>
+      <circle cx="74" cy="109" r="4" class="teal"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">01 curve mark</text>
+  </g>
+
+  <!-- 2 -->
+  <g transform="translate(375 140)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(54 58)">
+      <rect x="3" y="104" width="24" height="58" rx="7" class="soft"/>
+      <rect x="44" y="82" width="24" height="80" rx="7" class="soft"/>
+      <rect x="85" y="48" width="24" height="114" rx="7" class="soft"/>
+      <rect x="126" y="12" width="24" height="150" rx="7" class="soft"/>
+      <path d="M10 132 C42 111 64 104 87 70 C105 44 128 25 151 7" class="line teal-stroke"/>
+      <circle cx="151" cy="7" r="8" class="green"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">02 bars + curve</text>
+  </g>
+
+  <!-- 3 -->
+  <g transform="translate(670 140)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(65 42)">
+      <path d="M96 41 C81 24 49 25 31 45 C7 72 17 122 53 138 C82 151 116 139 128 113" class="thin ink-stroke" style="stroke-width:14"/>
+      <path d="M66 121 C85 102 105 78 121 41" class="line green-stroke"/>
+      <circle cx="125" cy="33" r="10" class="green"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">03 c monogram</text>
+  </g>
+
+  <!-- 4 -->
+  <g transform="translate(965 140)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(50 52)">
+      <path d="M25 0 H0 V160 H25" class="thin ink-stroke" style="stroke-width:8"/>
+      <path d="M135 0 H160 V160 H135" class="thin ink-stroke" style="stroke-width:8"/>
+      <path d="M22 130 C55 111 78 107 104 77 C123 55 139 32 150 14" class="line green-stroke"/>
+      <circle cx="150" cy="14" r="8" class="green"/>
+      <line x1="25" y1="130" x2="135" y2="130" class="thin axis"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">04 time window</text>
+  </g>
+
+  <!-- 5 -->
+  <g transform="translate(1260 140)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(45 58)">
+      <path d="M10 132 C42 122 63 110 86 88" class="line teal-stroke"/>
+      <circle cx="86" cy="88" r="8" class="teal"/>
+      <path d="M90 84 C115 59 139 35 166 8" class="line green-stroke dash"/>
+      <circle cx="166" cy="8" r="8" class="green"/>
+      <path d="M10 160 H168" class="thin axis"/>
+      <path d="M86 33 V162" class="thin ink-stroke" opacity=".25"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">05 backtest + forecast</text>
+  </g>
+
+  <!-- 6 -->
+  <g transform="translate(80 495)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(57 48)">
+      <circle cx="75" cy="80" r="64" class="thin ink-stroke" opacity=".25"/>
+      <circle cx="75" cy="80" r="42" class="thin green-stroke"/>
+      <circle cx="75" cy="80" r="20" class="thin teal-stroke"/>
+      <path d="M30 120 C64 113 100 83 136 24" class="line green-stroke"/>
+      <circle cx="136" cy="24" r="9" class="green"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">06 compounding rings</text>
+  </g>
+
+  <!-- 7 -->
+  <g transform="translate(375 495)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(49 48)">
+      <rect x="0" y="0" width="160" height="160" rx="12" class="soft"/>
+      <path d="M40 0 V160 M80 0 V160 M120 0 V160 M0 40 H160 M0 80 H160 M0 120 H160" class="thin axis" opacity=".75"/>
+      <path d="M18 130 C48 118 69 103 91 73 C111 46 132 31 148 18" class="line teal-stroke"/>
+      <circle cx="148" cy="18" r="8" class="green"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">07 calculator grid</text>
+  </g>
+
+  <!-- 8 -->
+  <g transform="translate(670 495)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(56 54)">
+      <path d="M16 132 L72 132 M44 104 L44 160" class="thin ink-stroke" style="stroke-width:9"/>
+      <path d="M92 50 L145 103 M145 50 L92 103" class="thin green-stroke" style="stroke-width:10"/>
+      <path d="M16 76 C50 70 83 53 123 17" class="line teal-stroke"/>
+      <circle cx="123" cy="17" r="8" class="green"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">08 plus × growth</text>
+  </g>
+
+  <!-- 9 -->
+  <g transform="translate(965 495)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(54 42)">
+      <circle cx="42" cy="52" r="24" class="thin ink-stroke" style="stroke-width:9"/>
+      <circle cx="117" cy="126" r="24" class="thin green-stroke" style="stroke-width:9"/>
+      <path d="M30 146 L134 22" class="thin ink-stroke" style="stroke-width:9"/>
+      <path d="M30 146 C71 114 104 76 143 12" class="line teal-stroke" opacity=".9"/>
+      <circle cx="143" cy="12" r="8" class="green"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">09 percent path</text>
+  </g>
+
+  <!-- 10 -->
+  <g transform="translate(1260 495)" filter="url(#shadow)">
+    <rect class="card" width="260" height="300" rx="16"/>
+    <g transform="translate(50 49)">
+      <rect x="0" y="18" width="160" height="142" rx="14" class="thin ink-stroke" style="stroke-width:8"/>
+      <path d="M0 55 H160" class="thin ink-stroke" style="stroke-width:8"/>
+      <circle cx="43" cy="87" r="5" class="muted"/>
+      <circle cx="80" cy="87" r="5" class="muted"/>
+      <circle cx="117" cy="87" r="5" class="muted"/>
+      <path d="M28 134 C60 122 82 108 103 82 C124 57 141 33 154 5" class="line green-stroke"/>
+      <circle cx="154" cy="5" r="8" class="green"/>
+    </g>
+    <text x="32" y="232" class="word">compound<tspan class="dotword">.</tspan></text>
+    <text x="32" y="260" class="sub">10 time horizon</text>
+  </g>
+</svg>

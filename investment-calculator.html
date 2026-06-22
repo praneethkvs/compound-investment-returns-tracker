@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Compound — Investment Calculator</title>
+<link rel="icon" type="image/svg+xml" href="assets/compound-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -489,6 +490,28 @@
     transform: translateY(-1px);
     outline: none;
   }
+  .metric-label-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .hero-metric .metric-label-row .metric-label-text {
+    display: inline;
+    margin: 0;
+    min-width: 0;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .hero-metric .metric-label-row .info-trigger {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    font-size: 9px;
+  }
   body:not([data-mode="rolling"]) .rolling-info { display: none; }
 
   .hero-metrics {
@@ -511,7 +534,7 @@
   body[data-mode="projected"] .hero-metric.toggle-metric {
     cursor: pointer;
     position: relative;
-    padding-right: 54px;
+    padding-right: 48px;
     transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   }
   body[data-mode="projected"] .hero-metric.toggle-metric::after {
@@ -555,6 +578,17 @@
   }
   body[data-mode="projected"] .hero-metric.toggle-metric:hover {
     transform: translateY(-1px);
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.58;
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric[aria-disabled="true"]:hover {
+    transform: none;
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric[aria-disabled="true"]::after,
+  body[data-mode="projected"] .hero-metric.toggle-metric[aria-disabled="true"]::before {
+    opacity: 0.65;
   }
   .metric-rate-line {
     display: inline-flex;
@@ -612,8 +646,17 @@
     text-transform: none;
   }
   body[data-mode="projected"] .hero-metrics {
-    grid-template-columns: repeat(2, minmax(132px, 1fr));
-    width: min(340px, 100%);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(540px, 100%);
+  }
+  body[data-mode="projected"] .hero-metric {
+    min-width: 0;
+    min-height: 82px;
+  }
+  body[data-mode="projected"] .hero-metric.toggle-metric .metric-label-row .info-trigger {
+    position: absolute;
+    top: 13px;
+    right: 48px;
   }
   body[data-mode="projected"] #metric-card-2,
   body[data-mode="projected"] #metric-card-4 {
@@ -1166,6 +1209,7 @@
 
   /* freq pills */
   .freq-pills { display:flex; gap:8px; flex-wrap:wrap; }
+  .inflation-pills { margin-top: 16px; }
   .freq-pill {
     padding: 7px 16px; border-radius:100px;
     border: 1px solid var(--border);
@@ -1178,6 +1222,18 @@
   .freq-pill.active {
     background: var(--accent); border-color: var(--accent);
     color: var(--pill-active-text);
+  }
+  .freq-pill:disabled,
+  .freq-pill[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.48;
+    border-color: var(--border);
+    color: var(--muted);
+  }
+  .freq-pill:disabled:hover,
+  .freq-pill[aria-disabled="true"]:hover {
+    border-color: var(--border);
+    color: var(--muted);
   }
   .control-note {
     margin-top: 16px;
@@ -1997,20 +2053,16 @@
   .footer-mark {
     width: 62px;
     height: 62px;
-    border: 2px solid var(--text);
-    border-radius: 6px;
+    border-radius: 12px;
     display: grid;
     place-items: center;
-    background:
-      linear-gradient(90deg, color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px),
-      linear-gradient(color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px),
-      color-mix(in srgb, var(--surface) 84%, transparent);
-    background-size: 12px 12px;
     box-shadow: var(--shadow);
+    overflow: hidden;
   }
-  .footer-spark {
-    width: 33px;
-    height: 42px;
+  .footer-logo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .footer-brand-title {
     color: var(--text);
@@ -2020,6 +2072,17 @@
   }
   .footer-brand-title span {
     color: var(--accent);
+  }
+  .footer-brand-title a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .footer-brand-title a:hover,
+  .footer-brand-title a:focus-visible {
+    color: var(--accent2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    outline: none;
   }
   .footer-brand-sub {
     margin-top: 8px;
@@ -2185,6 +2248,15 @@
       width: max-content;
       min-width: 170px;
       max-width: 100%;
+    }
+    body[data-mode="projected"] .hero-input-column .hero-metrics {
+      width: min(540px, 100%);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    body[data-mode="projected"] .hero-input-column .hero-metric {
+      width: 100%;
+      min-width: 0;
+      min-height: 82px;
     }
     body[data-mode="period"] .hero-input-column .hero-metrics {
       width: min(386px, 100%);
@@ -2677,7 +2749,10 @@
     </div>
     <div class="hero-metrics">
       <div class="hero-metric toggle-metric" id="metric-card-1" role="switch" tabindex="0" aria-checked="false" aria-pressed="false" aria-disabled="false" onclick="toggleInflationAdjustment()" onkeydown="handleInflationToggleKey(event)">
-        <span id="metric-label-1">Inflation-adjusted</span>
+        <div class="metric-label-row">
+          <span class="metric-label-text" id="metric-label-1">Inflation adjustment</span>
+          <button class="info-trigger" type="button" aria-label="What inflation adjustment does" onclick="showInfoTooltip(event, 'inflationAdjustment')" onmouseenter="showInfoTooltip(event, 'inflationAdjustment')" onmousemove="showInfoTooltip(event, 'inflationAdjustment')" onfocus="showInfoTooltip(event, 'inflationAdjustment')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">i</button>
+        </div>
         <strong id="real-label">
           <span class="metric-rate-line">
             <input class="metric-rate-input" id="inflation" type="text" inputmode="decimal" aria-label="Inflation rate" value="3"
@@ -2688,6 +2763,13 @@
             <span class="metric-rate-suffix">% rate</span>
           </span>
         </strong>
+      </div>
+      <div class="hero-metric toggle-metric projected-only" id="inflate-contributions-hero-card" role="switch" tabindex="0" aria-checked="false" aria-pressed="false" aria-disabled="false" onclick="toggleInflationContributionGrowth()" onkeydown="handleInflationContributionToggleKey(event)">
+        <div class="metric-label-row">
+          <span class="metric-label-text">Raise contributions</span>
+          <button class="info-trigger" type="button" aria-label="What raise contributions does" onclick="showInfoTooltip(event, 'inflateContributions')" onmouseenter="showInfoTooltip(event, 'inflateContributions')" onmousemove="showInfoTooltip(event, 'inflateContributions')" onfocus="showInfoTooltip(event, 'inflateContributions')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">i</button>
+        </div>
+        <strong id="inflate-contributions-hero-label">Off</strong>
       </div>
       <div class="hero-metric" id="metric-card-2">
         <span id="metric-label-2">Goal timing</span>
@@ -3153,6 +3235,11 @@
         <div class="slider-thumb" id="st-inflation" style="left:35.3%"></div>
       </div>
       <div class="slider-range-labels"><span>0%</span><span>8.5%</span></div>
+      <div class="freq-pills inflation-pills">
+        <button class="freq-pill" id="inflation-adjust-output-toggle" type="button" aria-pressed="false" onclick="toggleInflationAdjustment()">Inflation adjustment</button>
+        <button class="freq-pill" id="inflate-contributions-toggle" type="button" aria-pressed="false" onclick="toggleInflationContributionGrowth()">Raise contributions</button>
+      </div>
+      <div class="control-note" id="inflation-control-note">Future contributions stay flat unless contribution growth is enabled.</div>
     </div>
 
     <div class="breakdown-card" id="detail-breakdown-card">
@@ -3228,7 +3315,7 @@
 
     <div class="trust-card">
       <h3>Inflation</h3>
-      <p>Projected mode can show today-dollar purchasing power. When enabled, the app discounts nominal projected values by <code>(1 + inflation rate) ^ years</code>. This is a user assumption, not a CPI forecast.</p>
+      <p>Projected mode can inflation-adjust purchasing power and can increase future recurring contributions with inflation. Inflation adjustment discounts nominal projected values by <code>(1 + inflation rate) ^ years</code>; contribution growth raises future annual contribution amounts by the selected inflation rate. These are user assumptions, not CPI forecasts.</p>
     </div>
 
     <div class="trust-card wide">
@@ -3257,22 +3344,17 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <div class="footer-mark" aria-hidden="true">
-        <svg class="footer-spark" viewBox="0 0 36 46" role="img" aria-label="">
-          <path d="M5 39 C18 37 29 24 31 7" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M11 36 C20 31 24 20 27 9" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M8 31 C13 29 18 26 21 20" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="28" cy="8" r="3" fill="var(--accent)"/>
-        </svg>
+        <img class="footer-logo-img" src="assets/compound-logo.svg" alt="">
       </div>
       <div>
-        <div class="footer-brand-title">Made with <span>compound.</span></div>
-        <div class="footer-brand-sub">Returns lab · field guide</div>
+        <div class="footer-brand-title">Made by <a href="https://x.com/praneethkay" target="_blank" rel="noopener noreferrer">Praneeth K</a></div>
+        <div class="footer-brand-sub">Investment scenarios · backtests</div>
       </div>
     </div>
 
     <div class="footer-meta">
       <div>Built for scenario analysis across projections, backtests, rolling windows, and asset comparisons.</div>
-      <div>Sources: <strong>Yahoo Finance adjusted close</strong>, <strong>Robert Shiller S&amp;P Composite</strong>, and saved local datasets.</div>
+      <div>Sources: <strong>Yahoo Finance adjusted close</strong>, <strong>Robert Shiller S&amp;P Composite</strong>, and curated S&amp;P 500 total-return history.</div>
       <div>Data saved through <strong>June 9, 2026</strong> · methodology and disclaimer last reviewed <strong>June 2026</strong>.</div>
       <div class="footer-links" aria-label="Footer links">
         <a href="#calculator">Calculator</a>
@@ -3383,7 +3465,8 @@
     timing: 'beginning',
     goal: 1000000,
     inflation: 3,
-    inflationAdjusted: false
+    inflationAdjusted: false,
+    inflateContributions: false
   };
 
   const scenarioRates = { steady: 4, balanced: 7, growth: 10, high: 13 };
@@ -3432,7 +3515,10 @@
   function projectedMetricCardsTemplate() {
     return `
       <div class="hero-metric toggle-metric" id="metric-card-1" role="switch" tabindex="0" aria-checked="false" aria-pressed="false" aria-disabled="false" onclick="toggleInflationAdjustment()" onkeydown="handleInflationToggleKey(event)">
-        <span id="metric-label-1">Inflation-adjusted</span>
+        <div class="metric-label-row">
+          <span class="metric-label-text" id="metric-label-1">Inflation adjustment</span>
+          <button class="info-trigger" type="button" aria-label="What inflation adjustment does" onclick="showInfoTooltip(event, 'inflationAdjustment')" onmouseenter="showInfoTooltip(event, 'inflationAdjustment')" onmousemove="showInfoTooltip(event, 'inflationAdjustment')" onfocus="showInfoTooltip(event, 'inflationAdjustment')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">i</button>
+        </div>
         <strong id="real-label">
           <span class="metric-rate-line">
             <input class="metric-rate-input" id="inflation" type="text" inputmode="decimal" aria-label="Inflation rate" value="3"
@@ -3443,6 +3529,13 @@
             <span class="metric-rate-suffix">% rate</span>
           </span>
         </strong>
+      </div>
+      <div class="hero-metric toggle-metric projected-only" id="inflate-contributions-hero-card" role="switch" tabindex="0" aria-checked="false" aria-pressed="false" aria-disabled="false" onclick="toggleInflationContributionGrowth()" onkeydown="handleInflationContributionToggleKey(event)">
+        <div class="metric-label-row">
+          <span class="metric-label-text">Raise contributions</span>
+          <button class="info-trigger" type="button" aria-label="What raise contributions does" onclick="showInfoTooltip(event, 'inflateContributions')" onmouseenter="showInfoTooltip(event, 'inflateContributions')" onmousemove="showInfoTooltip(event, 'inflateContributions')" onfocus="showInfoTooltip(event, 'inflateContributions')" onmouseleave="hideHeroChartTooltip()" onblur="hideHeroChartTooltip()">i</button>
+        </div>
+        <strong id="inflate-contributions-hero-label">Off</strong>
       </div>
       <div class="hero-metric" id="metric-card-2">
         <span id="metric-label-2">Goal timing</span>
@@ -3587,17 +3680,26 @@
   function calcProjection(years = state.years) {
     const { initial, rate, freq, timing } = state;
     const r = (rate / 100) / freq;
-    const n = years * freq;
+    const wholeYears = Math.max(0, Math.floor(years));
     const annualContribution = annualContributionAmount();
-    const cpp = annualContribution / freq;
-    const principal = initial + annualContribution * years;
-    let total = initial * Math.pow(1 + r, n);
+    let principal = initial;
+    let total = initial;
 
-    if (r === 0) {
-      total += cpp * n;
-    } else {
-      const annuity = cpp * ((Math.pow(1 + r, n) - 1) / r);
-      total += timing === 'beginning' ? annuity * (1 + r) : annuity;
+    for (let yearIndex = 0; yearIndex < wholeYears; yearIndex++) {
+      const contributionGrowth = state.inflateContributions ? inflationFactor(yearIndex) : 1;
+      const contributionThisYear = annualContribution * contributionGrowth;
+      const contributionPerPeriod = contributionThisYear / freq;
+      for (let period = 0; period < freq; period++) {
+        if (timing === 'beginning') {
+          total += contributionPerPeriod;
+          principal += contributionPerPeriod;
+        }
+        total *= (1 + r);
+        if (timing !== 'beginning') {
+          total += contributionPerPeriod;
+          principal += contributionPerPeriod;
+        }
+      }
     }
 
     const gains = total - principal;
@@ -3612,7 +3714,7 @@
   function projectionDisplay(point) {
     const factor = state.inflationAdjusted ? inflationFactor(point.years) : 1;
     const total = point.total / factor;
-    const principal = point.principal / factor;
+    const principal = point.principal;
     return {
       ...point,
       displayTotal: total,
@@ -3803,7 +3905,7 @@
     const displayYearlyData = yearlyData.map(projectionDisplay);
     const gain = displayProjection.displayGains;
     const goalYear = findGoalYear(displayYearlyData, 'displayTotal');
-    const multiple = displayProjection.displayPrincipal > 0 ? displayProjection.displayTotal / displayProjection.displayPrincipal : 0;
+    const multiple = projection.principal > 0 ? displayProjection.displayTotal / projection.principal : 0;
     const interestShare = displayProjection.displayTotal > 0 ? Math.max(0, gain) / displayProjection.displayTotal * 100 : 0;
     const goalProgress = state.goal > 0 ? Math.min(100, displayProjection.displayTotal / state.goal * 100) : 100;
 
@@ -3852,6 +3954,7 @@
     document.getElementById('metric-label-1').textContent = 'Inflation adjustment';
     document.getElementById('metric-card-1').setAttribute('aria-pressed', String(state.inflationAdjusted));
     document.getElementById('metric-card-1').setAttribute('aria-checked', String(state.inflationAdjusted));
+    document.getElementById('metric-card-1').setAttribute('aria-label', `Toggle inflation-adjusted display. Contribution growth is ${state.inflateContributions ? 'on' : 'off'}.`);
     const inflationInput = document.getElementById('inflation');
     if (inflationInput) {
       inflationInput.value = state.inflation.toFixed(1);
@@ -3860,6 +3963,7 @@
     document.getElementById('metric-label-2').textContent = 'Goal timing';
     document.getElementById('metric-label-3').textContent = 'Return multiple';
     document.getElementById('metric-label-4').textContent = 'Avg annual return';
+    syncInflationControls();
     setContributionPeriodLabels();
     document.getElementById('chart-title').textContent = 'Growth Over Time';
     document.getElementById('chart-stat-label-1').textContent = 'Principal';
@@ -3885,6 +3989,43 @@
     const note = document.getElementById('projected-compounding-note');
     if (!note) return;
     note.textContent = `Compounding frequency: ${compoundingFrequencyLabel()}`;
+  }
+
+  function syncInflationControls() {
+    const outputToggle = document.getElementById('inflation-adjust-output-toggle');
+    if (outputToggle) {
+      outputToggle.classList.toggle('active', state.inflationAdjusted);
+      outputToggle.setAttribute('aria-pressed', String(state.inflationAdjusted));
+    }
+    const contributionToggle = document.getElementById('inflate-contributions-toggle');
+    if (contributionToggle) {
+      contributionToggle.classList.toggle('active', state.inflateContributions);
+      contributionToggle.setAttribute('aria-pressed', String(state.inflateContributions));
+      contributionToggle.setAttribute('aria-disabled', String(!state.inflationAdjusted));
+      contributionToggle.disabled = !state.inflationAdjusted;
+    }
+    const heroContributionToggle = document.getElementById('inflate-contributions-hero-card');
+    if (heroContributionToggle) {
+      heroContributionToggle.setAttribute('aria-pressed', String(state.inflateContributions));
+      heroContributionToggle.setAttribute('aria-checked', String(state.inflateContributions));
+      heroContributionToggle.setAttribute('aria-disabled', String(!state.inflationAdjusted));
+      heroContributionToggle.setAttribute('tabindex', state.inflationAdjusted ? '0' : '-1');
+      heroContributionToggle.setAttribute('aria-label', state.inflationAdjusted
+        ? `Toggle contribution raises. Currently ${state.inflateContributions ? 'on' : 'off'}.`
+        : 'Contribution raises require inflation adjustment to be on.');
+    }
+    const heroContributionLabel = document.getElementById('inflate-contributions-hero-label');
+    if (heroContributionLabel) {
+      heroContributionLabel.textContent = state.inflateContributions ? 'On' : 'Off';
+    }
+    const note = document.getElementById('inflation-control-note');
+    if (note) {
+      const outputText = state.inflationAdjusted ? 'ending values are inflation-adjusted' : 'ending values are nominal';
+      const contributionText = state.inflateContributions
+        ? `future contributions rise ${fmtPctFixed(state.inflation)} per year`
+        : 'future contributions stay flat';
+      note.textContent = `${outputText}; ${contributionText}.`;
+    }
   }
 
   function setContributionPeriodLabels() {
@@ -3917,6 +4058,18 @@
   function toggleInflationAdjustment() {
     if (appMode !== 'projected') return;
     state.inflationAdjusted = !state.inflationAdjusted;
+    if (state.inflationAdjusted) {
+      state.inflateContributions = true;
+    } else {
+      state.inflateContributions = false;
+    }
+    recalc();
+  }
+
+  function toggleInflationContributionGrowth() {
+    if (appMode !== 'projected') return;
+    if (!state.inflationAdjusted) return;
+    state.inflateContributions = !state.inflateContributions;
     recalc();
   }
 
@@ -3925,6 +4078,13 @@
     if (!['Enter', ' '].includes(event.key)) return;
     event.preventDefault();
     toggleInflationAdjustment();
+  }
+
+  function handleInflationContributionToggleKey(event) {
+    if (event.target !== event.currentTarget) return;
+    if (!['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    toggleInflationContributionGrowth();
   }
 
   let animFrame;
@@ -3988,9 +4148,12 @@
     const engineText = interestShare >= 45
       ? `Compounding is doing the heavy lifting: returns make up <strong>${interestShare.toFixed(0)}%</strong> of the ending value.`
       : `Contributions still drive most of the outcome, so raising ${state.contribPeriod === 'year' ? 'annual contributions' : 'monthly deposits'} has outsized impact.`;
+    const contributionGrowthText = state.inflateContributions
+      ? ` Future contributions rise with inflation at <strong>${fmtPctFixed(state.inflation)}</strong> per year.`
+      : '';
     const inflationText = state.inflationAdjusted
-      ? `Inflation adjustment is on, so values are shown in today's-dollar purchasing power using a <strong>${fmtPctFixed(state.inflation)}</strong> rate.`
-      : `Inflation trims about <strong>${fmt(realDelta)}</strong> from nominal purchasing power.`;
+      ? `Inflation adjustment is on, so values are discounted using a <strong>${fmtPctFixed(state.inflation)}</strong> inflation rate.${contributionGrowthText}`
+      : `Inflation trims about <strong>${fmt(realDelta)}</strong> from nominal purchasing power.${contributionGrowthText}`;
     return `${goalText} ${engineText} ${inflationText}`;
   }
 
@@ -4211,6 +4374,14 @@
   }
 
   const infoTooltipCopy = {
+    inflationAdjustment: {
+      title: 'Inflation adjustment',
+      body: 'Discounts the projected ending value by the selected inflation rate, so the output reflects future purchasing power instead of nominal dollars.'
+    },
+    inflateContributions: {
+      title: 'Raise contributions',
+      body: 'Increases future recurring contributions by the selected inflation rate each year. This keeps the contribution plan growing with inflation.'
+    },
     medianAnnualized: {
       title: 'Median annualized',
       body: 'The middle CAGR across every rolling window. Half the windows had a lower annual return, and half had a higher one.'
@@ -4266,6 +4437,7 @@
   }
 
   function showInfoTooltip(event, key) {
+    if (event && event.stopPropagation) event.stopPropagation();
     const tooltip = document.getElementById('hero-chart-tooltip');
     const copy = infoTooltipCopy[key];
     if (!tooltip || !copy) return;
@@ -6455,7 +6627,7 @@
 
   function syncInflationInput(value) {
     setInflationRate(value);
-    if (state.inflationAdjusted) {
+    if (state.inflationAdjusted || state.inflateContributions) {
       recalc();
     } else {
       setProjectedLabels();

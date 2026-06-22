@@ -1,80 +1,84 @@
 # Project Handoff
 
 ## Goal
-Build and refine a polished browser-based investment return calculator with projected returns, historical backtests, rolling returns, period deep dives, compare-assets mode, saved market data, trust scaffolding, responsive UX, and deployment readiness.
+Build and refine a polished static investment calculator for projections, historical backtests, rolling returns, period deep dives, and asset comparisons, with trustworthy financial assumptions, clear charting, responsive UX, and production-ready documentation.
 
 ## Current State
-- The app is a static HTML calculator served from `/Users/praneethmini/Documents/codex_projects/compound`.
-- Main local URL: `http://127.0.0.1:4173/investment-calculator.html`.
-- A local dev server is currently listening on port `4173` as `python3 -m http.server` with PID `66913`.
-- Latest pushed commit before this handoff: `8247ccc Expand ETF data and refine calculator UX` on `main`.
-- README was updated after that commit to document the latest input-hint and mode-help behavior plus refreshed data timestamps.
-- `HANDOFF.md` is newly created by this handoff.
-- `.README.md.swp` is an untracked local editor swap file and has been intentionally left untouched.
+- Project root: `/Users/praneethmini/Documents/codex_projects/compound`.
+- Current branch: `main`.
+- Latest commit before this handoff: `689df4d Merge side-by-side calculator refinements`.
+- Local dev server is running on port `4173` as `python3 -m http.server` with PID `71348`.
+- Current local URL: `http://localhost:4173/investment-calculator.html`.
+- Working tree is not clean:
+  - `/Users/praneethmini/Documents/codex_projects/compound/investment-calculator.html` is modified.
+  - `/Users/praneethmini/Documents/codex_projects/compound/README.md` is modified by this handoff update.
+  - `/Users/praneethmini/Documents/codex_projects/compound/HANDOFF.md` is overwritten by this handoff.
+  - `/Users/praneethmini/Documents/codex_projects/compound/assets/` is untracked and contains logo/export assets.
 
 ## Important Files
-- `/Users/praneethmini/Documents/codex_projects/compound/investment-calculator.html`: Main standalone app, UI, calculations, chart rendering, responsive behavior.
-- `/Users/praneethmini/Documents/codex_projects/compound/README.md`: Project documentation, data sources, modes, interaction model, validation notes.
-- `/Users/praneethmini/Documents/codex_projects/compound/HANDOFF.md`: This project handoff.
-- `/Users/praneethmini/Documents/codex_projects/compound/data/historical-prices.json`: Yahoo Finance adjusted-close dataset for ETFs and Mag 7 stocks.
-- `/Users/praneethmini/Documents/codex_projects/compound/data/sp500-composite-total-return.json`: Long-history S&P 500 total-return proxy from Shiller-style data spliced with SPY adjusted close.
-- `/Users/praneethmini/Documents/codex_projects/compound/scripts/fetch_historical_prices.py`: Fetches historical adjusted-close data.
-- `/Users/praneethmini/Documents/codex_projects/compound/scripts/fetch_sp500_composite_returns.py`: Builds the long-history S&P 500 total-return dataset.
-- `/Users/praneethmini/Documents/codex_projects/compound/index.html`: Static root entry point.
-- `/Users/praneethmini/Documents/codex_projects/compound/vercel.json`: Vercel static deployment config.
+- `/Users/praneethmini/Documents/codex_projects/compound/investment-calculator.html`: Main standalone app, UI, calculations, chart rendering, responsive layout, and footer.
+- `/Users/praneethmini/Documents/codex_projects/compound/README.md`: Updated project documentation for current modes, inflation behavior, XIRR/DCA notes, logo assets, responsive layout, and validation.
+- `/Users/praneethmini/Documents/codex_projects/compound/HANDOFF.md`: This handoff file.
+- `/Users/praneethmini/Documents/codex_projects/compound/assets/compound-logo.svg`: User-provided production logo now used as favicon and footer mark.
+- `/Users/praneethmini/Documents/codex_projects/compound/assets/compound-logo-mark.svg`: Logo concept/export asset.
+- `/Users/praneethmini/Documents/codex_projects/compound/assets/compound-logo-concepts.svg`: Generated logo concept sheet.
+- `/Users/praneethmini/Documents/codex_projects/compound/assets/compound-logo-grid-variations.svg`: Generated logo variation sheet.
+- `/Users/praneethmini/Documents/codex_projects/compound/data/historical-prices.json`: Yahoo Finance adjusted-close data for ETFs and Mag 7 stocks.
+- `/Users/praneethmini/Documents/codex_projects/compound/data/sp500-composite-total-return.json`: Long-history S&P 500 total-return proxy used by SPY Rolling Returns and Period Deep Dive.
+- `/Users/praneethmini/Documents/codex_projects/compound/scripts/fetch_historical_prices.py`: Historical price refresh script.
+- `/Users/praneethmini/Documents/codex_projects/compound/scripts/fetch_sp500_composite_returns.py`: Long-history S&P 500 dataset refresh script.
 
 ## Changes Made
-- Added Compare Assets mode with 2 to 4 selectable assets, lump sum/monthly DCA, common-start warnings, multi-line growth chart, annual return bars/heatmap, and selector dropdowns.
-- Added data and selector support for `VTI`, `SCHD`, `VGT`, `QQQ`, `XLK`, `XLP`, `XLV`, `XLU`, `VUG`, `VTV`, `IWF`, `IJG`, `VIG`, `IJR`, `VO`, `VYM`, `IWM`, `VB`, and Mag 7 stocks.
-- Refreshed `data/historical-prices.json` from Yahoo Finance adjusted-close data through 2026-06-11 for most assets. `IJG` currently only has saved Yahoo rows through 2018-01-30.
-- Refreshed `data/sp500-composite-total-return.json` through 2026-06-11.
-- Made SPY Rolling Returns use the full long-history S&P 500 composite proxy by default instead of only SPY's 1993-forward ETF history.
-- Added Period Deep Dive mode with investment growth and annual return charts.
-- Added trust/methodology/disclaimer sections and a professional footer.
-- Set the default theme to light mode and kept a compact icon-only theme toggle.
-- Reworked mobile behavior so the mode control becomes a dropdown.
-- Removed the header CTA and top nav links at the user's request.
-- Removed floating input hover tooltips while preserving wheel, arrow-key, and mobile scrub stepping.
-- Moved mode-tab help away from the hero sentence into a desktop-only header-area help card; mobile suppresses mode tooltips.
-- Capped ticker/asset dropdown height and made dropdown menus scrollable.
-- Added cache-busting behavior for local JSON fetches via `fetch(..., { cache: 'no-store' })`.
-- Collapsed the `Adjust parameters` scroll hint after the user scrolls so it no longer behaves like a placeholder.
+- Added the production logo asset to `assets/compound-logo.svg`, set it as the page favicon, and replaced the footer placeholder mark with the logo image.
+- Updated footer copy:
+  - Maker attribution now says `Made by Praneeth K`.
+  - `Praneeth K` links to `https://x.com/praneethkay`.
+  - Placeholder footer subcopy was replaced with `Investment scenarios · backtests`.
+  - Source copy now says curated S&P 500 total-return history instead of saved local datasets.
+- Added a Projected hero `Raise contributions` toggle next to `Inflation adjustment` and `Return multiple`.
+- Added info icons for both Projected inflation controls.
+- Added matching detail controls for Inflation adjustment and Raise contributions in the parameter panel.
+- Implemented contribution growth in Projected mode:
+  - When enabled, future recurring contributions rise annually by the selected inflation rate.
+  - Inflation adjustment discounts projected ending values while contributed dollars remain actual cash paid in.
+  - Return multiple now changes when Inflation adjustment is toggled because it uses inflation-adjusted outcome divided by nominal contributed capital.
+  - Turning Inflation adjustment on enables Raise contributions and turns it on by default.
+  - Turning Inflation adjustment off forces Raise contributions off and disables both the hero and detail Raise contributions controls.
+- Updated methodology/trust copy for inflation adjustment and contribution growth.
+- Updated `README.md` to document current Projected behavior, XIRR/money-weighted DCA notes, side-by-side desktop layout, Rolling two-chart behavior, Period ticker/contribution controls, logo assets, and corrected input step sizes.
 
 ## Commands / Verification
-- `python3 scripts/fetch_historical_prices.py`: fetched and saved expanded historical asset data.
-- `python3 scripts/fetch_sp500_composite_returns.py`: rebuilt long-history S&P 500 total-return data.
-- `python3 -m json.tool data/historical-prices.json >/tmp/historical-check.json`: passed.
-- `python3 -m json.tool data/sp500-composite-total-return.json >/tmp/sp500-check.json`: passed.
-- `perl -0ne 'while (/<script>(.*?)<\/script>/sg) { print $1, "\n" }' investment-calculator.html > /tmp/investment-calculator-inline.js && node --check /tmp/investment-calculator-inline.js`: passed after recent edits.
-- `git diff --check`: passed after recent edits.
-- `curl -s -o /tmp/compound-tooltip-check.html -w '%{http_code}\n' 'http://127.0.0.1:4173/investment-calculator.html?tooltipfix=1'`: returned `200`.
-- In-app browser checks confirmed:
-  - Compare mode rendered all newly added ETF options.
-  - The scroll hint hides/collapses after scrolling.
-  - Input hover no longer shows the removed stepper tooltip.
-  - Desktop mode tooltip no longer overlaps the hero sentence.
-  - Mobile uses the mode dropdown and suppresses mode tooltip help.
+- `xmllint --noout assets/compound-logo.svg`: passed earlier after logo import.
+- `curl -I --max-time 2 http://localhost:4173/investment-calculator.html`: returned `200 OK`.
+- `perl -0ne 'while (/<script>(.*?)<\\/script>/sg) { print $1, "\\n" }' investment-calculator.html > /tmp/investment-calculator-inline.js && node --check /tmp/investment-calculator-inline.js`: passed after latest inflation-control edits.
+- `git diff --check`: passed after latest inflation-control edits.
+- In-app browser verification confirmed:
+  - Baseline Projected: result `$274,578`, contributed `$170,000`, multiple `1.62x`, Raise contributions off.
+  - Raise contributions on without inflation adjustment previously changed totals; after latest dependency change, this direct toggle is disabled while inflation is off.
+  - Inflation adjustment on: Raise contributions automatically turns on, result `$220,780`, contributed `$187,567`, multiple `1.18x`.
+  - With inflation on, Raise contributions can be toggled off and on.
+  - Turning inflation off forces Raise contributions off and disables it.
+  - Browser console had no errors in the prior projected-toggle verification.
 
 ## Open Questions
-- Whether to add useful second charts to Projected, Historical Backtest, and Rolling Returns so the first three modes do not feel visually sparse compared with Period Deep Dive and Compare Assets.
-- Suggested direction already discussed:
-  - Projected: add a compact yearly contribution/gain breakdown chart.
-  - Historical Backtest: add calendar-year return bars.
-  - Rolling Returns: move the return distribution histogram higher, directly below the rolling chart.
-- Whether the mode switch should stay in the hero or have a compact sticky header version after scroll. Current recommendation is to keep it in the hero and optionally add a compact sticky version later.
-- `IJG` data from Yahoo appears stale through 2018-01-30; decide whether to keep it, replace with another ticker, or add clearer UI flagging.
+- Whether to commit and push the current documentation, logo assets, and inflation-control changes.
+- Whether the generated logo concept assets should remain in the repository or only the final production logo should be kept.
+- Whether README should include screenshots or a visual changelog once the current UI settles.
+- Whether to make a final visual pass across all five modes before committing, since the current turn only browser-verified the Projected inflation dependency.
 
 ## Next Steps
-1. Run one full local visual pass after the README and handoff updates.
-2. Commit and push `README.md` and `HANDOFF.md` if the user wants the documentation/handoff saved to GitHub.
-3. Decide on the second-chart plan for the first three modes.
-4. If proceeding with the second-chart plan, implement in this order: Historical annual returns, Rolling distribution relocation, Projected yearly breakdown.
-5. Re-run validation after any implementation: inline JS syntax, JSON parse checks, `git diff --check`, and in-app browser desktop/mobile spot checks.
+1. Run final validation after this handoff update:
+   - `perl -0ne 'while (/<script>(.*?)<\\/script>/sg) { print $1, "\\n" }' investment-calculator.html > /tmp/investment-calculator-inline.js && node --check /tmp/investment-calculator-inline.js`
+   - `git diff --check`
+2. Browser spot-check Projected mode one more time after README/HANDOFF edits if desired.
+3. Review `git diff` and decide whether to keep all files in `assets/` or only `/Users/praneethmini/Documents/codex_projects/compound/assets/compound-logo.svg`.
+4. Stage, commit, and push once the user approves.
 
 ## Notes For Codex
-- Prefer `apply_patch` for manual file edits.
-- Do not touch or delete `.README.md.swp` unless the user explicitly asks.
-- The user likes direct visual iteration in the in-app browser and gives screenshot annotations.
-- Keep the app visually polished, modern, and dense enough to avoid empty hero space, but do not add decorative filler.
-- For UI choices, prioritize financial-tool clarity and trust: methodology, source transparency, no misleading comparisons, and clean mobile behavior.
-- When fetching data, use the existing scripts and document source/date changes in `README.md`.
+- Use `apply_patch` for manual file edits.
+- Keep the app as a static HTML project unless the user explicitly asks for a framework.
+- The user prefers direct visual iteration in the in-app browser with screenshot annotations.
+- For UI choices, prioritize financial-tool clarity, compactness, and trust over decorative filler.
+- Inflation adjustment should be treated as the parent control for Raise contributions.
+- DCA strategy return metrics should use money-weighted return / XIRR where cash-flow timing matters.
+- Do not revert unrelated user changes. The current worktree was already modified when this handoff was created.

@@ -2,19 +2,21 @@
 
 A standalone, browser-based investment return calculator with five modes:
 
-- **Projected returns**: forward-looking compound-interest projections with lump sum, monthly contributions, inflation adjustment, contribution timing, and animated contribution-versus-gain charts.
-- **Historical backtests**: real historical performance for SPY, selected ETFs, and Magnificent 7 stocks, with both lump sum and monthly DCA strategies.
-- **Rolling returns**: selectable ticker rolling-return analysis, defaulting to an SPY-labeled long-history S&P 500 proxy, with rolling CAGR charts, total-return windows, and a return distribution view.
-- **Period deep dives**: inspect a selected S&P 500 rolling window with initial investment, monthly contributions, an investment-growth chart, and annual-return bars.
-- **Compare assets**: normalized return comparisons across 2 to 4 selected ETFs or Mag 7 stocks, with lump sum and monthly DCA strategies.
+- **Projected returns**: forward-looking compound-interest projections with lump sum, recurring contributions, inflation adjustment, optional inflation-linked contribution raises, contribution timing, and animated contribution-versus-gain charts.
+- **Historical backtests**: real historical performance for SPY, selected ETFs, and Magnificent 7 stocks, with both lump sum and monthly DCA strategies. Monthly DCA uses money-weighted annual return / XIRR for the strategy return metric.
+- **Rolling returns**: selectable ticker rolling-return analysis, defaulting to an SPY-labeled long-history S&P 500 proxy, with a rolling CAGR chart, single-click period deep dive, and individual-year return chart.
+- **Period deep dives**: inspect a selected ticker and period with initial investment, monthly or annual contributions, an investment-growth chart, and annual-return bars.
+- **Compare assets**: normalized return comparisons across 2 to 4 selected ETFs or Mag 7 stocks, with lump sum and monthly DCA strategies. Monthly DCA uses XIRR-style money-weighted return where timing matters.
 
 The calculator is designed around editable hero text. Numerical fields in the hero can be typed into, changed with the arrow keys, or adjusted with the mouse/trackpad wheel. The inputs use subtle hover/focus styling instead of floating instructional bubbles, so the hero sentence stays unobstructed.
 
-Projected mode includes an **Inflation adjustment** hero toggle. When the toggle is on, the projected result, chips, charts, milestones, and summary panels are shown in today's-dollar purchasing power using the inflation rate. The rate is editable in the hero card or with the inflation slider; when the toggle is off, those same surfaces use nominal projected dollars.
+Projected mode includes an **Inflation adjustment** hero toggle and a dependent **Raise contributions** toggle. Inflation adjustment discounts projected ending values by the selected inflation rate while keeping contributed dollars as actual cash paid in, so return multiple reflects inflation-adjusted outcome divided by nominal contributed capital. When inflation adjustment is turned on, Raise contributions turns on by default and future recurring contributions grow by the inflation rate; when inflation adjustment is turned off, Raise contributions is forced off and disabled. The inflation rate is editable in the hero card or with the inflation slider.
+
+Projected compounding defaults to the contribution interval: monthly contributions use monthly compounding, while yearly contributions use annual compounding.
 
 The default UI theme is light mode. A compact icon-only theme toggle remains in the header for dark mode.
 
-The page includes a methodology/trust section and a professional footer with source notes, data freshness, methodology links, repository link, and financial-disclaimer language.
+The page includes a methodology/trust section and a professional footer with the production logo, source notes, data freshness, methodology links, repository link, and financial-disclaimer language.
 
 Repository:
 
@@ -57,6 +59,10 @@ npx vercel deploy --prod
 ```text
 index.html                              # Root entry point that opens the calculator
 investment-calculator.html              # Main standalone app
+assets/compound-logo.svg                # Production logo and favicon
+assets/compound-logo-mark.svg           # Logo concept/export asset
+assets/compound-logo-concepts.svg       # Generated logo concept sheet
+assets/compound-logo-grid-variations.svg # Generated logo variation sheet
 data/historical-prices.json             # Yahoo Finance adjusted-close history
 data/sp500-composite-total-return.json  # Long-history S&P 500 total-return series
 scripts/fetch_historical_prices.py      # Refreshes historical asset prices
@@ -111,7 +117,7 @@ The primary inputs live directly inside the hero sentence for each mode:
 | Projected | Initial investment, investment period, additional contribution with month/year interval, annual return |
 | Historical Backtest | Lump sum/monthly strategy, investment amount, asset, start year |
 | Rolling Returns | Rolling window length, ticker |
-| Period Deep Dive | Initial investment, start year, end year, monthly contribution |
+| Period Deep Dive | Initial investment, start year, end year, monthly/yearly contribution, ticker |
 | Compare Assets | Initial investment, start year, end year, lump sum/monthly DCA strategy, selected assets |
 
 Hero numerical inputs support:
@@ -127,9 +133,10 @@ Current hero step sizes:
 | --- | ---: | --- |
 | Projected initial investment | $5,000 | $0 to $10,000,000 |
 | Projected additional contribution | $100 | $0 to $100,000 |
-| Historical or Period investment amount | $100 | $1 to $1,000,000 |
+| Historical investment amount | $5,000 lump sum / $100 monthly DCA | $1 to $1,000,000 |
+| Period investment amount | $5,000 | $1 to $1,000,000 |
 | Period monthly contribution | $100 | $0 to $100,000 |
-| Compare initial investment | $5,000 | $1 to $1,000,000 |
+| Compare initial investment | $5,000 lump sum / $100 monthly DCA | $1 to $1,000,000 |
 | Compare monthly contribution | $100 | $0 to $100,000 |
 | Projected years | 1 year | 1 to 50 years |
 | Historical start year | 1 year | Available asset history |
@@ -140,7 +147,7 @@ Current hero step sizes:
 
 ## Responsive UX
 
-Desktop uses a pill-style mode switcher across the top of the hero. Mode help appears as a small desktop-only help card near the header, away from the editable hero text.
+Desktop uses a pill-style mode switcher across the top of the hero. At wide viewports, the hero uses a side-by-side workspace: editable inputs, result, and metric cards on the left; chart output on the right. Period Deep Dive, Compare Assets, and Rolling Returns use two stacked chart cards on desktop. Mode help appears as a small desktop-only help card near the header, away from the editable hero text.
 
 Mobile uses a single pill-style mode dropdown instead of a horizontally scrolling tab list. This keeps the calculator mode control inside the viewport and reduces hero clutter on narrow screens.
 
@@ -151,7 +158,7 @@ The app also adjusts hero typography, chart width, metric-card grids, trust card
 The app has two trust surfaces:
 
 - A **Methodology and trust** section after the calculator controls, covering sources, assumptions, inflation, formulas, limitations, and disclaimer.
-- A footer summarizing the product purpose, sources, saved-through date, methodology/disclaimer review date, and GitHub repository.
+- A footer summarizing the product purpose, sources, saved-through date, methodology/disclaimer review date, GitHub repository, and maker attribution.
 
 Footer links include:
 
@@ -289,9 +296,11 @@ monthly total return = (current price + current annual dividend / 12) / previous
 
 Rolling windows are measured from the first available trading day on or after January 1 of the start year to the first available trading day on or after January 1 of the end boundary year. The visible chart label shows the included calendar years; for example, a 10-year window displays as `1999-2008`, while the tooltip clarifies that it was measured from January 1999 to January 2009.
 
-Double-clicking a rolling-return bar opens **Period Deep Dive** with that window pre-populated. The deep dive then shows:
+Clicking a rolling-return bar opens **Period Deep Dive** with that window pre-populated. Rolling Returns also shows individual calendar-year return bars below the rolling-window chart.
 
-- Ending value for a starting investment plus optional monthly contributions.
+The deep dive then shows:
+
+- Ending value for a starting investment plus optional monthly or annual contributions.
 - An investment-growth area chart.
 - Individual yearly return bars for the selected period, with positive years above the 0% axis and negative years below it.
 
@@ -337,7 +346,9 @@ lump sum shares = investment / adjusted close on start date
 ending value = shares * adjusted close on end date
 total return = ending value / invested capital - 1
 CAGR = (ending value / invested capital) ^ (1 / years) - 1
+money-weighted return / XIRR = annual discount rate that sets timed DCA cash flows and ending value to zero
 inflation-adjusted value = nominal value / (1 + inflation rate) ^ years
+inflation-raised contribution for year n = base annual contribution * (1 + inflation rate) ^ n
 ```
 
 Assumptions and limitations:
@@ -345,7 +356,8 @@ Assumptions and limitations:
 - Adjusted close is used to reflect splits, dividends, and corporate actions.
 - Taxes, fees, bid/ask spreads, slippage, account restrictions, and behavioral timing decisions are excluded.
 - DCA buys use the first available trading day on or after each scheduled buy date.
-- Inflation adjustment in Projected mode is a user-provided assumption, not a CPI forecast.
+- Inflation adjustment and contribution growth in Projected mode are user-provided assumptions, not CPI forecasts.
+- Raise contributions is only available when Inflation adjustment is on; turning Inflation adjustment off also turns Raise contributions off.
 - Historical data may lag the current date by the latest completed trading day and may vary by source or symbol history.
 - Past performance does not predict future returns.
 
